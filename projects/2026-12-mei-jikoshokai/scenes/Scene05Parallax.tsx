@@ -60,7 +60,7 @@ export const Scene05Parallax: React.FC = () => {
       >
         <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#1C1412] text-[#FAF3EB] text-2xl font-bold tracking-wider">
           <Layers className="w-6 h-6 text-[#F29F67]" />
-          技 07 ／ パララックス（奥行き表現）
+          技 05 ／ パララックス（奥行き表現）
         </div>
         <h2 className="mt-6 text-6xl font-extrabold tracking-tight leading-tight text-[#1C1412]">
           手前と奥で速度を変え

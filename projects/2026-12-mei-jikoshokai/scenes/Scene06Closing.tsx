@@ -7,7 +7,6 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import { CheckCircle2 } from 'lucide-react';
 import { SPRING_PRESETS } from '../../../src/shared/motion/presets';
 import { useBeatSync, type AudioAnalysis } from '../../../src/shared/motion/useBeatSync';
 import rawAnalysis from '../assets/audio_analysis.json';
@@ -15,18 +14,8 @@ import flowRibbonsVideo from '../assets/flow_ribbons.mp4';
 
 const analysis = rawAnalysis as AudioAnalysis;
 
-const SKILLS = [
-  '01 テレビ風テロップ',
-  '02 光沢・強調演出',
-  '03 商品エフェクト',
-  '04 色の設計',
-  '05 音ハメ',
-  '06 トランジション',
-  '07 パララックス',
-];
-
 export const Scene06Closing: React.FC<{ globalFrameOffset?: number }> = ({
-  globalFrameOffset = 1680,
+  globalFrameOffset = 1920,
 }) => {
   const localFrame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -40,12 +29,12 @@ export const Scene06Closing: React.FC<{ globalFrameOffset?: number }> = ({
   });
 
   const titleEnter = spring({
-    frame: Math.max(0, localFrame - 10),
+    frame: Math.max(0, localFrame - 8),
     fps,
     config: SPRING_PRESETS.hero,
   });
 
-  const outroFade = interpolate(localFrame, [430, 479], [1, 0], {
+  const outroFade = interpolate(localFrame, [205, 239], [1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -75,50 +64,32 @@ export const Scene06Closing: React.FC<{ globalFrameOffset?: number }> = ({
       {/* Top Badge */}
       <div className="relative z-10 text-center">
         <span className="inline-block px-6 py-2 rounded-full bg-[#FAF3EB]/10 border border-[#FAF3EB]/20 text-xl font-bold tracking-[0.2em] text-[#F4C2A1] uppercase">
-          7 SKILLS CATALOG
+          THANK YOU
         </span>
-      </div>
-
-      {/* 7 Skills Summary Pills */}
-      <div className="relative z-10 flex flex-wrap justify-center gap-4 my-auto">
-        {SKILLS.map((skill, idx) => {
-          const pillEnter = spring({
-            frame: Math.max(0, localFrame - (16 + idx * 8)),
-            fps,
-            config: SPRING_PRESETS.snappy,
-          });
-          return (
-            <div
-              key={skill}
-              className="inline-flex items-center gap-2.5 px-6 py-4 rounded-2xl bg-[#FAF3EB]/10 border border-[#FAF3EB]/20 backdrop-blur-md text-2xl font-bold text-[#FAF3EB]"
-              style={{
-                opacity: pillEnter,
-                transform: `translateY(${interpolate(pillEnter, [0, 1], [24, 0])}px)`,
-              }}
-            >
-              <CheckCircle2 className="w-6 h-6 text-[#F29F67]" />
-              {skill}
-            </div>
-          );
-        })}
       </div>
 
       {/* Polite Closing Message */}
       <div
-        className="relative z-10 text-center"
+        className="relative z-10 text-center my-auto"
         style={{
           opacity: titleEnter,
           transform: `translateY(${interpolate(titleEnter, [0, 1], [28, 0])}px)`,
         }}
       >
-        <div className="text-5xl font-extrabold tracking-tight leading-snug">
+        <div className="text-6xl font-extrabold tracking-tight leading-snug">
           ご覧いただき
           <br />
           ありがとうございました
         </div>
-        <p className="mt-6 text-2xl font-medium text-[#EBD9C8]">
-          ご要望と納期に合わせて、一本ずつ丁寧にお作りします。
+        <p className="mt-8 text-3xl font-medium text-[#EBD9C8] leading-relaxed">
+          ご要望と納期に合わせて、
+          <br />
+          一本ずつ丁寧にお作りします。
         </p>
+      </div>
+
+      <div className="relative z-10 text-center text-xl font-bold tracking-widest text-[#F4C2A1]/80">
+        動画編集・制作・業務支援まで幅広く対応
       </div>
     </AbsoluteFill>
   );
