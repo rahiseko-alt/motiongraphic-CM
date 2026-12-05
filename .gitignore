@@ -1,0 +1,20 @@
+# Dependencies & environments
+node_modules/
+.venv/
+.pnpm-store/
+
+# Remotion build & cache
+.remotion/
+build/
+dist/
+out/
+
+# Rendered video binaries (keep code & audio analysis in git; store heavy MP4s locally or in releases)
+projects/*/exports/*.mp4
+projects/*/exports/*.mov
+projects/*/exports/*.webm
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    },
+    "ffmpeg-lite": {
+      "command": "uvx",
+      "args": ["ffmpeg-mcp-lite"]
+    }
+  }
+}

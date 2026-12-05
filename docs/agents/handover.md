@@ -8,6 +8,24 @@
 
 ---
 
+## 2026-12-05 Remotion CM制作基盤と自己紹介動画v5を構築
+
+**決めたこと**
+
+- Google/Apple風モーショングラフィックスCM制作基盤として Remotion (`4.0.547`)・Tailwind v4・`remotion-dev/skills` 14種・Python `librosa` 音ハメ解析（`scripts/analyze-audio.py`）・60fpsスマホ最適化書き出し（`scripts/render-scene.mjs`）を導入した
+- 複数作品の制作・保管ルールを `docs/studio-workflow.md` に定義し、`projects/<YYYY-MM>-<slug>/` 構成を採用した（書き出し済み `.mp4` は `.gitignore` で除外）
+- サンプルCM `projects/2026-11-nova-os/` と、クラウドワークス案件向け暖色系ショート動画 `projects/2026-12-mei-jikoshokai/`（Google Flow生成動画＋テレビ風「バーン！」「キラーン」テロップ＋美容商品紹介エフェクト）を作成し、`jikoshokai_warm_v5_shorts.mp4` を書き出した
+
+**次にやること**
+
+- 恒平さんによる `jikoshokai_warm_v5_shorts.mp4` の確認（必要なら文言・演出を調整）
+- クラウドワークス案件（`kame_71`）の契約成立・仮払い確認後、恒平さんの直接指示が出てから納品する
+
+**未解決の問題**
+
+- クライアント側の契約同意・仮払い待ち
+- `.template/` の初回クリーンアップは未実施（別件として保留）
+
 ## 2026-10-03 3社への自動振り分けを実装（#4〜#9）
 
 **決めたこと**
@@ -104,33 +122,4 @@
 **未解決の問題**
 
 - 性能比較の数値（GPT-6 Astra、Gemini 4 Argon 等）は利用者が別の会話から持ち込んだもので、未検証
-
-## 2026-09-21 サブエージェントの洗い直しで3件追加修正
-
-**決めたこと**
-
-- ここまでの2件の修正は自分だけで探していたので、サブエージェントに独立して全体を洗い直させた。
-  見つかった3件を修正した
-- (1) `/setup-matt-pocock-skills`を再実行すると、ベンダーのひな形で`docs/agents/domain.md`等を
-  無条件に上書きし、今回までの穴埋めごと消える設計だった。`flow-map.md`のルールを
-  「domain.mdが消えても1行で足りる」自己完結な内容に書き直し、加えて再実行時は
-  現在の中身を読んで独自追記を残すよう`flow-map.md`にルール7を追加した
-- (2) `handover-trim.sh`は上限を超えた古いメモを完全に削除する設計で、行き場が無かった。
-  `docs/agents/handover-archive.md`へ退避してから削るよう書き直した（動作確認済み。
-  会話開始時には読み込まれない保管庫）
-- (3) `next-step`のドメイン文書チェックが、多コンテキスト構成の`CONTEXT-MAP.md`・
-  `src/<context>/docs/adr/`を見ていなかったので追記した
-
-**次にやること**
-
-- `/grill-with-docs` で「何を作るか」を決める（前回から持ち越し。まだ未着手）
-- 決まったら `/to-spec` → `/to-tickets` → `/implement` と進む
-- `README.md` の冒頭をこのプロジェクトの説明に書き換える
-- `docs/adr/`ができたら、`/code-review`実行時に実際にStandards軸へ渡るか、
-  `/setup-matt-pocock-skills`を再実行しても穴埋めが残るか、両方まだ未検証
-
-**未解決の問題**
-
-- 今回もこの3件以外に穴が無いという保証は無い。サブエージェントの調査も
-  「見た範囲では」の話であり、悉皆性の証明ではない
 
