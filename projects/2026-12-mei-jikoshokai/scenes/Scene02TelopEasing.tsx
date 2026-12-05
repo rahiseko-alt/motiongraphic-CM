@@ -51,7 +51,9 @@ export const Scene02TelopEasing: React.FC<{ globalFrameOffset?: number }> = () =
 
   return (
     <AbsoluteFill className="bg-[#1C1412] text-[#FAF3EB] overflow-hidden">
-      <OffthreadVideo src={flowTalkingCreator} muted className="w-full h-full object-cover" />
+      <AbsoluteFill>
+        <OffthreadVideo src={flowTalkingCreator} muted className="w-full h-full object-cover" />
+      </AbsoluteFill>
 
       <div
         className="absolute inset-0 pointer-events-none"
@@ -65,7 +67,7 @@ export const Scene02TelopEasing: React.FC<{ globalFrameOffset?: number }> = () =
 
       {/* Top Skill Tag */}
       <div
-        className="relative z-10 px-10 pt-16 flex items-center justify-between"
+        className="absolute top-0 inset-x-0 z-30 px-10 pt-16 flex items-center justify-between"
         style={{
           opacity: headerEnter,
           transform: `translateY(${interpolate(headerEnter, [0, 1], [20, 0])}px)`,
@@ -101,7 +103,7 @@ export const Scene02TelopEasing: React.FC<{ globalFrameOffset?: number }> = () =
             startFrame={SOLO_START + soloIndex * BEAT}
             exitFrame={SOLO_START + (soloIndex + 1) * BEAT}
           />
-          <div className="mt-8 px-5 py-2 rounded-full bg-[#1C1412]/85 text-[#F4C2A1] text-3xl font-bold tracking-wider">
+          <div className="mt-14 px-5 py-2 rounded-full bg-[#1C1412]/85 text-[#F4C2A1] text-3xl font-bold tracking-wider">
             {current.label}
           </div>
         </div>
