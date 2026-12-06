@@ -63,6 +63,7 @@ When creating video/image assets, storyboards, or Remotion CM projects in this r
   - `docs/google-flow-playbook.md`: Verified Google Flow UI rules (current models `Omni 1.2 Flash` / `Veo 3.1 - Lite` / `Nano Banana 2.1`, deprecation warnings, 3-panel character sheets, cost guards, SceneBuilder extend/edit, and Remotion compositing patterns).
   - `docs/research/google-flow-youtube-report.md`, `docs/research/google-flow-lipsync-camerawork.md`, `docs/research/google-flow-lipsync-camerawork-x.md`: Verbatim research reports (consult when deeper context or prompt examples are needed).
   - `docs/research/anti-ai-slop-guide.md`: Verbatim 3-part anti-AI-slop research report (10 video-AI rules + 9 Remotion/UI/design prohibitions + fact-check notes; reflected into `flow-base`, `flow-motiongraphic`, and `flow-to-remotion`).
+  - `docs/research/japanese-intonation-oss-guide.md`: Japanese pitch-accent prompt protocol for Google Flow (`Omni 1.2 Flash` / `Veo 3.1`) + OSS TTS (`AivisSpeech`, `Style-Bert-VITS2`, `VOICEVOX`, `Fish Speech`) and OSS lip-sync (`LatentSync`, `MuseTalk`) hybrid workflow (reflected into `flow-lipsync` and `flow-audio`).
 
 ## Motion Agent（映像制作・品質審査ゲート）
 

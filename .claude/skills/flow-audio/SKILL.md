@@ -18,10 +18,17 @@ BGM の新規制作・差し替え、または画面外ナレーション／リ�
    - ※自動操作でのダウンロードが途中で止まる既知制約があるため、保存は手動で行う
 3. ダウンロードした音源を `projects/<YYYY-MM>-<slug>/assets/` に配置する
 
-### B. 外部音声・アフレコを用意する
+### B. 外部音声・アフレコを用意する（日本語イントネーション特化 OSS TTS 推奨）
+詳細比較・リップシンク連携: `docs/research/japanese-intonation-oss-guide.md`
+
 - 以下の場合は Google Flow の音声を使わず、外部ツール／別収録の音声ファイルを `projects/<YYYY-MM>-<slug>/assets/` に配置する：
   - 画面外ナレーション（アフレコ）
-  - `flow-lipsync` で日本語の抑揚が不自然になり、Remotion 側で差し替えると判断した場合
+  - `flow-lipsync` で日本語の抑揚・ピッチアクセントが不自然になった場合
+- **推奨 OSS（自然な日本語イントネーション重視）**:
+  - **AivisSpeech**（最優先）: Style-Bert-VITS2 系譜の高自然度 ＋ VOICEVOX 互換 UI で **モーラ単位のピッチアクセント手動修正** が可能
+  - **Style-Bert-VITS2**: 日本語 BERT 文脈理解による自然な抑揚・感情スライダー
+  - **VOICEVOX**: 軽量・高速・API 連携しやすい
+- **口パク差し替えが必要な場合**: 上記で生成した `.wav` と Google Flow 動画を **`LatentSync`**（高画質・512×512）または **`MuseTalk`**（30fps+ 高速・MIT）へ通してから `flow-to-remotion` へ渡す
 
 ---
 
