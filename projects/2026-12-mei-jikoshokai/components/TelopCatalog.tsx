@@ -168,13 +168,21 @@ const Segs: React.FC<{ segs: Seg[]; render?: (s: Seg) => React.CSSProperties }> 
   </>
 );
 
-/** Static layered telop (stroke layers stacked under a gradient fill). */
-export const StyledTelop: React.FC<{ style: TelopStyle; fontSize: number }> = ({ style, fontSize }) => {
+/** Static layered telop (stroke layers stacked under a gradient fill + optional left-to-right light reflection). */
+export const StyledTelop: React.FC<{ style: TelopStyle; fontSize: number; sheenProgress?: number }> = ({
+  style,
+  fontSize,
+  sheenProgress,
+}) => {
   const base: React.CSSProperties = {
     display: 'block',
     whiteSpace: 'nowrap',
     lineHeight: 1.15,
   };
+  // sheenProgress in [0, 1] sweeps the bright highlight from left (-30%) to right (130%)
+  const showSheen = sheenProgress !== undefined && sheenProgress > 0 && sheenProgress < 1;
+  const sheenBgPos = showSheen ? `${130 - sheenProgress * 160}% 0` : '130% 0';
+
   return (
     <div
       className="relative inline-block select-none"
@@ -223,6 +231,26 @@ export const StyledTelop: React.FC<{ style: TelopStyle; fontSize: number }> = ({
       <span style={{ ...base, position: 'relative', textShadow: style.textShadow }}>
         <Segs segs={style.segs} render={(s) => clipText(s.fill ?? style.fill)} />
       </span>
+      {showSheen && (
+        <span
+          aria-hidden
+          style={{
+            ...base,
+            position: 'absolute',
+            inset: 0,
+            pointerEvents: 'none',
+            backgroundImage:
+              'linear-gradient(110deg, transparent 28%, rgba(255,255,255,0.95) 50%, transparent 72%)',
+            backgroundSize: '220% 100%',
+            backgroundPosition: sheenBgPos,
+            WebkitBackgroundClip: 'text',
+            backgroundClip: 'text',
+            color: 'transparent',
+          }}
+        >
+          <Segs segs={style.segs} />
+        </span>
+      )}
     </div>
   );
 };
@@ -286,19 +314,32 @@ const useEntrance = (kind: Entrance, f: number): React.CSSProperties => {
   }
 };
 
-export const AnimatedTelop: React.FC<{ style: TelopStyle; fontSize: number; startFrame: number; exitFrame?: number }> = ({
-  style,
-  fontSize,
-  startFrame,
-  exitFrame,
-}) => {
+export const AnimatedTelop: React.FC<{
+  style: TelopStyle;
+  fontSize: number;
+  startFrame: number;
+  exitFrame?: number;
+  withSheen?: boolean;
+}> = ({ style, fontSize, startFrame, exitFrame, withSheen = true }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const f = Math.max(0, frame - startFrame);
   const motion = useEntrance(style.entrance, f);
   const exit =
     exitFrame === undefined
       ? 1
       : interpolate(frame, [exitFrame - 4, exitFrame], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+
+  // Left-to-right "キラーン" light reflection sweep across the letters
+  const sheenProgress = withSheen
+    ? interpolate(f, [6, 24], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+    : undefined;
+  const sparklePop = withSheen
+    ? spring({ frame: Math.max(0, f - 16), fps, config: { damping: 12, stiffness: 260 } })
+    : 0;
+  const sparkleScale = withSheen
+    ? interpolate(sparklePop, [0, 0.5, 1], [0, 1.3, 0])
+    : 0;
 
   return (
     <div
@@ -320,7 +361,22 @@ export const AnimatedTelop: React.FC<{ style: TelopStyle; fontSize: number; star
         </>
       )}
       <div className="relative">
-        <StyledTelop style={style} fontSize={fontSize} />
+        <StyledTelop style={style} fontSize={fontSize} sheenProgress={sheenProgress} />
+        {withSheen && sparkleScale > 0.02 && (
+          <svg
+            viewBox="0 0 24 24"
+            className="absolute -top-4 -right-5 w-12 h-12 text-white pointer-events-none"
+            style={{
+              transform: `scale(${sparkleScale}) rotate(${f * 6}deg)`,
+              filter: 'drop-shadow(0 0 8px rgba(255,255,255,0.9))',
+            }}
+          >
+            <path
+              fill="currentColor"
+              d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"
+            />
+          </svg>
+        )}
       </div>
     </div>
   );

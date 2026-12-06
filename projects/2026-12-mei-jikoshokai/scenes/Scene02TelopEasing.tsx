@@ -52,7 +52,7 @@ export const Scene02TelopEasing: React.FC<{ globalFrameOffset?: number }> = () =
   return (
     <AbsoluteFill className="bg-[#1C1412] text-[#FAF3EB] overflow-hidden">
       <AbsoluteFill>
-        <OffthreadVideo src={flowTalkingCreator} muted className="w-full h-full object-cover" />
+        <OffthreadVideo src={flowTalkingCreator} className="w-full h-full object-cover" />
       </AbsoluteFill>
 
       <div

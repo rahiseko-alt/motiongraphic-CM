@@ -34,7 +34,7 @@ export const Scene06Closing: React.FC<{ globalFrameOffset?: number }> = ({
     config: SPRING_PRESETS.hero,
   });
 
-  const outroFade = interpolate(localFrame, [205, 239], [1, 0], {
+  const outroFade = interpolate(localFrame, [95, 119], [1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });

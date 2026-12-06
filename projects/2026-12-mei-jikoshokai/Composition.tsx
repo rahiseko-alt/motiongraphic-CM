@@ -9,7 +9,6 @@ import { fade } from '@remotion/transitions/fade';
 import { Scene01Opener } from './scenes/Scene01Opener';
 import { Scene02TelopEasing } from './scenes/Scene02TelopEasing';
 import { Scene03MaskColor } from './scenes/Scene03MaskColor';
-import { Scene05Parallax } from './scenes/Scene05Parallax';
 import { SceneIllustMotion } from './scenes/SceneIllustMotion';
 import { SceneWipeEffects } from './scenes/SceneWipeEffects';
 import { SceneServicesCatalog } from './scenes/SceneServicesCatalog';
@@ -19,8 +18,8 @@ const WIDTH = 1080;
 const HEIGHT = 1920;
 const T = 15; // 0.25s crisp transition @ 60fps
 
-// Total: 240+420+360+300+360+360+450+240 - 7*15 = 2625 frames (43.75s)
-const FULL_DURATION = 2625;
+// Total: 240 + 475 + 360 + 360 + 360 + 450 + 120 - 6*15 = 2275 frames (37.9s)
+const FULL_DURATION = 2275;
 
 const MeiJikoshokaiFull: React.FC = () => (
   <TransitionSeries>
@@ -33,7 +32,7 @@ const MeiJikoshokaiFull: React.FC = () => (
       timing={linearTiming({ durationInFrames: T })}
     />
 
-    <TransitionSeries.Sequence durationInFrames={420}>
+    <TransitionSeries.Sequence durationInFrames={475}>
       <Scene02TelopEasing globalFrameOffset={240} />
     </TransitionSeries.Sequence>
 
@@ -44,15 +43,6 @@ const MeiJikoshokaiFull: React.FC = () => (
 
     <TransitionSeries.Sequence durationInFrames={360}>
       <Scene03MaskColor />
-    </TransitionSeries.Sequence>
-
-    <TransitionSeries.Transition
-      presentation={wipe({ direction: 'from-bottom' })}
-      timing={linearTiming({ durationInFrames: T })}
-    />
-
-    <TransitionSeries.Sequence durationInFrames={300}>
-      <Scene05Parallax />
     </TransitionSeries.Sequence>
 
     <TransitionSeries.Transition
@@ -79,7 +69,7 @@ const MeiJikoshokaiFull: React.FC = () => (
     />
 
     <TransitionSeries.Sequence durationInFrames={450}>
-      <SceneServicesCatalog globalFrameOffset={1380} />
+      <SceneServicesCatalog globalFrameOffset={1705} />
     </TransitionSeries.Sequence>
 
     <TransitionSeries.Transition
@@ -87,8 +77,8 @@ const MeiJikoshokaiFull: React.FC = () => (
       timing={linearTiming({ durationInFrames: T })}
     />
 
-    <TransitionSeries.Sequence durationInFrames={240}>
-      <Scene06Closing globalFrameOffset={1920} />
+    <TransitionSeries.Sequence durationInFrames={120}>
+      <Scene06Closing globalFrameOffset={2140} />
     </TransitionSeries.Sequence>
   </TransitionSeries>
 );
@@ -115,7 +105,7 @@ export const MeiJikoshokaiCompositions: React.FC = () => {
       <Composition
         id="MeiJikoshokai-Scene02"
         component={() => <Scene02TelopEasing globalFrameOffset={240} />}
-        durationInFrames={420}
+        durationInFrames={475}
         fps={60}
         width={WIDTH}
         height={HEIGHT}
@@ -124,14 +114,6 @@ export const MeiJikoshokaiCompositions: React.FC = () => {
         id="MeiJikoshokai-Scene03"
         component={Scene03MaskColor}
         durationInFrames={360}
-        fps={60}
-        width={WIDTH}
-        height={HEIGHT}
-      />
-      <Composition
-        id="MeiJikoshokai-Scene05"
-        component={Scene05Parallax}
-        durationInFrames={300}
         fps={60}
         width={WIDTH}
         height={HEIGHT}
@@ -154,7 +136,7 @@ export const MeiJikoshokaiCompositions: React.FC = () => {
       />
       <Composition
         id="MeiJikoshokai-Services"
-        component={() => <SceneServicesCatalog globalFrameOffset={1380} />}
+        component={() => <SceneServicesCatalog globalFrameOffset={1705} />}
         durationInFrames={450}
         fps={60}
         width={WIDTH}
@@ -162,8 +144,8 @@ export const MeiJikoshokaiCompositions: React.FC = () => {
       />
       <Composition
         id="MeiJikoshokai-Scene06"
-        component={() => <Scene06Closing globalFrameOffset={1920} />}
-        durationInFrames={240}
+        component={() => <Scene06Closing globalFrameOffset={2140} />}
+        durationInFrames={120}
         fps={60}
         width={WIDTH}
         height={HEIGHT}
