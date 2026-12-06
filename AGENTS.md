@@ -62,6 +62,7 @@ When creating video/image assets, storyboards, or Remotion CM projects in this r
   - `docs/studio-workflow.md`: Folder layout (`projects/<YYYY-MM>-<slug>/`), Remotion 60fps render settings, deterministic audio beat-sync (`audio_analysis.json`), and Git rules (`exports/*.mp4` excluded).
   - `docs/google-flow-playbook.md`: Verified Google Flow UI rules (current models `Omni 1.2 Flash` / `Veo 3.1 - Lite` / `Nano Banana 2.1`, deprecation warnings, 3-panel character sheets, cost guards, SceneBuilder extend/edit, and Remotion compositing patterns).
   - `docs/research/google-flow-youtube-report.md`, `docs/research/google-flow-lipsync-camerawork.md`, `docs/research/google-flow-lipsync-camerawork-x.md`: Verbatim research reports (consult when deeper context or prompt examples are needed).
+  - `docs/research/anti-ai-slop-guide.md`: Verbatim 3-part anti-AI-slop research report (10 video-AI rules + 9 Remotion/UI/design prohibitions + fact-check notes; reflected into `flow-base`, `flow-motiongraphic`, and `flow-to-remotion`).
 
 ## Motion Agent（映像制作・品質審査ゲート）
 
