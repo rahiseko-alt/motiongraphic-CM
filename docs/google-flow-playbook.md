@@ -1,7 +1,7 @@
 # Google Flow 実務プレイブック（実地検証済み）
 
 **最終検証日**: 2026-12-06（Google Flow ULTRA プラン / 日本環境で実地検証済み）
-**元調査**: [YouTube 5本 全編精読レポート](research/google-flow-youtube-report.md) / [日本語リップシンク＆カメラワーク調査レポート](research/google-flow-lipsync-camerawork.md)
+**元調査**: [YouTube 5本 全編精読レポート](research/google-flow-youtube-report.md) / [YouTube調査（リップシンク＆カメラワーク）](research/google-flow-lipsync-camerawork.md) / [X・公式調査レポート](research/google-flow-lipsync-camerawork-x.md)
 
 このファイルは、本リポジトリで Google Flow を用いて画像・動画素材を制作する際、**毎回最初に読み込んで従う実務ルール**です。
 
@@ -68,20 +68,31 @@
 
 ## 4. 日本語リップシンク・カメラワークのプロンプトの型（2026-12-06 調査反映）
 
-詳細は [日本語リップシンク＆カメラワーク調査レポート](research/google-flow-lipsync-camerawork.md) を参照。
+詳細は [YouTube調査レポート](research/google-flow-lipsync-camerawork.md) および [X・公式調査レポート](research/google-flow-lipsync-camerawork-x.md) を参照。
 
 ### 日本語リップシンク（`Omni 1.2 Flash`）の型
-- **プロンプト全体は英語、セリフのみ引用符（`「...」`）で日本語指定**（誤読しやすい漢字はひらがな推奨）。
-- **画角・動き**: クローズアップ〜バストアップ、頭の動きは最小限、3パネルキャラシート（顔アップ1箇所）を「素材」参照。
+- **尺別の発話量目安（推測含む目安）**: `6秒`＝15〜25文字程度（短文1〜2文）、`8秒`＝20〜35文字程度（1文をゆっくり区切る）。余白を残す。
+- **プロンプト全体は英語、セリフのみ引用符（`「...」`）で日本語指定**（誤読しやすい漢字はひらがな推奨、句読点 `、` `。` で間を指定。声質・間は英語で `warm, clear, natural, unhurried, natural pauses, subtle breaths` と併記）。
+- **画角・動き**: クローズアップ〜バストアップ、eye level、`locked or subtle camera`、頭の動き最小限、3パネルキャラシート（顔アップ1箇所）を「素材」参照。
 - **テンプレート**:
-  `One continuous shot, medium close-up of [被写体], looking directly into the camera with a gentle smile in [場所]. Soft natural studio lighting, realistic skin texture, minimal head movement. She speaks calmly in natural Japanese: 「[セリフ]」. Clear lip-sync, clean studio voice audio, no background music.`
-- **境界線**: 映像・背景修正は会話編集（1回1箇所＋`leave the rest unchanged`）で対応可。日本語イントネーション自体が不自然な場合は Remotion 側でアフレコに差し替える。
+  `In a single continuous shot, [被写体詳細]. Waist-up or medium close-up view at eye level, locked or subtle camera. Soft natural light. The person says: "[日本語セリフ]" The voice is [warm / clear / natural / unhurried]. Quiet room or environment sound only. No background music, no scene cuts, no on-screen text. Preserve exact facial features, lip movements synchronized to the dialogue.`
+- **リカバリーと境界線**:
+  - 口元ズレの微調整: `adjust lip movements to match the dialogue more accurately, keep everything else identical`（範囲は限定的）。
+  - 映像・背景修正: 会話編集（1回1箇所＋`leave the rest unchanged`）。
+  - 日本語イントネーション自体が不自然な場合: Remotion 側でアフレコに差し替える。
 
 ### テキスト指示によるカメラワーク・別アングルの型
-- **先頭にカメラ指示＋ワンカット語彙**: `One continuous shot, single unbroken tracking shot, no camera cuts.` を先頭に置き、`slow` / `smooth` / `gentle` で速度を抑える。
-- **180°回り込み**: `Animate [対象], rotate the camera 180 degrees smoothly around the subject, keep face consistent.`
-- **別アングル・要素差し替え（3要素分離）**: ①何を変えるか / ②何を変えないか（歩き方・カメラ・タイミングは `leave the rest unchanged`） / ③新しい見た目詳細。
-- **NG**: 後から `16:9` → `9:16` へ変換しない（最初から `9:16` で作る）。別被写体は古いチャットを閉じて新規チャットで生成する。
+- **先頭にカメラ指示＋ワンカット語彙＋速度制御**: `In a single continuous shot` / `One continuous shot, no cuts` を置き、`slow, subtle, steady` / `at a slow, steady speed` で速度を抑える。
+- **主要フレーズ**:
+  - 寄り: `slow steady push-in / dolly in toward the subject`（`starts medium, ends close-up`, `subject does not move`）
+  - 引き: `slow steady pull-out / dolly out`
+  - 横移動: `camera trucks left/right at walking speed` / `slow lateral pan`
+  - 回り込み: `slow orbit around the subject` / `rotate the camera 180 degrees smoothly`（`keep subject centered`）
+  - 俯瞰/煽り: `high angle looking down` / `low angle looking up`（角度を `10-15 degrees` 等で指定）
+- **別アングル・要素差し替え（Ingredient 参照）**:
+  - `Keep everything in the input video / reference identical: subject appearance, clothing, pose, lighting, background, expression. Change only the camera angle/movement to [over-the-shoulder / wide shot / macro close-up on product]. Slow, subtle, steady. Single continuous shot. Preserve all details.`
+  - 肩越し補足: `from behind the shoulder, soft foreground blur on head and shoulder`
+- **NG**: 複数方向の同時移動、後から `16:9` → `9:16` へ変換、古いチャットでの別被写体生成。
 
 ---
 
