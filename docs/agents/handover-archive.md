@@ -4,6 +4,28 @@ handover.md の保存上限（5 件）を超えて押し出された古いメモ
 会話開始時には読み込まれない。過去の経緯を掘り返すときだけ開く。新しいものを一番上に来るよう足す。
 
 ---
+## 2026-12-06 motiongraphic-CM-update・Motion-Agent を元のリポへ統合＋文字MGをプロ水準へ刷新
+
+**決めたこと**
+
+- 派生リポジトリ2本（`rahiseko-alt/motiongraphic-CM-update` の `main` と、`rahiseko-alt/Motion-Agent` の `claude/kind-galileo-4iws9n`）を元のリポジトリ `rahiseko-alt/motiongraphic-CM` の `main` へすべて統合した
+  - `motiongraphic-CM-update` から: `projects/2026-12-mei-jikoshokai/` の5幕29秒CM版・カード廃止キネティックMG・8種テロップカタログ・11サービス一覧・クラフトモンタージュを取り込み済み（`exports/MeiJikoshokai-Full.mp4` はローカルに残しつつ Git 管理外を維持）
+  - `Motion-Agent` から: `tools/motion.py`・`config/engines.json`・`docs/WORKFLOW.md`・`.claude/skills/motion-agent/`・`examples/`・`jobs/vern-cm-15s/`・`jobs/vern-cm-jp/` を取り込み、`AGENTS.md` と `.gitignore` に統合した
+- 4本目の文字主役モーショングラフィックス（`projects/2026-12-flow-practice/scenes/Scene04MotionGraphic.tsx`）をカード廃止・白黒/差し色反転・マッチカット・3Dパース・SVG軌跡・ラピッドカット構成へ全面刷新して再書き出しし、`.claude/skills/flow-motiongraphic/SKILL.md` にも脱パワポ基準を明文化した
+
+**次にやること**
+
+- 作り直した `projects/2026-12-flow-practice/exports/04_text_motiongraphic.mp4` と統合後の `projects/2026-12-mei-jikoshokai/`（および `jobs/vern-cm-jp/` 等の Motion Agent 資産）を確認し、次に着手する本格制作・改善案件を選ぶ
+- 自己紹介動画の BGM 有無・採用 BGM が決まれば `/flow-audio` → `/flow-to-remotion` で反映・再書き出しする
+- クラウドワークス案件（`kame_71`）の契約成立・仮払い確認後、恒平さんの直接指示が出てから納品する
+
+**未解決の問題**
+
+- `motiongraphic-CM-update` の別枝 `feat/lipsync-clip`（7.92秒リップシンク差し替え）は未マージ（必要なら取り込み可）
+- `Omni 1.2 Flash` の8秒上限および30文字超での破綻境界は未実測
+- クライアント側の契約同意・仮払い待ち、Flow Music 音源の手動ダウンロード待ち
+- `.template/` の初回クリーンアップは未実施（別件として保留）
+
 ## 2026-12-06 動画4本の実戦確認（実写・アニメ・3Dクレイ・文字MG）と6秒リップシンク実測
 
 **決めたこと**

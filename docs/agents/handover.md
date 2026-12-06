@@ -8,6 +8,29 @@
 
 ---
 
+## 2026-12-06 品質プライド思想（Craft Ethos）と辛口2体・両方90点以上必須の品質関門（flow-judge）を実装
+
+**決めたこと**
+
+- 制作者の品質プライドと思想を `docs/agents/craft-ethos.md` に明文化し、`AGENTS.md` に登録した（「出せたからOK」禁止・体験と感情から逆算・世界観とテンポ厳守・AI臭排除・独立審査必須）
+- 書き出し後の必須関門スキル `.claude/skills/flow-judge/SKILL.md` を新設し、`flow-to-remotion` の出口へ組み込んだ
+  - 独立した辛口サブエージェント2体（**審査官1：整合性・禁止ルール・AI臭19項目・技術品質の厳格チェックマン**／**審査官2：見て楽しいか・凄いと感動するか人間の感情だけを採点するチェックマン**）を並列起動し、**両方90点以上**を取るまで「完成」報告を禁止する（最大3ラウンド、未達なら不合格として正直報告）
+
+**次にやること**
+
+- 次に作る動画・CMでは、`flow-plan` の企画・世界観・テンポ関門を通して制作し、書き出し後に `flow-judge`（辛口2体・両方90点以上）を実際に回して実戦運用する
+- 自己紹介動画の BGM 有無・採用 BGM が決まれば `/flow-audio` → `/flow-to-remotion` → `/flow-judge` で反映・審査・再書き出しする
+- クラウドワークス案件（`kame_71`）の契約成立・仮払い確認後、恒平さんの直接指示が出てから納品する
+
+**未解決の問題**
+
+- `flow-judge`（辛口2体・90点以上関門）は新設直後のため、次回の制作物で初回実戦テストを行う
+- 新テンプレート適用後の Google Flow 日本語イントネーション改善度は未実測
+- `AivisSpeech` / `LatentSync` / `MuseTalk` はローカル環境へ未導入（必要時に導入）
+- `motiongraphic-CM-update` の別枝 `feat/lipsync-clip`（7.92秒リップシンク差し替え）は未マージ（必要なら取り込み可）
+- クライアント側の契約同意・仮払い待ち、Flow Music 音源の手動ダウンロード待ち
+- `.template/` の初回クリーンアップは未実施（別件として保留）
+
 ## 2026-12-06 技術ストック分離と「構成・世界観・テンポ整合性ゲート」を flow-plan へ追加
 
 **決めたこと**
@@ -88,28 +111,6 @@
 **未解決の問題**
 
 - `projects/2026-12-flow-practice/` の試作4本には、新ルール適用前に作ったピルバッジや英語サブタイトル等が残っている
-- `motiongraphic-CM-update` の別枝 `feat/lipsync-clip`（7.92秒リップシンク差し替え）は未マージ（必要なら取り込み可）
-- `Omni 1.2 Flash` の8秒上限および30文字超での破綻境界は未実測
-- クライアント側の契約同意・仮払い待ち、Flow Music 音源の手動ダウンロード待ち
-- `.template/` の初回クリーンアップは未実施（別件として保留）
-
-## 2026-12-06 motiongraphic-CM-update・Motion-Agent を元のリポへ統合＋文字MGをプロ水準へ刷新
-
-**決めたこと**
-
-- 派生リポジトリ2本（`rahiseko-alt/motiongraphic-CM-update` の `main` と、`rahiseko-alt/Motion-Agent` の `claude/kind-galileo-4iws9n`）を元のリポジトリ `rahiseko-alt/motiongraphic-CM` の `main` へすべて統合した
-  - `motiongraphic-CM-update` から: `projects/2026-12-mei-jikoshokai/` の5幕29秒CM版・カード廃止キネティックMG・8種テロップカタログ・11サービス一覧・クラフトモンタージュを取り込み済み（`exports/MeiJikoshokai-Full.mp4` はローカルに残しつつ Git 管理外を維持）
-  - `Motion-Agent` から: `tools/motion.py`・`config/engines.json`・`docs/WORKFLOW.md`・`.claude/skills/motion-agent/`・`examples/`・`jobs/vern-cm-15s/`・`jobs/vern-cm-jp/` を取り込み、`AGENTS.md` と `.gitignore` に統合した
-- 4本目の文字主役モーショングラフィックス（`projects/2026-12-flow-practice/scenes/Scene04MotionGraphic.tsx`）をカード廃止・白黒/差し色反転・マッチカット・3Dパース・SVG軌跡・ラピッドカット構成へ全面刷新して再書き出しし、`.claude/skills/flow-motiongraphic/SKILL.md` にも脱パワポ基準を明文化した
-
-**次にやること**
-
-- 作り直した `projects/2026-12-flow-practice/exports/04_text_motiongraphic.mp4` と統合後の `projects/2026-12-mei-jikoshokai/`（および `jobs/vern-cm-jp/` 等の Motion Agent 資産）を確認し、次に着手する本格制作・改善案件を選ぶ
-- 自己紹介動画の BGM 有無・採用 BGM が決まれば `/flow-audio` → `/flow-to-remotion` で反映・再書き出しする
-- クラウドワークス案件（`kame_71`）の契約成立・仮払い確認後、恒平さんの直接指示が出てから納品する
-
-**未解決の問題**
-
 - `motiongraphic-CM-update` の別枝 `feat/lipsync-clip`（7.92秒リップシンク差し替え）は未マージ（必要なら取り込み可）
 - `Omni 1.2 Flash` の8秒上限および30文字超での破綻境界は未実測
 - クライアント側の契約同意・仮払い待ち、Flow Music 音源の手動ダウンロード待ち
