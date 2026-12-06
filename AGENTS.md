@@ -48,3 +48,11 @@ records nothing.
 `/improve-codebase-architecture` -> pick a candidate -> `/grill-with-docs` or `/codebase-design` -> `/to-spec` -> `/to-tickets` -> `/implement`
 
 `/improve-codebase-architecture` is a survey: it explores the codebase and hands back candidates. It never rewrites code on its own. Only the candidate the user picks goes through the flow above.
+
+## Creative & Studio Rules (Google Flow / Remotion)
+
+When creating video/image assets, storyboards, or Remotion CM projects in this repo, **always read and follow these repo-local playbooks before generating assets or writing scenes**:
+
+- `docs/studio-workflow.md`: Folder layout (`projects/<YYYY-MM>-<slug>/`), Remotion 60fps render settings, deterministic audio beat-sync (`audio_analysis.json`), and Git rules (`exports/*.mp4` excluded).
+- `docs/google-flow-playbook.md`: Verified Google Flow UI rules (current models `Omni 1.2 Flash` / `Veo 3.1 - Lite` / `Nano Banana 2.1`, deprecation warnings, 3-panel character sheets, cost guards, SceneBuilder extend/edit, and Remotion compositing patterns).
+- `docs/research/google-flow-youtube-report.md`: Full verbatim reference report of 5 YouTube real-world Google Flow workflows (consult when deeper context or prompt examples are needed).
