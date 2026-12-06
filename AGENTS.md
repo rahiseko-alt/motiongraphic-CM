@@ -51,8 +51,14 @@ records nothing.
 
 ## Creative & Studio Rules (Google Flow / Remotion)
 
-When creating video/image assets, storyboards, or Remotion CM projects in this repo, **always read and follow these repo-local playbooks before generating assets or writing scenes**:
+When creating video/image assets, storyboards, or Remotion CM projects in this repo, **always start from `/flow-start`** (repo-local skills under `.claude/skills/flow-*/`) and follow the repo-local playbooks:
 
-- `docs/studio-workflow.md`: Folder layout (`projects/<YYYY-MM>-<slug>/`), Remotion 60fps render settings, deterministic audio beat-sync (`audio_analysis.json`), and Git rules (`exports/*.mp4` excluded).
-- `docs/google-flow-playbook.md`: Verified Google Flow UI rules (current models `Omni 1.2 Flash` / `Veo 3.1 - Lite` / `Nano Banana 2.1`, deprecation warnings, 3-panel character sheets, cost guards, SceneBuilder extend/edit, and Remotion compositing patterns).
-- `docs/research/google-flow-youtube-report.md`: Full verbatim reference report of 5 YouTube real-world Google Flow workflows (consult when deeper context or prompt examples are needed).
+- **Entry & diagnosis (supports mid-flight jump-in & revisions)**: `/flow-start` (`.claude/skills/flow-start/`) first checks whether this is a new project or a mid-flight revision/inspiration, then routes directly to only the needed skills (never forcing a restart from step 1 on revisions):
+  - **Planning & cut breakdown (new or diff-update)**: `/flow-plan` (defines scenes/durations/skill assignments, or updates only affected scenes on mid-flight changes)
+  - **Google Flow shared foundation**: `/flow-base` (pre-flight checks, 0-credit 3-panel character sheet, 360p→720p 2-stage generation, recovery & legal rules; skipped when no Flow clip is needed)
+  - **Use-case branches (all optional/selectable)**: `/flow-lipsync` (Japanese lip-sync with `Omni 1.2 Flash`), `/flow-camerawork` (text-driven camera motion & angle/prop edits with `Omni 1.2 Flash`), `/flow-broll` (low-cost 5-credit backgrounds & inserts with `Veo 3.1 - Lite`), `/flow-motiongraphic` (optional 0-credit Remotion motion graphics), `/flow-audio` (optional/skippable Flow Music BGM, external voiceover, and beat-sync JSON)
+  - **Shared exit & partial re-render**: `/flow-to-remotion` (trimming, compositing, native text/telop, BGM ducking, and full or single-scene 60fps render)
+- **Reference playbooks & reports**:
+  - `docs/studio-workflow.md`: Folder layout (`projects/<YYYY-MM>-<slug>/`), Remotion 60fps render settings, deterministic audio beat-sync (`audio_analysis.json`), and Git rules (`exports/*.mp4` excluded).
+  - `docs/google-flow-playbook.md`: Verified Google Flow UI rules (current models `Omni 1.2 Flash` / `Veo 3.1 - Lite` / `Nano Banana 2.1`, deprecation warnings, 3-panel character sheets, cost guards, SceneBuilder extend/edit, and Remotion compositing patterns).
+  - `docs/research/google-flow-youtube-report.md`, `docs/research/google-flow-lipsync-camerawork.md`, `docs/research/google-flow-lipsync-camerawork-x.md`: Verbatim research reports (consult when deeper context or prompt examples are needed).
