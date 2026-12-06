@@ -1,52 +1,71 @@
 import React from 'react';
-import { Audio, Composition, Folder, Series, interpolate } from 'remotion';
-import bgmAudio from './assets/bgm.wav';
-import { Scene01Opener } from './scenes/Scene01Opener';
+import { Composition, Folder } from 'remotion';
+import { TransitionSeries, linearTiming } from '@remotion/transitions';
+import { wipe } from '@remotion/transitions/wipe';
+import { slide } from '@remotion/transitions/slide';
+import { iris } from '@remotion/transitions/iris';
+import { fade } from '@remotion/transitions/fade';
 import { Scene02TelopEasing } from './scenes/Scene02TelopEasing';
-import { Scene03MaskColor } from './scenes/Scene03MaskColor';
-import { Scene04BeatTransition } from './scenes/Scene04BeatTransition';
-import { Scene05Parallax } from './scenes/Scene05Parallax';
+import { SceneIllustMotion } from './scenes/SceneIllustMotion';
+import { SceneCraftMontage } from './scenes/SceneCraftMontage';
+import { SceneServicesCatalog } from './scenes/SceneServicesCatalog';
 import { Scene06Closing } from './scenes/Scene06Closing';
 
-// BGM ducking under the creator's voice in Scene02 (global frames 240..600).
-const SCENE02_START = 240;
-const SCENE02_END = 600;
-const BGM_FULL = 1;
-const BGM_DUCKED = 0.22; // ≈ -13 dB so the voice stays clearly intelligible
-const DUCK_RAMP = 12; // 0.2s fade down / up
+const WIDTH = 1080;
+const HEIGHT = 1920;
+const T = 15; // 0.25s crisp transition @ 60fps
 
-const bgmDuckedVolume = (globalFrame: number) =>
-  interpolate(
-    globalFrame,
-    [SCENE02_START - DUCK_RAMP, SCENE02_START, SCENE02_END - DUCK_RAMP, SCENE02_END],
-    [BGM_FULL, BGM_DUCKED, BGM_DUCKED, BGM_FULL],
-    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' },
-  );
+// 5-Act Commercial Structure:
+// Act 1: Instant Lip-Sync Presenter + 8 Signature Telops (475f)
+// Act 2: Storytelling Animation & Motion Graphics (340f)
+// Act 3: Editing, Color Grading & VFX Montage (420f)
+// Act 4: Cardless 11-Service Capabilities Showcase (450f)
+// Act 5: Crisp 2-Second Closing (120f)
+// Total: 475 + 340 + 420 + 450 + 120 - 4*15 = 1745 frames (29.08s)
+const FULL_DURATION = 1745;
 
 const MeiJikoshokaiFull: React.FC = () => (
-  <>
-    <Audio src={bgmAudio} volume={bgmDuckedVolume} />
-    <Series>
-      <Series.Sequence durationInFrames={240}>
-        <Scene01Opener />
-      </Series.Sequence>
-      <Series.Sequence durationInFrames={360}>
-        <Scene02TelopEasing globalFrameOffset={240} />
-      </Series.Sequence>
-      <Series.Sequence durationInFrames={360}>
-        <Scene03MaskColor />
-      </Series.Sequence>
-      <Series.Sequence durationInFrames={360}>
-        <Scene04BeatTransition globalFrameOffset={960} />
-      </Series.Sequence>
-      <Series.Sequence durationInFrames={360}>
-        <Scene05Parallax />
-      </Series.Sequence>
-      <Series.Sequence durationInFrames={480}>
-        <Scene06Closing globalFrameOffset={1680} />
-      </Series.Sequence>
-    </Series>
-  </>
+  <TransitionSeries>
+    <TransitionSeries.Sequence durationInFrames={475}>
+      <Scene02TelopEasing globalFrameOffset={0} />
+    </TransitionSeries.Sequence>
+
+    <TransitionSeries.Transition
+      presentation={iris({ width: WIDTH, height: HEIGHT })}
+      timing={linearTiming({ durationInFrames: T })}
+    />
+
+    <TransitionSeries.Sequence durationInFrames={340}>
+      <SceneIllustMotion />
+    </TransitionSeries.Sequence>
+
+    <TransitionSeries.Transition
+      presentation={wipe({ direction: 'from-left' })}
+      timing={linearTiming({ durationInFrames: T })}
+    />
+
+    <TransitionSeries.Sequence durationInFrames={420}>
+      <SceneCraftMontage />
+    </TransitionSeries.Sequence>
+
+    <TransitionSeries.Transition
+      presentation={slide({ direction: 'from-bottom' })}
+      timing={linearTiming({ durationInFrames: T })}
+    />
+
+    <TransitionSeries.Sequence durationInFrames={450}>
+      <SceneServicesCatalog globalFrameOffset={1190} />
+    </TransitionSeries.Sequence>
+
+    <TransitionSeries.Transition
+      presentation={fade()}
+      timing={linearTiming({ durationInFrames: T })}
+    />
+
+    <TransitionSeries.Sequence durationInFrames={120}>
+      <Scene06Closing globalFrameOffset={1625} />
+    </TransitionSeries.Sequence>
+  </TransitionSeries>
 );
 
 export const MeiJikoshokaiCompositions: React.FC = () => {
@@ -55,93 +74,50 @@ export const MeiJikoshokaiCompositions: React.FC = () => {
       <Composition
         id="MeiJikoshokai-Full"
         component={MeiJikoshokaiFull}
-        durationInFrames={2160}
+        durationInFrames={FULL_DURATION}
         fps={60}
-        width={1080}
-        height={1920}
+        width={WIDTH}
+        height={HEIGHT}
       />
       <Composition
-        id="MeiJikoshokai-Scene01"
-        component={() => (
-          <>
-            <Audio src={bgmAudio} startFrom={0} endAt={240} />
-            <Scene01Opener />
-          </>
-        )}
-        durationInFrames={240}
+        id="MeiJikoshokai-Act1-Presenter"
+        component={() => <Scene02TelopEasing globalFrameOffset={0} />}
+        durationInFrames={475}
         fps={60}
-        width={1080}
-        height={1920}
+        width={WIDTH}
+        height={HEIGHT}
       />
       <Composition
-        id="MeiJikoshokai-Scene02"
-        component={() => (
-          <>
-            <Audio
-              src={bgmAudio}
-              startFrom={240}
-              endAt={600}
-              volume={(f) => bgmDuckedVolume(f + SCENE02_START)}
-            />
-            <Scene02TelopEasing globalFrameOffset={240} />
-          </>
-        )}
-        durationInFrames={360}
+        id="MeiJikoshokai-Act2-Story"
+        component={SceneIllustMotion}
+        durationInFrames={340}
         fps={60}
-        width={1080}
-        height={1920}
+        width={WIDTH}
+        height={HEIGHT}
       />
       <Composition
-        id="MeiJikoshokai-Scene03"
-        component={() => (
-          <>
-            <Audio src={bgmAudio} startFrom={600} endAt={960} />
-            <Scene03MaskColor />
-          </>
-        )}
-        durationInFrames={360}
+        id="MeiJikoshokai-Act3-Craft"
+        component={SceneCraftMontage}
+        durationInFrames={420}
         fps={60}
-        width={1080}
-        height={1920}
+        width={WIDTH}
+        height={HEIGHT}
       />
       <Composition
-        id="MeiJikoshokai-Scene04"
-        component={() => (
-          <>
-            <Audio src={bgmAudio} startFrom={960} endAt={1320} />
-            <Scene04BeatTransition globalFrameOffset={960} />
-          </>
-        )}
-        durationInFrames={360}
+        id="MeiJikoshokai-Act4-Services"
+        component={() => <SceneServicesCatalog globalFrameOffset={1190} />}
+        durationInFrames={450}
         fps={60}
-        width={1080}
-        height={1920}
+        width={WIDTH}
+        height={HEIGHT}
       />
       <Composition
-        id="MeiJikoshokai-Scene05"
-        component={() => (
-          <>
-            <Audio src={bgmAudio} startFrom={1320} endAt={1680} />
-            <Scene05Parallax />
-          </>
-        )}
-        durationInFrames={360}
+        id="MeiJikoshokai-Act5-Closing"
+        component={() => <Scene06Closing globalFrameOffset={1625} />}
+        durationInFrames={120}
         fps={60}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="MeiJikoshokai-Scene06"
-        component={() => (
-          <>
-            <Audio src={bgmAudio} startFrom={1680} endAt={2160} />
-            <Scene06Closing globalFrameOffset={1680} />
-          </>
-        )}
-        durationInFrames={480}
-        fps={60}
-        width={1080}
-        height={1920}
+        width={WIDTH}
+        height={HEIGHT}
       />
     </Folder>
   );

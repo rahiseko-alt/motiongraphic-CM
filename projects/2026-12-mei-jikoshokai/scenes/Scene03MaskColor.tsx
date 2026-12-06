@@ -12,7 +12,8 @@ import { Palette, Sparkles } from 'lucide-react';
 import { SPRING_PRESETS } from '../../../src/shared/motion/presets';
 import flowBeautySerum from '../assets/flow_beauty_serum.mp4';
 
-const CALLOUT_LINE = 'M 220 680 L 340 560 L 660 560';
+const CALLOUT_ANCHOR = { x: 630, y: 820 };
+const CALLOUT_LINE = 'M 630 820 L 735 445 L 1024 445';
 
 const BOKEH_DOTS = [
   { x: 160, y: 420, size: 34, speed: 0.9, delay: 0 },
@@ -94,16 +95,32 @@ export const Scene03MaskColor: React.FC = () => {
         </AbsoluteFill>
       )}
 
-      {/* Wipe Divider during Color Phase */}
+      {/* Wipe Divider during Color Phase (clamped & faded at edges so it never clips) */}
       {isColorPhase && (
-        <div
-          className="absolute top-0 bottom-0 w-1.5 bg-[#FAF3EB] shadow-2xl z-20"
-          style={{ left: `${wipePct}%` }}
-        >
-          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full bg-[#1C1412] text-[#FAF3EB] text-xl font-extrabold whitespace-nowrap border border-[#F4C2A1]/40 shadow-xl">
+        <>
+          <div
+            className="absolute top-0 bottom-0 w-1.5 bg-[#FAF3EB] shadow-2xl z-20"
+            style={{
+              left: `${wipePct}%`,
+              opacity: interpolate(wipePct, [0, 5, 95, 100], [0, 1, 1, 0], {
+                extrapolateLeft: 'clamp',
+                extrapolateRight: 'clamp',
+              }),
+            }}
+          />
+          <div
+            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full bg-[#1C1412] text-[#FAF3EB] text-xl font-extrabold whitespace-nowrap border border-[#F4C2A1]/40 shadow-xl z-20"
+            style={{
+              left: `${Math.max(14, Math.min(86, wipePct))}%`,
+              opacity: interpolate(wipePct, [0, 8, 92, 100], [0, 1, 1, 0], {
+                extrapolateLeft: 'clamp',
+                extrapolateRight: 'clamp',
+              }),
+            }}
+          >
             暖色仕上げ
           </div>
-        </div>
+        </>
       )}
 
       {/* Warm Light Leak & Floating Bokeh Effects during Product Effect Phase */}
@@ -145,6 +162,26 @@ export const Scene03MaskColor: React.FC = () => {
             viewBox="0 0 1080 1920"
             className="absolute inset-0 w-full h-full pointer-events-none z-10"
           >
+            <circle
+              cx={CALLOUT_ANCHOR.x}
+              cy={CALLOUT_ANCHOR.y}
+              r={18}
+              fill="rgba(255, 248, 240, 0.25)"
+              opacity={interpolate(lineProgress, [0, 0.2], [0, 1], {
+                extrapolateLeft: 'clamp',
+                extrapolateRight: 'clamp',
+              })}
+            />
+            <circle
+              cx={CALLOUT_ANCHOR.x}
+              cy={CALLOUT_ANCHOR.y}
+              r={8}
+              fill="#FFF8F0"
+              opacity={interpolate(lineProgress, [0, 0.2], [0, 1], {
+                extrapolateLeft: 'clamp',
+                extrapolateRight: 'clamp',
+              })}
+            />
             <path
               d={CALLOUT_LINE}
               fill="none"
@@ -157,7 +194,7 @@ export const Scene03MaskColor: React.FC = () => {
           </svg>
 
           <div
-            className="absolute left-[340px] top-[450px] z-20 px-6 py-4 rounded-2xl bg-[#1C1412]/75 border border-[#F4C2A1]/50 backdrop-blur-md shadow-2xl"
+            className="absolute right-[56px] top-[318px] z-20 px-6 py-4 rounded-2xl bg-[#1C1412]/75 border border-[#F4C2A1]/50 backdrop-blur-md shadow-2xl"
             style={{
               opacity: badgeEnter,
               transform: `translateY(${interpolate(badgeEnter, [0, 1], [16, 0])}px)`,
