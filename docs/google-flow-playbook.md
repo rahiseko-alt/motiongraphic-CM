@@ -1,7 +1,7 @@
 # Google Flow 実務プレイブック（実地検証済み）
 
 **最終検証日**: 2026-12-06（Google Flow ULTRA プラン / 日本環境で実地検証済み）
-**元調査**: [YouTube 5本 全編精読レポート](research/google-flow-youtube-report.md)
+**元調査**: [YouTube 5本 全編精読レポート](research/google-flow-youtube-report.md) / [日本語リップシンク＆カメラワーク調査レポート](research/google-flow-lipsync-camerawork.md)
 
 このファイルは、本リポジトリで Google Flow を用いて画像・動画素材を制作する際、**毎回最初に読み込んで従う実務ルール**です。
 
@@ -66,13 +66,30 @@
 
 ---
 
-## 4. 現在の UI 仕様・制約と今後の知見追加対象
+## 4. 日本語リップシンク・カメラワークのプロンプトの型（2026-12-06 調査反映）
+
+詳細は [日本語リップシンク＆カメラワーク調査レポート](research/google-flow-lipsync-camerawork.md) を参照。
+
+### 日本語リップシンク（`Omni 1.2 Flash`）の型
+- **プロンプト全体は英語、セリフのみ引用符（`「...」`）で日本語指定**（誤読しやすい漢字はひらがな推奨）。
+- **画角・動き**: クローズアップ〜バストアップ、頭の動きは最小限、3パネルキャラシート（顔アップ1箇所）を「素材」参照。
+- **テンプレート**:
+  `One continuous shot, medium close-up of [被写体], looking directly into the camera with a gentle smile in [場所]. Soft natural studio lighting, realistic skin texture, minimal head movement. She speaks calmly in natural Japanese: 「[セリフ]」. Clear lip-sync, clean studio voice audio, no background music.`
+- **境界線**: 映像・背景修正は会話編集（1回1箇所＋`leave the rest unchanged`）で対応可。日本語イントネーション自体が不自然な場合は Remotion 側でアフレコに差し替える。
+
+### テキスト指示によるカメラワーク・別アングルの型
+- **先頭にカメラ指示＋ワンカット語彙**: `One continuous shot, single unbroken tracking shot, no camera cuts.` を先頭に置き、`slow` / `smooth` / `gentle` で速度を抑える。
+- **180°回り込み**: `Animate [対象], rotate the camera 180 degrees smoothly around the subject, keep face consistent.`
+- **別アングル・要素差し替え（3要素分離）**: ①何を変えるか / ②何を変えないか（歩き方・カメラ・タイミングは `leave the rest unchanged`） / ③新しい見た目詳細。
+- **NG**: 後から `16:9` → `9:16` へ変換しない（最初から `9:16` で作る）。別被写体は古いチャットを閉じて新規チャットで生成する。
+
+---
+
+## 5. 現在の UI 仕様・制約と今後の未確認課題
 
 - **手動の投げ縄・ボックス・ブラシツールは現在なし**: 画像エディタ左側は「切り抜き」のみ。部分修正はすべてテキスト指示で行う。
-- **カメラワーク専用プリセットボタンは現在なし**: 回り込みやパン等はプロンプトの文章で指示する。
-- **今後知見を追加すべき未確立領域**:
-  1. **`Omni 1.2 Flash` 日本語リップシンク安定手順**: 何秒に何文字まで破綻しないか、ひらがな・句読点表記、口元の画角など、日本語発声を安定させる具体的な型。
-  2. **カメラワーク／別アングル指示のプロンプトの型**: 既存動画の別アングル生成や狙ったカメラワークを安定して引き出すテキスト指示の型。
+- **カメラワーク専用プリセットボタンは現在なし**: 回り込みやパン等は上記プロンプトの文章で指示する。
+- **未確認課題**: `Omni 1.2 Flash` における「6秒／8秒ごとの厳密な日本語最大文字数上限」の定量データは未取得（実戦テストで記録を追加予定）。
 - **日本のクレジット・権利ルール**:
   - 日本アカウントではクレジットの追加購入不可（月枠消費で翌月待ち）。
   - すべての動画に **SynthID 電子透かし** が入る。SNS 投稿時は AI 生成明示義務、実在人物・他社キャラ模倣禁止を遵守する。
