@@ -7,17 +7,13 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import { Pencil, Sparkles, TrendingUp } from 'lucide-react';
+import { evolvePath } from '@remotion/paths';
+import { Pencil, Sparkles } from 'lucide-react';
 import { SPRING_PRESETS } from '../../../src/shared/motion/presets';
 import irasutoyaWorried from '../assets/irasutoya_worried.jpg';
 import irasutoyaHappy from '../assets/irasutoya_happy.jpg';
 
-const BARS = [
-  { label: '1週目', targetPct: 32, delay: 12 },
-  { label: '2週目', targetPct: 52, delay: 20 },
-  { label: '3週目', targetPct: 74, delay: 28 },
-  { label: '4週目', targetPct: 96, delay: 36 },
-];
+const SWEEP_PATH = 'M 40 160 C 220 20, 420 210, 620 70 C 780 -20, 920 110, 1020 35';
 
 const SPARKLE_SPOTS = [
   { x: 110, y: 310, size: 38, delay: 0 },
@@ -77,13 +73,11 @@ export const SceneIllustMotion: React.FC = () => {
     config: SPRING_PRESETS.snappy,
   });
 
-  // Animated KPI counters
-  const countProgress = interpolate(p2Frame, [12, 85], [0, 1], {
+  const curveProgress = interpolate(p2Frame, [10, 95], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const viewsMultiplier = (1 + countProgress * 2.2).toFixed(1);
-  const retentionBoost = Math.round(countProgress * 48);
+  const evolvedCurve = evolvePath(curveProgress, SWEEP_PATH);
 
   return (
     <AbsoluteFill className="bg-[#FBF4E5] text-[#1C1412] overflow-hidden select-none">
@@ -239,54 +233,70 @@ export const SceneIllustMotion: React.FC = () => {
             </div>
           </div>
 
-          {/* Infographic Bar Chart & Count-up KPI Card */}
+          {/* Cardless Kinetic Motion Graphic: Sweeping SVG curve + Floating Typographic Pillars */}
           <div
-            className="relative z-10 rounded-[32px] bg-[#1C1412] text-[#FAF3EB] p-8 shadow-2xl border border-[#F4C2A1]/25"
+            className="relative z-10 flex flex-col gap-6"
             style={{
               opacity: cardEnter,
-              transform: `translateY(${interpolate(cardEnter, [0, 1], [36, 0])}px)`,
+              transform: `translateY(${interpolate(cardEnter, [0, 1], [28, 0])}px)`,
             }}
           >
-            <div className="flex items-center justify-between gap-4 mb-6">
-              <div>
-                <div className="inline-flex items-center gap-1.5 text-lg font-bold text-[#F29F67] tracking-wider">
-                  <TrendingUp className="w-5 h-5" />
-                  INFOGRAPHIC DEMO
-                </div>
-                <div
-                  className="mt-1 text-5xl font-black text-[#FAF3EB]"
-                  style={{ fontVariantNumeric: 'tabular-nums' }}
-                >
-                  再生数 <span className="text-[#FFD166]">{viewsMultiplier}</span>倍
-                </div>
-              </div>
-              <div
-                className="px-5 py-3 rounded-2xl bg-[#E86A58]/20 border border-[#E86A58]/50 text-right"
-                style={{ fontVariantNumeric: 'tabular-nums' }}
-              >
-                <div className="text-base font-bold text-[#F4C2A1]">視聴維持率</div>
-                <div className="text-3xl font-black text-[#FAF3EB]">+{retentionBoost}%</div>
-              </div>
-            </div>
+            <svg viewBox="0 0 1060 190" className="w-full h-36 overflow-visible">
+              <defs>
+                <linearGradient id="illustRibbon" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#E86A58" />
+                  <stop offset="50%" stopColor="#F29F67" />
+                  <stop offset="100%" stopColor="#1C1412" />
+                </linearGradient>
+              </defs>
+              <path
+                d={SWEEP_PATH}
+                fill="none"
+                stroke="rgba(28,20,18,0.1)"
+                strokeWidth="12"
+                strokeLinecap="round"
+              />
+              <path
+                d={SWEEP_PATH}
+                fill="none"
+                stroke="url(#illustRibbon)"
+                strokeWidth="12"
+                strokeLinecap="round"
+                strokeDasharray={evolvedCurve.strokeDasharray}
+                strokeDashoffset={evolvedCurve.strokeDashoffset}
+              />
+            </svg>
 
-            {/* Animated Bar Chart */}
-            <div className="grid grid-cols-4 gap-5 items-end h-[210px] pt-4 px-2">
-              {BARS.map((bar) => {
-                const grow = spring({
-                  frame: Math.max(0, p2Frame - bar.delay),
+            <div className="grid grid-cols-3 gap-6 text-center px-2">
+              {[
+                { num: '01', word: '構成設計', delay: 16 },
+                { num: '02', word: 'テンポ演出', delay: 26 },
+                { num: '03', word: '世界観', delay: 36 },
+              ].map((p) => {
+                const pop = spring({
+                  frame: Math.max(0, p2Frame - p.delay),
                   fps,
                   config: SPRING_PRESETS.pop,
                 });
-                const hPct = Math.round(bar.targetPct * grow);
                 return (
-                  <div key={bar.label} className="flex flex-col items-center h-full justify-end">
-                    <div
-                      className="w-full rounded-t-2xl bg-gradient-to-t from-[#E86A58] via-[#F29F67] to-[#FFD166] shadow-md"
-                      style={{ height: `${hPct}%` }}
-                    />
-                    <span className="mt-2.5 text-xl font-bold text-[#EBD9C8]">
-                      {bar.label}
+                  <div
+                    key={p.num}
+                    className="flex flex-col items-center"
+                    style={{
+                      opacity: pop,
+                      transform: `translateY(${interpolate(pop, [0, 1], [24, 0])}px) scale(${interpolate(pop, [0, 1], [0.85, 1])})`,
+                    }}
+                  >
+                    <span className="text-xl font-black tracking-widest text-[#E86A58]">
+                      {p.num}
                     </span>
+                    <span className="mt-1 text-4xl font-black text-[#1C1412] tracking-tight">
+                      {p.word}
+                    </span>
+                    <div
+                      className="mt-2 h-1.5 rounded-full bg-[#E86A58]"
+                      style={{ width: `${Math.round(90 * pop)}px` }}
+                    />
                   </div>
                 );
               })}
@@ -295,8 +305,8 @@ export const SceneIllustMotion: React.FC = () => {
 
           {/* Bottom Caption */}
           <div className="relative z-10 text-center">
-            <div className="inline-block px-7 py-3.5 rounded-2xl bg-[#1C1412] text-[#FAF3EB] text-3xl font-extrabold shadow-xl">
-              円形ワイプ・動くグラフ・数字演出まで対応
+            <div className="text-3xl font-black text-[#1C1412] tracking-tight">
+              円形ワイプ・キャラクター・モーショングラフィックまで対応
             </div>
           </div>
         </AbsoluteFill>
