@@ -95,11 +95,11 @@ export const Scene02TelopEasing: React.FC<{ globalFrameOffset?: number }> = () =
 
       {/* Solo: one telop per beat */}
       {current && (
-        <div className="absolute inset-x-0 bottom-36 z-20 flex flex-col items-center">
+        <div className="absolute inset-x-0 bottom-36 z-20 px-10 flex flex-col items-center">
           <AnimatedTelop
             key={current.id}
             style={current}
-            fontSize={current.id === '01' ? 112 : 124}
+            fontSize={current.id === '01' ? 92 : 100}
             startFrame={SOLO_START + soloIndex * BEAT}
             exitFrame={SOLO_START + (soloIndex + 1) * BEAT}
           />
@@ -111,16 +111,16 @@ export const Scene02TelopEasing: React.FC<{ globalFrameOffset?: number }> = () =
 
       {/* Grid: all 8 together */}
       {frame >= GRID_START && (
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-8">
-          <div className="grid grid-cols-2 gap-x-6 gap-y-14 w-full">
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-10">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-12 w-full">
             {TELOP_STYLES.map((s, i) => (
-              <div key={s.id} className="flex justify-center items-center h-[150px]">
-                <AnimatedTelop style={s} fontSize={s.id === '01' ? 58 : 72} startFrame={GRID_START + i * 3} />
+              <div key={s.id} className="flex justify-center items-center h-[140px]">
+                <AnimatedTelop style={s} fontSize={s.id === '01' ? 48 : 56} startFrame={GRID_START + i * 3} />
               </div>
             ))}
           </div>
           <div
-            className="mt-20 text-5xl font-extrabold tracking-tight text-center"
+            className="mt-16 text-5xl font-extrabold tracking-tight text-center"
             style={{
               opacity: captionEnter,
               transform: `translateY(${interpolate(captionEnter, [0, 1], [30, 0])}px)`,

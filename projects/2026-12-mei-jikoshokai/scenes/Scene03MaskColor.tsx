@@ -95,16 +95,32 @@ export const Scene03MaskColor: React.FC = () => {
         </AbsoluteFill>
       )}
 
-      {/* Wipe Divider during Color Phase */}
+      {/* Wipe Divider during Color Phase (clamped & faded at edges so it never clips) */}
       {isColorPhase && (
-        <div
-          className="absolute top-0 bottom-0 w-1.5 bg-[#FAF3EB] shadow-2xl z-20"
-          style={{ left: `${wipePct}%` }}
-        >
-          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full bg-[#1C1412] text-[#FAF3EB] text-xl font-extrabold whitespace-nowrap border border-[#F4C2A1]/40 shadow-xl">
+        <>
+          <div
+            className="absolute top-0 bottom-0 w-1.5 bg-[#FAF3EB] shadow-2xl z-20"
+            style={{
+              left: `${wipePct}%`,
+              opacity: interpolate(wipePct, [0, 5, 95, 100], [0, 1, 1, 0], {
+                extrapolateLeft: 'clamp',
+                extrapolateRight: 'clamp',
+              }),
+            }}
+          />
+          <div
+            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full bg-[#1C1412] text-[#FAF3EB] text-xl font-extrabold whitespace-nowrap border border-[#F4C2A1]/40 shadow-xl z-20"
+            style={{
+              left: `${Math.max(14, Math.min(86, wipePct))}%`,
+              opacity: interpolate(wipePct, [0, 8, 92, 100], [0, 1, 1, 0], {
+                extrapolateLeft: 'clamp',
+                extrapolateRight: 'clamp',
+              }),
+            }}
+          >
             暖色仕上げ
           </div>
-        </div>
+        </>
       )}
 
       {/* Warm Light Leak & Floating Bokeh Effects during Product Effect Phase */}

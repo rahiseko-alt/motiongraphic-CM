@@ -16,17 +16,17 @@ const CURVE_PATH = 'M 16 128 C 90 120, 140 24, 230 56 C 300 82, 355 20, 440 18';
 
 export const Scene05Parallax: React.FC = () => {
   const localFrame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
 
   const headerEnter = spring({ frame: localFrame, fps, config: SPRING_PRESETS.snappy });
 
-  // 3-layer parallax drift across 360 frames
-  const bgY = interpolate(localFrame, [0, 360], [0, -60]);
-  const bgScale = interpolate(localFrame, [0, 360], [1.06, 1.14]);
-  const midCardY = interpolate(localFrame, [0, 360], [40, -50]);
-  const fgPillY = interpolate(localFrame, [0, 360], [90, -110]);
+  // 3-layer parallax drift across scene duration (all layers stay strictly inside safe margins)
+  const bgY = interpolate(localFrame, [0, durationInFrames], [0, -56]);
+  const bgScale = interpolate(localFrame, [0, durationInFrames], [1.06, 1.14]);
+  const midCardY = interpolate(localFrame, [0, durationInFrames], [24, -48]);
+  const fgPillY = interpolate(localFrame, [0, durationInFrames], [0, -110]);
 
-  const pathProgress = interpolate(localFrame, [30, 150], [0, 1], {
+  const pathProgress = interpolate(localFrame, [24, 130], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
