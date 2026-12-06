@@ -204,7 +204,7 @@ export const SceneIllustMotion: React.FC = () => {
           <div className="relative z-10">
             <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#E86A58] text-[#FAF3EB] text-2xl font-bold tracking-wider shadow-lg">
               <Sparkles className="w-6 h-6" />
-              技 06 ／ 動くイラスト＆グラフ解説
+              01 · STORYTELLING & ANIMATION
             </div>
             <h2 className="mt-5 text-[52px] font-extrabold tracking-tight leading-tight text-[#1C1412]">
               丸投げOK！<span className="text-[#E86A58]">伝わる動画</span>へ

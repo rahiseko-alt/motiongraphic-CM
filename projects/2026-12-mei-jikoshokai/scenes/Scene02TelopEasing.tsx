@@ -75,7 +75,7 @@ export const Scene02TelopEasing: React.FC<{ globalFrameOffset?: number }> = () =
       >
         <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#1C1412]/80 border border-[#F4C2A1]/45 backdrop-blur-md text-[#F4C2A1] text-2xl font-bold tracking-wider shadow-lg">
           <Sparkles className="w-6 h-6 text-[#F29F67]" />
-          技 01・02 ／ テロップ表現
+          PORTFOLIO · TELOP & DIRECTION
         </div>
         {current && (
           <div className="px-5 py-2.5 rounded-full bg-[#1C1412]/80 text-[#FAF3EB] text-2xl font-extrabold tracking-wider" style={{ fontVariantNumeric: 'tabular-nums' }}>
@@ -87,8 +87,8 @@ export const Scene02TelopEasing: React.FC<{ globalFrameOffset?: number }> = () =
       {/* Intro line */}
       {frame < SOLO_START && (
         <div className="absolute inset-x-0 bottom-40 z-20 flex justify-center" style={{ opacity: introOpacity }}>
-          <div className="px-7 py-3.5 rounded-2xl bg-[#1C1412]/80 border border-[#FAF3EB]/25 backdrop-blur-md text-4xl font-bold shadow-xl">
-            テロップは、どんなテイストでも。
+          <div className="text-5xl font-black tracking-tight text-[#FAF3EB] drop-shadow-2xl">
+            伝わる映像を、丸ごとお任せ。
           </div>
         </div>
       )}
