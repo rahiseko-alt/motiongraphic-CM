@@ -8,6 +8,27 @@
 
 ---
 
+## 2026-12-06 Motion Awards 2025 再現（Photons in Time 10秒）＆3世界リップシンク統合30秒ショート完成
+
+**決めたこと**
+
+- The Motion Awards 2025 受賞3作品（*Photons in Time*・*Nike Air Max Dn8*・*In The Arena: Serena Williams*）を実ブラウザでフレーム確認し、AI臭9項目を一切排除した再現作2本を `projects/2026-12-flow-practice/` に追加・書き出した
+  - `Scene05PhotonsTribute.tsx`（`exports/05_photons_in_time_repro.mp4`・1920×1080・60fps・10秒・0クレジット）：1960年代方眼紙・12fps黒板ダスト・乗算RGBカラーゲル回転シャッターブラー・ウルトラマリン円グリッド・色収差タイポ・合成アナログ光学SE
+  - `Scene06Short30s.tsx`（`exports/06_all_in_one_30s_short.mp4`・1080×1920・60fps・30秒）：Google Flow（`Omni 1.2 Flash` `360p` 計12クレジット・無料720p保存）でアニメ少女と3Dクレイキャラの日本語リップシンク2本を追加生成し、実写・アニメ・3Dクレイの全3世界リップシンク＋*Photons in Time* 光学導入/締め＋*In The Arena* 3分割縦スプリット＋発話ダッキング付きアナログSEを1本に統合した
+
+**次にやること**
+
+- 完成した2本（`05_photons_in_time_repro.mp4` と `06_all_in_one_30s_short.mp4`）を確認し、実案件や本番画質（`720p`）展開、BGM差し替え等の方針を決める
+- 自己紹介動画の BGM 有無・採用 BGM が決まれば `/flow-audio` → `/flow-to-remotion` で反映・再書き出しする
+- クラウドワークス案件（`kame_71`）の契約成立・仮払い確認後、恒平さんの直接指示が出てから納品する
+
+**未解決の問題**
+
+- `motiongraphic-CM-update` の別枝 `feat/lipsync-clip`（7.92秒リップシンク差し替え）は未マージ（必要なら取り込み可）
+- `Omni 1.2 Flash` の8秒上限および30文字超での破綻境界は未実測
+- クライアント側の契約同意・仮払い待ち、Flow Music 音源の手動ダウンロード待ち
+- `.template/` の初回クリーンアップは未実施（別件として保留）
+
 ## 2026-12-06 「AI臭さ（AIスロップ）」禁止・消去ルールを全量保管し制作スキルへ統合
 
 **決めたこと**
@@ -90,27 +111,6 @@
 
 - `Omni 1.2 Flash` の日本語最大文字数上限（6秒/8秒ごとの定量基準）は未実測
 - 新規作成した9スキルは実案件での通しテストがまだ未実施
-- クライアント側の契約同意・仮払い待ち、Flow Music 音源の手動ダウンロード待ち
-- `.template/` の初回クリーンアップは未実施（別件として保留）
-
-## 2026-12-06 Google Flow実地検証とRemotion分業プレイブックの標準化
-
-**決めたこと**
-
-- Google Flow 最新 UI（`Omni 1.2 Flash` / `Veo 3.1 - Lite` / `Nano Banana 2.1`、12月7日で `Omni 1.1 Flash`・`Veo 3.1 Fast/Quality` 提供終了）と YouTube 5本の実務手法を調査・実地検証（6クレジット消費）し、`docs/google-flow-playbook.md` と `docs/research/google-flow-youtube-report.md` としてリポジトリに保存した
-- `Omni 1.2 Flash` 日本語リップシンク＆テキスト指示カメラワークについて、YouTube（2026年7月以降）と X・公式の調査レポートを要約なしで `docs/research/google-flow-lipsync-camerawork.md` と `docs/research/google-flow-lipsync-camerawork-x.md` に保管し、`docs/google-flow-playbook.md` へ統合した
-- `AGENTS.md` に毎回 `docs/google-flow-playbook.md` と `docs/studio-workflow.md` を読み込むルールを追加した
-- Google Flow は「4〜8秒の素材クリップ・人物リップシンク（`Omni 1.2 Flash`）」のみに徹し、文字・テロップ、カット割り・繋ぎ・長尺化、アフレコ・BGM合成はすべて Remotion 側で行う分業ルールを固定した
-
-**次にやること**
-
-- 保管済みの調査レポート 2 本（`docs/research/google-flow-lipsync-camerawork.md` と `docs/research/google-flow-lipsync-camerawork-x.md`）を要約せずに読み込んだ上で、現場でそのまま回せる具体的な「手順書」に落とし込む
-- 自己紹介動画 v6（`jikoshokai_warm_v6_shorts.mp4`）と Flow Music 試作 BGM 候補の確認後、採用 BGM が決まれば差し替え・音ハメ再解析・再書き出しを行う
-- クラウドワークス案件（`kame_71`）の契約成立・仮払い確認後、恒平さんの直接指示が出てから納品する
-
-**未解決の問題**
-
-- `Omni 1.2 Flash` の日本語最大文字数上限（6秒/8秒ごとの定量基準）は未確認（手順化・実戦テストで記録予定）
 - クライアント側の契約同意・仮払い待ち、Flow Music 音源の手動ダウンロード待ち
 - `.template/` の初回クリーンアップは未実施（別件として保留）
 
