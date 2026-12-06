@@ -62,3 +62,11 @@ When creating video/image assets, storyboards, or Remotion CM projects in this r
   - `docs/studio-workflow.md`: Folder layout (`projects/<YYYY-MM>-<slug>/`), Remotion 60fps render settings, deterministic audio beat-sync (`audio_analysis.json`), and Git rules (`exports/*.mp4` excluded).
   - `docs/google-flow-playbook.md`: Verified Google Flow UI rules (current models `Omni 1.2 Flash` / `Veo 3.1 - Lite` / `Nano Banana 2.1`, deprecation warnings, 3-panel character sheets, cost guards, SceneBuilder extend/edit, and Remotion compositing patterns).
   - `docs/research/google-flow-youtube-report.md`, `docs/research/google-flow-lipsync-camerawork.md`, `docs/research/google-flow-lipsync-camerawork-x.md`: Verbatim research reports (consult when deeper context or prompt examples are needed).
+
+## Motion Agent（映像制作・品質審査ゲート）
+
+This repo also hosts **Motion Agent v0.1** (merged from `rahiseko-alt/Motion-Agent`): a single video-production desk (`tools/motion.py`, `config/engines.json`, `docs/WORKFLOW.md`, `.claude/skills/motion-agent/SKILL.md`) with approval gates (motion rules, storyboard), mechanical QA, and independent critic review.
+
+- **最初に**: `docs/WORKFLOW.md` と `config/engines.json` を読み、`python tools/motion.py doctor` で環境を確認する。案件は `python tools/motion.py init <案件ID>` で `jobs/<案件ID>/` に作成（既存案件は `status` を先に実行）。`jobs/` はコミットして残す（`analysis/frames/` のみ除外）。
+- **絶対規則**: 動きの参考動画を優先（無ければ意図を明示して独自の `motion-rules.md` を作成）／絵コンテ承認まで本制作しない／単一マスタータイムライン＋固定シード再現／本番動画は独立した批評ロールで審査し、機械計測と主観審査を分離（未計測項目を pass にしない）／原則最大3回修正し未解決なら未完成として報告。
+- **Google Flow × Remotion との併用**: Google Flow クリップ生成・Remotion 60fps 合成は上記の `/flow-start` 群を使い、本格CM案件の設計・絵コンテ承認・独立審査ゲート・納品検査（`deliver`）には Motion Agent を併用する。

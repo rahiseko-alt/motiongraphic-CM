@@ -4,6 +4,24 @@ handover.md の保存上限（5 件）を超えて押し出された古いメモ
 会話開始時には読み込まれない。過去の経緯を掘り返すときだけ開く。新しいものを一番上に来るよう足す。
 
 ---
+## 2026-12-05 Remotion CM制作基盤と自己紹介動画v5を構築
+
+**決めたこと**
+
+- Google/Apple風モーショングラフィックスCM制作基盤として Remotion (`4.0.547`)・Tailwind v4・`remotion-dev/skills` 14種・Python `librosa` 音ハメ解析（`scripts/analyze-audio.py`）・60fpsスマホ最適化書き出し（`scripts/render-scene.mjs`）を導入した
+- 複数作品の制作・保管ルールを `docs/studio-workflow.md` に定義し、`projects/<YYYY-MM>-<slug>/` 構成を採用した（書き出し済み `.mp4` は `.gitignore` で除外）
+- サンプルCM `projects/2026-11-nova-os/` と、クラウドワークス案件向け暖色系ショート動画 `projects/2026-12-mei-jikoshokai/`（Google Flow生成動画＋テレビ風「バーン！」「キラーン」テロップ＋美容商品紹介エフェクト）を作成し、`jikoshokai_warm_v5_shorts.mp4` を書き出した
+
+**次にやること**
+
+- 恒平さんによる `jikoshokai_warm_v5_shorts.mp4` の確認（必要なら文言・演出を調整）
+- クラウドワークス案件（`kame_71`）の契約成立・仮払い確認後、恒平さんの直接指示が出てから納品する
+
+**未解決の問題**
+
+- クライアント側の契約同意・仮払い待ち
+- `.template/` の初回クリーンアップは未実施（別件として保留）
+
 ## 2026-10-03 3社への自動振り分けを実装（#4〜#9）
 
 **決めたこと**
