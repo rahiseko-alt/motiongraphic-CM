@@ -6,6 +6,7 @@ import { Scene03ClayChar } from './scenes/Scene03ClayChar';
 import { Scene04MotionGraphic } from './scenes/Scene04MotionGraphic';
 import { Scene05PhotonsTribute } from './scenes/Scene05PhotonsTribute';
 import { Scene06Short30s } from './scenes/Scene06Short30s';
+import { Scene07DimensionCut } from './scenes/Scene07DimensionCut';
 
 export const FlowPracticeCompositions: React.FC = () => {
   return (
@@ -54,6 +55,14 @@ export const FlowPracticeCompositions: React.FC = () => {
         id="FlowPractice-06-Short30s"
         component={Scene06Short30s}
         durationInFrames={1800}
+        fps={60}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="FlowPractice-07-DimensionCut"
+        component={Scene07DimensionCut}
+        durationInFrames={900}
         fps={60}
         width={1080}
         height={1920}
