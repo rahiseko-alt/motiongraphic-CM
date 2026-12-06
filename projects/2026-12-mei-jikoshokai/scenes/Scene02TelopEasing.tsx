@@ -12,6 +12,18 @@ import { SPRING_PRESETS } from '../../../src/shared/motion/presets';
 import { TvBangTelop, TvKiranTelop } from '../components/TvTelop';
 import flowTalkingCreator from '../assets/flow_talking_creator.mp4';
 
+/**
+ * Voice-synced timing for flow_talking_creator.mp4 (Veo 3.1 Fast, 7.93s, lip-synced Japanese voice).
+ * Source speech segments (silencedetect -35dB): 0.13–2.03s「視聴者の目が止まる編集には…」,
+ * 2.43–3.69s「ここが超重要！」, 4.14–6.85s「思わず手が止まる編集、お任せください！」.
+ * The clip is trimmed by VIDEO_TRIM_SEC and sped up by VIDEO_RATE so the whole line fits in 6s
+ * (scene time = (source - trim) / rate). Telops lead each voice onset by ~4 frames.
+ */
+const VIDEO_TRIM_SEC = 0.1;
+const VIDEO_RATE = 1.15;
+const BANG_START = 118; // voice「ここが超重要！」≈ frame 122
+const KIRAN_START = 207; // voice「思わず手が止まる編集…」≈ frame 211
+
 export const Scene02TelopEasing: React.FC<{ globalFrameOffset?: number }> = () => {
   const localFrame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -22,31 +34,37 @@ export const Scene02TelopEasing: React.FC<{ globalFrameOffset?: number }> = () =
     config: SPRING_PRESETS.snappy,
   });
 
-  // Variety accent burst lines when "バーン！" hits at frame 45
+  // Variety accent burst lines when "バーン！" hits
   const burstProgress = spring({
-    frame: Math.max(0, localFrame - 45),
+    frame: Math.max(0, localFrame - BANG_START),
     fps,
     config: { damping: 14, stiffness: 220 },
   });
-  const burstOpacity = interpolate(localFrame, [45, 55, 110, 130], [0, 0.9, 0.9, 0], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const burstOpacity = interpolate(
+    localFrame,
+    [BANG_START, BANG_START + 10, KIRAN_START - 25, KIRAN_START - 5],
+    [0, 0.9, 0.9, 0],
+    {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    },
+  );
 
-  const isKiranPhase = localFrame >= 175;
+  const isKiranPhase = localFrame >= KIRAN_START;
 
-  // Normal conversational subtitle in the first 45 frames
-  const introSubOpacity = interpolate(localFrame, [8, 16, 40, 48], [0, 1, 1, 0], {
+  // Normal conversational subtitle while she says「視聴者の目が止まる編集には…」(voice ≈ frame 1–100)
+  const introSubOpacity = interpolate(localFrame, [0, 6, 102, 112], [0, 1, 1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
   return (
     <AbsoluteFill className="bg-[#1C1412] text-[#FAF3EB] overflow-hidden">
-      {/* Talking creator video (muted so 120 BPM BGM stays clean) */}
+      {/* Talking creator video with her lip-synced voice (BGM is ducked in Composition.tsx) */}
       <OffthreadVideo
         src={flowTalkingCreator}
-        muted
+        trimBefore={Math.round(VIDEO_TRIM_SEC * fps)}
+        playbackRate={VIDEO_RATE}
         className="w-full h-full object-cover"
       />
 
@@ -78,7 +96,7 @@ export const Scene02TelopEasing: React.FC<{ globalFrameOffset?: number }> = () =
       {/* Lower-third TV / Shorts Telop Stage */}
       <div className="absolute inset-x-0 bottom-28 z-20 px-10 flex flex-col items-center text-center">
         {/* Phase 0: Conversational normal subtitle */}
-        {localFrame < 50 && (
+        {localFrame < BANG_START && (
           <div
             className="px-7 py-3.5 rounded-2xl bg-[#1C1412]/80 border border-[#FAF3EB]/25 backdrop-blur-md text-4xl font-bold text-[#FAF3EB] shadow-xl"
             style={{ opacity: introSubOpacity }}
@@ -87,8 +105,8 @@ export const Scene02TelopEasing: React.FC<{ globalFrameOffset?: number }> = () =
           </div>
         )}
 
-        {/* Phase 1 (45..175): TV Variety "バーン！" Pop Telop + radial accent lines */}
-        {localFrame >= 45 && localFrame < 175 && (
+        {/* Phase 1 (BANG_START..KIRAN_START): TV Variety "バーン！" Pop Telop + radial accent lines */}
+        {localFrame >= BANG_START && localFrame < KIRAN_START && (
           <div className="relative flex flex-col items-center">
             {/* Comic/Variety radial accent ticks */}
             <svg
@@ -121,7 +139,7 @@ export const Scene02TelopEasing: React.FC<{ globalFrameOffset?: number }> = () =
 
             <TvBangTelop
               text="ここが超重要！"
-              startFrame={45}
+              startFrame={BANG_START}
               fontSize={88}
               fillColor="#FFF8F0"
               strokeColor="#E86A58"
@@ -133,12 +151,12 @@ export const Scene02TelopEasing: React.FC<{ globalFrameOffset?: number }> = () =
           </div>
         )}
 
-        {/* Phase 2 (175..360): TV "キラーン✨" Shine Sweep Telop */}
-        {localFrame >= 175 && (
+        {/* Phase 2 (KIRAN_START..360): TV "キラーン✨" Shine Sweep Telop */}
+        {localFrame >= KIRAN_START && (
           <div className="flex flex-col items-center">
             <TvKiranTelop
               text="思わず手が止まる編集"
-              startFrame={175}
+              startFrame={KIRAN_START}
               fontSize={66}
             />
             <div className="mt-5 px-5 py-2 rounded-full bg-[#1C1412]/80 text-[#FAF3EB] text-2xl font-bold backdrop-blur-sm">
