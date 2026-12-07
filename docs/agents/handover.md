@@ -8,6 +8,31 @@
 
 ---
 
+## 2026-12-07 PC環境でGoogle Flow旧試作4件を削除し、本物動画・本物リップシンクのポートフォリオ（Round 3コードまで）を構築
+
+**決めたこと**
+
+- Google Flow（`https://flow.google.com/`・ULTRAプラン・残クレジット約10,000）へログインし、12/06の旧試作プロジェクト4件（`052f7ced-ab70-4ed3-add4-90f72fc6ea6c` 他3件）をすべて削除した（12/04以前の本番・既存案件は維持）
+- 新規 Flow プロジェクト（`3ca0b110-081f-4984-ab36-874961eb869d`）で完全オリジナル基準画像4枚（`Nano Banana 2.1 / Pro`・0クレジット）と、本物の動く動画・本物日本語リップシンク6本（`Veo 3.1 - Lite` 1本＋`Omni 1.2 Flash` 5本：実写・アニメ・3Dクレイ・無印美容セラム・CTA）を生成・ダウンロードし、コンタクトシートと音声波形で偽リップシンク・静止画ズーム無しを実測確認した
+- `projects/2026-12-portfolio-45s/` を構築し、`scripts/render-scene.mjs` に進捗表示（`onProgress`）と `--fast` モードを追加した。PCが2コア環境のため書き出しは Google Colab（Pro+ T4ランタイム）へ移行し、`flow-judge`（辛口3体）を2ラウンド実施した
+  - Round 1（45秒版）: 31 / 38 / 46（全REJECT）
+  - Round 2（28秒高密度版・`bbacbe4`）: **審査官1：93点 PASS**／審査官2：66点／審査官3：53点
+  - Round 3 改修コード（26秒版・`c614d5e`：冒頭LOG→ゴールドセラム光学ワイプ、`useBeatSync` 126 BPM連動、ウィップズーム遷移、発話中パンチインリフレーム、exact 9:16 2×2 4世界統合クアッドグリッド、静かな署名エンドカード）を `main` へプッシュ済み（Colab 書き出し途中でセッション終了指示により中断）
+
+**次にやること**
+
+- Google Colab（`https://colab.research.google.com/drive/1h81wdB_SP43nY5vjxqAQpPKtV5jLEE5k`、Pro+ の高RAM/多コアまたはT4ランタイムへ再接続）で Round 3（`c614d5e`・26秒＝1,560フレーム）の `Portfolio_26s_R3.mp4` を書き出してダウンロードし、`loudnorm=I=-14:TP=-1.5` 適用後に `flow-judge` Round 3（辛口3体すべて90点以上）を実行して合否確定する
+- 自己紹介動画（`projects/2026-12-mei-jikoshokai/`）の BGM 有無・採用 BGM が決まれば `/flow-audio` → `/flow-to-remotion` → `/flow-judge` で反映・審査・再書き出しする
+- クラウドワークス案件（`kame_71`）の契約成立・仮払い確認後、恒平さんの直接指示が出てから納品する
+
+**未解決の問題**
+
+- `Portfolio_26s_R3.mp4`（Round 3）はコードのみ `main`（`c614d5e`）に反映済みで、Colab 側の書き出し完了・ダウンロード・Round 3 辛口3体審査が未完（ローカル PC には `projects/2026-12-portfolio-45s/assets/clips/*.mp4` と `exports/Portfolio_28s_R2.mp4` が残っている）
+- 2コア PC 環境では Remotion のローカル書き出しが非常に重いため、今後も Colab Pro+ での書き出しを前提とする（`.mp4` 素材は `.gitignore` 対象のため、Colab ランタイム切断後は再アップロードが必要）
+- `motiongraphic-CM-update` の別枝 `feat/lipsync-clip`（7.92秒リップシンク差し替え）は未マージ（必要なら取り込み可）
+- クライアント側の契約同意・仮払い待ち、Flow Music 音源の手動ダウンロード待ち
+- `.template/` の初回クリーンアップは未実施（別件として保留）
+
 ## 2026-12-07 偽リップシンク試作2件を完全削除し、本物の動画・リップシンクでゼロからやり直す引き継ぎを固定
 
 **決めたこと**
