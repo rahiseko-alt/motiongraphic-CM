@@ -29,6 +29,7 @@ function parseArgs(argv) {
     out: getFlag('--out'),
     frames: getFlag('--frames'),
     crf: Number(getFlag('--crf') ?? 17),
+    fast: args.includes('--fast'),
   };
 }
 
@@ -42,9 +43,9 @@ function parseFrameRange(spec) {
 }
 
 async function main() {
-  const { compositionId, out, frames, crf } = parseArgs(process.argv);
+  const { compositionId, out, frames, crf, fast } = parseArgs(process.argv);
   if (!compositionId) {
-    console.error('Usage: node scripts/render-scene.mjs <compositionId> [--out <path.mp4>] [--frames <start>-<end>] [--crf 17]');
+    console.error('Usage: node scripts/render-scene.mjs <compositionId> [--out <path.mp4>] [--frames <start>-<end>] [--crf 17] [--fast]');
     process.exit(1);
   }
 
@@ -66,21 +67,30 @@ async function main() {
   const frameRange = parseFrameRange(frames);
 
   console.log(
-    `Rendering "${compositionId}" (${composition.width}x${composition.height} @ ${composition.fps}fps) -> ${outputLocation}`
+    `Rendering "${compositionId}" (${composition.width}x${composition.height} @ ${composition.fps}fps, mode=${fast ? 'fast' : 'production'}) -> ${outputLocation}`
   );
 
+  let lastLoggedPct = -5;
   await renderMedia({
     composition,
     serveUrl,
     codec: 'h264',
     outputLocation,
     frameRange,
-    imageFormat: 'png',
+    imageFormat: fast ? 'jpeg' : 'png',
+    jpegQuality: fast ? 92 : undefined,
     pixelFormat: 'yuv420p',
     colorSpace: 'bt709',
     crf,
-    x264Preset: 'slow',
+    x264Preset: fast ? 'veryfast' : 'slow',
     forSeamlessAacConcatenation: true,
+    onProgress: ({ progress, renderedFrames, encodedFrames }) => {
+      const pct = Math.floor(progress * 100);
+      if (pct >= lastLoggedPct + 5 || pct === 100) {
+        lastLoggedPct = pct;
+        console.log(`Progress: ${pct}% (rendered=${renderedFrames}, encoded=${encodedFrames})`);
+      }
+    },
     ffmpegOverride: ({ args }) => [
       ...args,
       '-profile:v',

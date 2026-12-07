@@ -13,6 +13,8 @@ out/
 projects/*/exports/*.mp4
 projects/*/exports/*.mov
 projects/*/exports/*.webm
+projects/*/assets/clips/*.mp4
+projects/*/assets/*.wav
 
 # OS & editor
 .DS_Store
