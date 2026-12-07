@@ -4,6 +4,28 @@ handover.md の保存上限（5 件）を超えて押し出された古いメモ
 会話開始時には読み込まれない。過去の経緯を掘り返すときだけ開く。新しいものを一番上に来るよう足す。
 
 ---
+## 2026-12-06 日本語イントネーション自然化プロトコル＆OSS調査を flow-lipsync / flow-audio へ統合
+
+**決めたこと**
+
+- 30秒ショート動画で判明した日本語イントネーション崩れの原因（全部ひらがなによる形態素・ピッチアクセント辞書喪失、長文詰め込み、英語プロンプトとの混在、標準語アンカー・外国語なまり禁止の欠如）と対策を調査し、`docs/research/japanese-intonation-oss-guide.md` に整理した
+- `.claude/skills/flow-lipsync/SKILL.md` を刷新し、Google Flow で有効な「`[Visual]` / `[Audio / Dialogue]` 分離」「10〜20文字・通常漢字＋難読語のみひらがな＋文節スペース」「`native Tokyo standard pitch accent (標準語)`」「`no foreign accent / no robotic flat intonation`」テンプレートを標準化した
+- 商用・妥協ゼロ水準の代替手段として、日本語ピッチアクセント特化 OSS TTS（`AivisSpeech`・`Style-Bert-VITS2`・`VOICEVOX`）＋ OSS リップシンク（`LatentSync`・`MuseTalk`）のハイブリッド構成を `flow-lipsync` と `flow-audio` に組み込んだ
+
+**次にやること**
+
+- 新テンプレート（通常漢字＋文節スペース＋標準語ピッチアクセント指定）で Google Flow のリップシンク1本を再テストして改善度を確認するか、`AivisSpeech`＋`LatentSync` / `MuseTalk` のローカル導入へ進むか決める
+- 自己紹介動画の BGM 有無・採用 BGM が決まれば `/flow-audio` → `/flow-to-remotion` で反映・再書き出しする
+- クラウドワークス案件（`kame_71`）の契約成立・仮払い確認後、恒平さんの直接指示が出てから納品する
+
+**未解決の問題**
+
+- 新テンプレート適用後の Google Flow 日本語イントネーション改善度は未実測
+- `AivisSpeech` / `LatentSync` / `MuseTalk` はローカル環境へ未導入（必要時に導入）
+- `motiongraphic-CM-update` の別枝 `feat/lipsync-clip`（7.92秒リップシンク差し替え）は未マージ（必要なら取り込み可）
+- クライアント側の契約同意・仮払い待ち、Flow Music 音源の手動ダウンロード待ち
+- `.template/` の初回クリーンアップは未実施（別件として保留）
+
 ## 2026-12-06 Motion Awards 2025 再現（Photons in Time 10秒）＆3世界リップシンク統合30秒ショート完成
 
 **決めたこと**
