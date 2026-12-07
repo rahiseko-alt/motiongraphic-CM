@@ -4,6 +4,7 @@ import { StarterTemplateCompositions } from '../projects/_starter-template/Compo
 import { NovaOSCompositions } from '../projects/2026-11-nova-os/Composition';
 import { MeiJikoshokaiCompositions } from '../projects/2026-12-mei-jikoshokai/Composition';
 import { Portfolio45sCompositions } from '../projects/2026-12-portfolio-45s/Composition';
+import { BeautyPortfolioCompositions } from '../projects/2026-12-beauty-portfolio/Composition';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -12,6 +13,7 @@ export const RemotionRoot: React.FC = () => {
       <NovaOSCompositions />
       <MeiJikoshokaiCompositions />
       <Portfolio45sCompositions />
+      <BeautyPortfolioCompositions />
     </>
   );
 };
