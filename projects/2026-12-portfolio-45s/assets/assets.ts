@@ -16,7 +16,8 @@ export const COLORS = {
   black: '#0B0B0D',
   white: '#F5F3EE',
   accent: '#E8432D',
-  muted: '#8E8C84',
+  amber: '#E6A74A',
+  muted: '#A8A59E',
 } as const;
 
 export const FONT_SANS = "'Noto Sans JP', 'Inter', sans-serif";
@@ -34,13 +35,12 @@ export const MEDIA = {
   clipCta,
 } as const;
 
-/** Scene frame offsets in the 1680f (28.0s @ 60fps) high-density master timeline */
+/** Scene frame offsets in the 1560f (26.0s @ 60fps) Round 3 master timeline */
 export const TIMELINE = {
-  scene01: { start: 0, duration: 108 },     // 0.0s - 1.8s: Instant Visual Shock Hook
-  scene02: { start: 108, duration: 246 },   // 1.8s - 5.9s: Live-action real lip-sync
-  scene03: { start: 354, duration: 252 },   // 5.9s - 10.1s: Anime real lip-sync
-  scene04: { start: 606, duration: 246 },   // 10.1s - 14.2s: 3D Clay real lip-sync
-  scene05: { start: 852, duration: 300 },   // 14.2s - 19.2s: LOG -> Luxury Serum CM catharsis
-  scene06: { start: 1152, duration: 228 },  // 19.2s - 23.0s: 126 BPM Musical Rapid Climax + 3-way split
-  scene07: { start: 1380, duration: 300 },  // 23.0s - 28.0s: Authoritative Editorial CTA + End-card
+  scene01: { start: 0, duration: 180 },     // 0.0s - 3.0s: LOG -> Luxury Serum Optical Wipe Hook
+  scene02: { start: 180, duration: 246 },   // 3.0s - 7.1s: Live-action lip-sync + dynamic punch-in
+  scene03: { start: 426, duration: 252 },   // 7.1s - 11.3s: Anime lip-sync + dynamic punch-in
+  scene04: { start: 678, duration: 246 },   // 11.3s - 15.4s: 3D Clay lip-sync + dynamic punch-in
+  scene05: { start: 924, duration: 336 },   // 15.4s - 21.0s: 126 BPM Rapid Climax + 2x2 4-World Quad-Grid
+  scene06: { start: 1260, duration: 300 },  // 21.0s - 26.0s: Live CTA + Full-Circle Signature End-Card
 } as const;

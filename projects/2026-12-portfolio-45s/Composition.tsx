@@ -1,28 +1,27 @@
 import React from 'react';
 import { AbsoluteFill, Audio, Composition, Sequence, interpolate, useCurrentFrame } from 'remotion';
 import { MEDIA, TIMELINE } from './assets/assets';
-import { TimelineProgress } from './components/EditorialChrome';
+import { CinemaGrain, TimelineProgress } from './components/EditorialChrome';
 import { Scene01Hook } from './scenes/Scene01Hook';
 import { Scene02Live } from './scenes/Scene02Live';
 import { Scene03Anime } from './scenes/Scene03Anime';
 import { Scene04Clay } from './scenes/Scene04Clay';
-import { Scene05Serum } from './scenes/Scene05Serum';
-import { Scene06RapidClimax } from './scenes/Scene06RapidClimax';
-import { Scene07CTA } from './scenes/Scene07CTA';
+import { Scene05QuadClimax } from './scenes/Scene05QuadClimax';
+import { Scene06CTA } from './scenes/Scene06CTA';
 
-const TOTAL_FRAMES = 1680; // 28.0s @ 60fps
+const TOTAL_FRAMES = 1560; // 26.0s @ 60fps
 
 /**
  * Commercial-loudness BGM ducking envelope:
- * - Full punchy groove (0.58) during Hook, Serum CM, Rapid Climax, End-Card
- * - Cleanly ducked (0.24) during speaking lip-sync scenes (02, 03, 04, 07a)
+ * - Full punchy groove (0.56) during Optical Serum Hook, Rapid Climax, Quad-Grid, End-Card
+ * - Cleanly ducked (0.24) during speaking lip-sync scenes (02, 03, 04, 06a)
  */
 const useDuckedBgmVolume = (frame: number): number => {
   const speechRanges: Array<[number, number]> = [
     [TIMELINE.scene02.start, TIMELINE.scene02.start + TIMELINE.scene02.duration],
     [TIMELINE.scene03.start, TIMELINE.scene03.start + TIMELINE.scene03.duration],
     [TIMELINE.scene04.start, TIMELINE.scene04.start + TIMELINE.scene04.duration],
-    [TIMELINE.scene07.start, TIMELINE.scene07.start + 220],
+    [TIMELINE.scene06.start, TIMELINE.scene06.start + 214],
   ];
 
   const RAMP = 8;
@@ -40,7 +39,7 @@ const useDuckedBgmVolume = (frame: number): number => {
       duck = Math.max(duck, Math.min(fadeIn, fadeOut));
     }
   }
-  return interpolate(duck, [0, 1], [0.58, 0.24]);
+  return interpolate(duck, [0, 1], [0.56, 0.24]);
 };
 
 export const Portfolio45sFull: React.FC = () => {
@@ -64,15 +63,13 @@ export const Portfolio45sFull: React.FC = () => {
         <Scene04Clay />
       </Sequence>
       <Sequence from={TIMELINE.scene05.start} durationInFrames={TIMELINE.scene05.duration}>
-        <Scene05Serum />
+        <Scene05QuadClimax />
       </Sequence>
       <Sequence from={TIMELINE.scene06.start} durationInFrames={TIMELINE.scene06.duration}>
-        <Scene06RapidClimax />
-      </Sequence>
-      <Sequence from={TIMELINE.scene07.start} durationInFrames={TIMELINE.scene07.duration}>
-        <Scene07CTA />
+        <Scene06CTA />
       </Sequence>
 
+      <CinemaGrain opacity={0.04} />
       <TimelineProgress globalFrame={frame} totalFrames={TOTAL_FRAMES} />
     </AbsoluteFill>
   );
@@ -123,7 +120,7 @@ export const Portfolio45sCompositions: React.FC = () => {
       />
       <Composition
         id="Portfolio45s-Scene05"
-        component={Scene05Serum}
+        component={Scene05QuadClimax}
         durationInFrames={TIMELINE.scene05.duration}
         fps={60}
         width={1080}
@@ -131,16 +128,8 @@ export const Portfolio45sCompositions: React.FC = () => {
       />
       <Composition
         id="Portfolio45s-Scene06"
-        component={Scene06RapidClimax}
+        component={Scene06CTA}
         durationInFrames={TIMELINE.scene06.duration}
-        fps={60}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="Portfolio45s-Scene07"
-        component={Scene07CTA}
-        durationInFrames={TIMELINE.scene07.duration}
         fps={60}
         width={1080}
         height={1920}
