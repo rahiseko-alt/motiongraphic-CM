@@ -1,157 +1,132 @@
 import React from 'react';
-import { AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { COLORS, FONT_FAMILY, MEDIA, PORTFOLIO_AUDIO_ANALYSIS } from '../assets/assets';
-import { EditorialBrackets, FilmGrainOverlay } from '../components/EditorialChrome';
-import { SPRING_PRESETS } from '../../../src/shared/motion/presets';
-import { useBeatSync } from '../../../src/shared/motion/useBeatSync';
+import { AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, useCurrentFrame } from 'remotion';
+import { COLORS, FONT_SANS, MEDIA } from '../assets/assets';
+import { EASE_OUT_EXPO } from '../components/EditorialChrome';
 
 /**
- * Scene 01 (0.0s - 2.5s / 150f): 冒頭2秒掴み Hook
- * Real volumetric light streak footage + instant kinetic typography + diagonal wipe exit.
+ * Scene 01 (0.0s - 1.8s / 108f): Instant Visual Shock Hook
+ * Frame 0 hits immediately with real luxury serum macro -> 3-world snap match-cuts -> editorial title slam.
  */
 export const Scene01Hook: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const { beatPulse } = useBeatSync(PORTFOLIO_AUDIO_ANALYSIS);
 
-  const line1Pop = spring({ frame, fps, config: SPRING_PRESETS.snappy });
-  const line2Pop = spring({ frame: Math.max(0, frame - 34), fps, config: SPRING_PRESETS.pop });
-  const line3Pop = spring({ frame: Math.max(0, frame - 68), fps, config: SPRING_PRESETS.snappy });
-
-  // Diagonal wipe-out at 128f - 150f
-  const wipePct = interpolate(frame, [128, 150], [0, 140], {
+  // Masked title slam at f84 - f108
+  const slamP = interpolate(frame, [84, 96], [0, 1], {
+    easing: EASE_OUT_EXPO,
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
+  const lineY = interpolate(slamP, [0, 1], [110, 0]);
 
-  const pulseScale = 1 + beatPulse * 0.035;
+  const zoom =
+    frame < 30
+      ? interpolate(frame, [0, 30], [1.14, 1.04], { easing: EASE_OUT_EXPO })
+      : 1.03;
 
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.black }}>
-      {/* Real Veo 3.1-Lite light streak motion (trimmed past initial dark frames) */}
-      <OffthreadVideo
-        src={MEDIA.clipHookBg}
-        startFrom={175}
-        muted
-        style={{
-          width: '100%',
-          height: '100%',
-          objectFit: 'cover',
-          filter: 'contrast(1.18) saturate(1.12)',
-          transform: `scale(${1.04 + beatPulse * 0.04})`,
-        }}
-      />
-
-      {/* Contrast scrim for crisp typography */}
-      <AbsoluteFill
-        style={{
-          background:
-            'linear-gradient(180deg, rgba(11,11,13,0.52) 0%, rgba(11,11,13,0.34) 50%, rgba(11,11,13,0.68) 100%)',
-        }}
-      />
-
-      {/* Kinetic Typography */}
-      <AbsoluteFill
-        style={{
-          justifyContent: 'center',
-          alignItems: 'center',
-          padding: '0 64px',
-          transform: `scale(${pulseScale})`,
-        }}
-      >
-        <div
+      {frame < 30 && (
+        <OffthreadVideo
+          src={MEDIA.clipSerum}
+          startFrom={110}
+          muted
           style={{
-            fontFamily: FONT_FAMILY,
-            fontSize: 78,
-            fontWeight: 900,
-            color: COLORS.white,
-            letterSpacing: '-0.02em',
-            transform: `translateY(${interpolate(line1Pop, [0, 1], [40, 0])}px)`,
-            opacity: line1Pop,
-            textShadow: '0 8px 28px rgba(0,0,0,0.65)',
-          }}
-        >
-          その動画、
-        </div>
-
-        {frame >= 34 && (
-          <div
-            style={{
-              marginTop: 18,
-              display: 'flex',
-              alignItems: 'baseline',
-              gap: 12,
-              transform: `scale(${interpolate(line2Pop, [0, 1], [1.35, 1])})`,
-              opacity: line2Pop,
-            }}
-          >
-            <span
-              style={{
-                fontFamily: FONT_FAMILY,
-                fontSize: 156,
-                fontWeight: 900,
-                color: COLORS.accent,
-                lineHeight: 0.95,
-                WebkitTextStroke: `14px ${COLORS.black}`,
-                paintOrder: 'stroke fill',
-              }}
-            >
-              1秒
-            </span>
-            <span
-              style={{
-                fontFamily: FONT_FAMILY,
-                fontSize: 82,
-                fontWeight: 900,
-                color: COLORS.white,
-                WebkitTextStroke: `10px ${COLORS.black}`,
-                paintOrder: 'stroke fill',
-              }}
-            >
-              で
-            </span>
-          </div>
-        )}
-
-        {frame >= 68 && (
-          <div
-            style={{
-              marginTop: 16,
-              fontFamily: FONT_FAMILY,
-              fontSize: 72,
-              fontWeight: 900,
-              color: COLORS.white,
-              letterSpacing: '-0.02em',
-              transform: `translateY(${interpolate(line3Pop, [0, 1], [32, 0])}px)`,
-              opacity: line3Pop,
-              WebkitTextStroke: `10px ${COLORS.black}`,
-              paintOrder: 'stroke fill',
-            }}
-          >
-            飛ばされてない？
-          </div>
-        )}
-      </AbsoluteFill>
-
-      {/* Sharp Vermilion Diagonal Exit Wipe */}
-      {frame >= 128 && (
-        <AbsoluteFill
-          style={{
-            backgroundColor: COLORS.accent,
-            clipPath: `polygon(${100 - wipePct}% 0%, 100% 0%, 100% 100%, ${130 - wipePct}% 100%)`,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            filter: 'contrast(1.18) saturate(1.22)',
+            transform: `scale(${zoom})`,
           }}
         />
       )}
 
-      <Sequence from={34} durationInFrames={30}>
-        <Audio src={MEDIA.sfxShutter} volume={0.75} />
-      </Sequence>
-      <Sequence from={124} durationInFrames={26}>
-        <Audio src={MEDIA.sfxWhoosh} volume={0.65} />
-      </Sequence>
+      {frame >= 30 && frame < 48 && (
+        <OffthreadVideo
+          src={MEDIA.clipLive}
+          startFrom={95}
+          muted
+          style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.08)' }}
+        />
+      )}
 
-      <EditorialBrackets color={COLORS.white} />
-      <FilmGrainOverlay />
+      {frame >= 48 && frame < 66 && (
+        <OffthreadVideo
+          src={MEDIA.clipAnime}
+          startFrom={120}
+          muted
+          style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.06)' }}
+        />
+      )}
+
+      {frame >= 66 && frame < 84 && (
+        <OffthreadVideo
+          src={MEDIA.clipClay}
+          startFrom={95}
+          muted
+          style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.08)' }}
+        />
+      )}
+
+      {frame >= 84 && (
+        <AbsoluteFill
+          style={{
+            backgroundColor: COLORS.black,
+            justifyContent: 'center',
+            alignItems: 'flex-start',
+            padding: '0 80px',
+          }}
+        >
+          <div style={{ overflow: 'hidden' }}>
+            <div
+              style={{
+                fontFamily: FONT_SANS,
+                fontSize: 92,
+                fontWeight: 900,
+                color: COLORS.white,
+                lineHeight: 1.08,
+                letterSpacing: '-0.02em',
+                transform: `translateY(${lineY}px)`,
+              }}
+            >
+              1秒で、
+            </div>
+          </div>
+          <div style={{ overflow: 'hidden', marginTop: 14 }}>
+            <div
+              style={{
+                display: 'inline-block',
+                fontFamily: FONT_SANS,
+                fontSize: 96,
+                fontWeight: 900,
+                color: COLORS.white,
+                backgroundColor: COLORS.accent,
+                padding: '10px 28px',
+                lineHeight: 1.08,
+                letterSpacing: '-0.02em',
+                transform: `translateY(${lineY}px)`,
+              }}
+            >
+              視線を奪う
+            </div>
+          </div>
+        </AbsoluteFill>
+      )}
+
+      <Sequence from={0} durationInFrames={16}>
+        <Audio src={MEDIA.sfxShutter} volume={0.8} />
+      </Sequence>
+      <Sequence from={30} durationInFrames={14}>
+        <Audio src={MEDIA.sfxShutter} volume={0.7} />
+      </Sequence>
+      <Sequence from={48} durationInFrames={14}>
+        <Audio src={MEDIA.sfxShutter} volume={0.7} />
+      </Sequence>
+      <Sequence from={66} durationInFrames={14}>
+        <Audio src={MEDIA.sfxShutter} volume={0.7} />
+      </Sequence>
+      <Sequence from={84} durationInFrames={20}>
+        <Audio src={MEDIA.sfxWhoosh} volume={0.75} />
+      </Sequence>
     </AbsoluteFill>
   );
 };

@@ -1,148 +1,175 @@
 import React from 'react';
-import { AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { COLORS, FONT_FAMILY, MEDIA, PORTFOLIO_AUDIO_ANALYSIS } from '../assets/assets';
-import { FilmGrainOverlay } from '../components/EditorialChrome';
-import { SPRING_PRESETS } from '../../../src/shared/motion/presets';
-import { useBeatSync } from '../../../src/shared/motion/useBeatSync';
+import { AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, useCurrentFrame } from 'remotion';
+import { COLORS, FONT_SANS, FONT_SERIF, MEDIA } from '../assets/assets';
+import { EASE_IN_OUT_CUBIC, EASE_OUT_EXPO, EditorialShutterIn } from '../components/EditorialChrome';
 
 /**
- * Scene 05 (14.9s - 21.5s / 396f): 美容系商品紹介CM（無印オリジナルセラム・本物雫動画）
+ * Scene 05 (14.2s - 19.2s / 300f): LOG -> Luxury Beauty Serum CM Catharsis
+ * Starts flat/desaturated (0.9s setup), then ONE decisive eased razor-wipe transforms it
+ * into rich golden-amber luxury beauty CM with high-contrast Serif masked typography.
  */
 export const Scene05Serum: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const { beatPulse } = useBeatSync(PORTFOLIO_AUDIO_ANALYSIS);
 
-  // Smooth vertical shutter reveal
-  const revealY = interpolate(frame, [0, 20], [100, 0], {
+  // Single decisive eased wipe from 0% -> 100% between f54 and f102
+  const wipePct = interpolate(frame, [54, 102], [0, 100], {
+    easing: EASE_IN_OUT_CUBIC,
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
-  const title1 = spring({ frame: Math.max(0, frame - 26), fps, config: SPRING_PRESETS.smooth });
-  const title2 = spring({ frame: Math.max(0, frame - 150), fps, config: SPRING_PRESETS.smooth });
+  // Masked Serif baseline reveals after color grade transformation completes
+  const line1P = interpolate(frame, [112, 134], [0, 1], {
+    easing: EASE_OUT_EXPO,
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const line2P = interpolate(frame, [168, 192], [0, 1], {
+    easing: EASE_OUT_EXPO,
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
 
-  // SVG hairline arc drawing around the bottle focal area
-  const arcLen = 1400;
-  const arcOffset = interpolate(frame, [16, 120], [arcLen, 0], {
+  const logLabelOpacity = interpolate(frame, [46, 62], [1, 0], {
+    easing: EASE_OUT_EXPO,
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.black }}>
-      <AbsoluteFill style={{ clipPath: `inset(${revealY}% 0% 0% 0%)` }}>
-        <OffthreadVideo
-          src={MEDIA.clipSerum}
-          startFrom={18}
-          playbackRate={0.82}
-          muted
+      {/* Base Layer: Flat Uncorrected LOG Footage */}
+      <OffthreadVideo
+        src={MEDIA.clipSerum}
+        startFrom={18}
+        playbackRate={0.95}
+        muted
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          filter: 'saturate(0.14) contrast(0.68) brightness(1.14)',
+        }}
+      />
+
+      {/* Graded Luxury Layer revealed left-to-right by single decisive eased wipe */}
+      {frame >= 54 && (
+        <AbsoluteFill
           style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            filter: 'contrast(1.08) saturate(1.06)',
-            transform: `scale(${1.02 + beatPulse * 0.015})`,
+            clipPath: frame < 104 ? `inset(0 ${100 - wipePct}% 0 0)` : undefined,
+          }}
+        >
+          <OffthreadVideo
+            src={MEDIA.clipSerum}
+            startFrom={18}
+            playbackRate={0.95}
+            muted
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              filter: 'contrast(1.16) saturate(1.26) brightness(1.02)',
+            }}
+          />
+        </AbsoluteFill>
+      )}
+
+      {/* Razor Wipe Line (visible only during active sweep) */}
+      {frame >= 54 && frame <= 103 && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 0,
+            bottom: 0,
+            left: `${wipePct}%`,
+            width: 4,
+            marginLeft: -2,
+            backgroundColor: COLORS.white,
           }}
         />
-      </AbsoluteFill>
+      )}
 
-      {/* Editorial dark vignette for luxury contrast */}
+      {/* Subtle bottom vignette for crisp serif legibility */}
       <AbsoluteFill
         style={{
           background:
-            'linear-gradient(180deg, rgba(11,11,13,0.72) 0%, transparent 28%, transparent 66%, rgba(11,11,13,0.84) 100%)',
+            'linear-gradient(180deg, rgba(11,11,13,0.45) 0%, transparent 28%, transparent 56%, rgba(11,11,13,0.82) 100%)',
           pointerEvents: 'none',
         }}
       />
 
-      {/* Precision SVG hairline geometry */}
-      <svg
-        width={1080}
-        height={1920}
-        viewBox="0 0 1080 1920"
-        style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
-      >
-        <circle
-          cx={540}
-          cy={940}
-          r={410}
-          fill="none"
-          stroke={COLORS.white}
-          strokeWidth={1.5}
-          strokeDasharray={arcLen}
-          strokeDashoffset={arcOffset}
-          opacity={0.32}
-        />
-      </svg>
-
-      {/* Top Editorial Category Mark */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 96,
-          left: 64,
-          fontFamily: FONT_FAMILY,
-          fontSize: 30,
-          fontWeight: 700,
-          color: COLORS.white,
-          letterSpacing: '0.18em',
-          opacity: interpolate(frame, [10, 30], [0, 0.85], {
-            extrapolateLeft: 'clamp',
-            extrapolateRight: 'clamp',
-          }),
-        }}
-      >
-        美容・商品CM演出
-      </div>
-
-      {/* Luxury Kinetic Copy */}
-      <div
-        style={{
-          position: 'absolute',
-          left: 64,
-          right: 64,
-          bottom: 180,
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 18,
-        }}
-      >
+      {/* Minimal setup label (safe zone top=210px, 42px readable, no badge box) */}
+      {frame < 64 && (
         <div
           style={{
-            fontFamily: FONT_FAMILY,
-            fontSize: 66,
+            position: 'absolute',
+            top: 210,
+            left: 64,
+            fontFamily: FONT_SANS,
+            fontSize: 42,
             fontWeight: 700,
             color: COLORS.white,
-            letterSpacing: '0.04em',
-            transform: `translateY(${interpolate(title1, [0, 1], [36, 0])}px)`,
-            opacity: title1,
+            letterSpacing: '0.12em',
+            opacity: logLabelOpacity,
           }}
         >
-          一滴のツヤ、
+          未補正素材
         </div>
-        {frame >= 150 && (
+      )}
+
+      {/* Luxury High-Contrast Serif Masked Typography (safe zone bottom=360px) */}
+      <div
+        style={{
+          position: 'absolute',
+          left: 64,
+          right: 160,
+          bottom: 360,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 22,
+          pointerEvents: 'none',
+        }}
+      >
+        <div style={{ overflow: 'hidden' }}>
           <div
             style={{
-              fontFamily: FONT_FAMILY,
-              fontSize: 78,
-              fontWeight: 900,
+              fontFamily: FONT_SERIF,
+              fontSize: 64,
+              fontWeight: 400,
               color: COLORS.white,
-              letterSpacing: '0.02em',
-              transform: `translateY(${interpolate(title2, [0, 1], [36, 0])}px)`,
-              opacity: title2,
+              letterSpacing: '0.14em',
+              lineHeight: 1.25,
+              transform: `translateY(${interpolate(line1P, [0, 1], [90, 0])}px)`,
+            }}
+          >
+            一滴のツヤ、
+          </div>
+        </div>
+        <div style={{ overflow: 'hidden' }}>
+          <div
+            style={{
+              fontFamily: FONT_SERIF,
+              fontSize: 76,
+              fontWeight: 400,
+              color: COLORS.white,
+              letterSpacing: '0.10em',
+              lineHeight: 1.2,
+              transform: `translateY(${interpolate(line2P, [0, 1], [100, 0])}px)`,
             }}
           >
             素肌が応える
           </div>
-        )}
+        </div>
       </div>
 
-      <Sequence from={0} durationInFrames={24}>
-        <Audio src={MEDIA.sfxWhoosh} volume={0.55} />
-      </Sequence>
+      <EditorialShutterIn duration={16} direction="up" />
 
-      <FilmGrainOverlay opacity={0.05} />
+      <Sequence from={54} durationInFrames={20}>
+        <Audio src={MEDIA.sfxWhoosh} volume={0.75} />
+      </Sequence>
+      <Sequence from={102} durationInFrames={16}>
+        <Audio src={MEDIA.sfxShutter} volume={0.65} />
+      </Sequence>
     </AbsoluteFill>
   );
 };
