@@ -63,6 +63,14 @@ Keep the exact same walking motion, hand timing, camera movement, and background
 Maintain consistent lighting and framing from the reference clip. Leave everything else completely unchanged.
 ```
 
+### パターン4：単一クリップ内マルチショット制御＋物理剛性ロック（検証済み・6クレジットで3ビート完結）
+`Omni 1.2 Flash`（6秒・360p=6クレジット）で、**2秒刻みのタイムスタンプ**と**物理剛性ロック（`rigid geometry, no morphing, zero texture sliding`）**を併用すると、極マクロ→高速ホイップパン→オービット着地まで1生成で破綻なく繋げる（クレジット削減＆商品形状維持に極めて有効）：
+```text
+[00:00-00:02] Extreme macro slow-motion shot of [マクロ動作: 例 a single luminous golden serum drop falling from a glass pipette into calm warm water], crisp ripples expanding, rigid geometry, no morphing.
+[00:02-00:04] Rapid whip pan right with motion blur strictly in background, landing on [主役被写体] in warm sunlight, crisp focus, zero texture sliding.
+[00:04-00:06] Slow cinematic orbital push-in around [主役被写体] as golden caustic light shimmers, quiet luxury commercial, no text, no watermark.
+```
+
 ---
 
 ## 4. 生成 → 点検 → リカバリー

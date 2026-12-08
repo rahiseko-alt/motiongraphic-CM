@@ -18,6 +18,53 @@
 
 ---
 
+## 2026-12-08 リサーチバッチ（09:00 追加・ギャップ補完 5件）
+
+### 2. イラスト生成 / 美容・商材マクロ表現
+
+#### 2-3. 脱「AIプラスチック肌」物理トークン設計（Micro-Relief & Subsurface Scattering）
+- **Status**: `CANDIDATE`
+- **Source**: note.com / rocketoolz.com（2025–2026）
+- **Concrete Recipe**: `flawless` 等を廃し `natural human skin texture, visible microscopic pores, subtle vellus hair (peach fuzz), realistic epidermal micro-relief, subsurface scattering, soft side-diffused studio lighting, zero plastic skin smoothing, no airbrushed, no waxy texture` を明示。
+- **Expected Impact**: 美容CMの蝋人形・プラスチック肌を排除し、100mmマクロ級の素肌ツヤを再現。
+- **Low-Cost Test**: **0クレジット**（`Nano Banana 2.1` 比較）。
+
+#### 2-4. 落下液滴＆ガラス屈折・コースティクス（First-Frame I2V＋光学物理語彙）
+- **Status**: `CANDIDATE`
+- **Source**: prompt-architects.com / DeepMind Veo 3.1 Guide（2025–2026）
+- **Concrete Recipe**: 先に静止画で容器を確定し First-Frame I2V として投入＋`100mm macro lens, f/2.8, a single viscous serum droplet detaching and falling in extreme slow-motion, glass-like internal refraction, dancing caustic light webs, no flickering, no morphing liquid, no floating droplets`＋SFX併記。
+- **Expected Impact**: 1滴落下・ガラス屈折・コースティクス揺らぎの破綻・浮遊を抑制。
+- **Low-Cost Test**: **6クレジット**（`Omni 1.2 Flash` `360p` I2V）。
+
+### 3. キャラ維持 / 声の一貫性
+
+#### 3-2. Timbre Anchor Token（物理的声帯記述）反復＋同一Flowセッション固定による声質ロック
+- **Status**: `CANDIDATE`
+- **Source**: dreamdrive.ai / note.com（2025–2026）
+- **Concrete Recipe**: 抽象語（female voice）を避け `soft warm Japanese alto voice with gentle chest resonance, slight breathy timbre, close-mic dry room acoustics` 等の解剖学・音響記述を全カットで一言一句反復＋同一 Flow プロジェクト内で連続生成。3カット以上の商用厳格案件は固定TTS（AivisSpeech等）へフォールバック。
+- **Expected Impact**: 複数カットの日本語CMで「カットごとに別人声」になる現象を抑制。
+- **Low-Cost Test**: **6クレジット**（`Omni 1.2 Flash` `360p` 比較）。
+
+### 5. カットワーク / 構成
+
+#### 5-3. 縦型ショート 0–1.5秒「テキストレス視覚フック」3定型
+- **Status**: `CANDIDATE`
+- **Source**: ugccopilot.ai / shortgenius.com（2025–2026）
+- **Concrete Recipe**: ①**Zero-Frame Wind-Up**（Frame 0を物理エネルギー最大瞬間＋0.3s硬質SFX）、②**State-Change Match Cut**（0.0s→0.4sで極端な状態差をスマッシュカット）、③**Dutch-Angle Punch-In**（0.0–0.8sのみ7–12°傾斜＋115%→0.9s音フックで0°水平スナップ復帰）。
+- **Expected Impact**: 説明テロップに頼らない冒頭1.5秒の親指停止率と高級感の両立。
+- **Low-Cost Test**: **0クレジット**（Remotion実装で検証）。
+
+### 6. イントネーション / 感情制御
+
+#### 6-3. 英語ディレクション分離＋Delivery対極タグ（Whisper vs Energetic）＋`(no subtitles)` 強制ガード
+- **Status**: `CANDIDATE`
+- **Source**: veo3ai.io / mj-lab.com / genai-ai.co.jp（2025–2026）
+- **Concrete Recipe**: 映像・発話ディレクションは英語、セリフのみ短い日本語1文に分離し、`Delivery: subdued breathy whisper, slow deliberate pace, intimate close-mic texture...`（ラグジュアリー）または `Delivery: high-energy upbeat tone, rapid-fire punchy cadence...`（フック）を指定。末尾に `(no subtitles)` を必須付与。
+- **Expected Impact**: 日本語イントネーション平坦化回避＋焼き込み字幕ハルシネーション防止。
+- **Low-Cost Test**: **6クレジット**（`Omni 1.2 Flash` `360p`）。
+
+---
+
 ## 2026-12-08 リサーチバッチ（全7カテゴリ・12件）
 
 ### 1. 再現性（Reproducibility）
@@ -29,21 +76,21 @@
 - **Expected Impact**: 複数カット間の照明・色味・服装ドリフトを抑制し、Git差分管理が可能。
 - **Low-Cost Test**: `Omni 1.2 Flash` `360p`（6クレジット）×2カットで `camera.shot_type` のみ変えて比較。
 
-#### 1-2. Veo 3.1 公式タイムスタンプ・プロンプト（`[00:00-00:02]`）による単一クリップ内マルチショット制御
-- **Status**: `CANDIDATE`
+#### 1-2. Veo 3.1 / Omni 公式タイムスタンプ・プロンプト（`[00:00-00:02]`）による単一クリップ内マルチショット制御
+- **Status**: `VERIFIED_EFFECTIVE`（2026-12-08 実機検証済み：`Omni 1.2 Flash` `360p` 6クレジット・Drive ID `1fmdT19DL8vRoO9UO885Rs2rC0O6sMiHx` にて `0.4–1.4s` 極マクロ液滴落下 → `2.4s` ホイップパン → `3.4–5.4s` ボトルオービットの3ビート切替が1クリップ内で破綻ゼロで再現 → `.claude/skills/flow-camerawork/SKILL.md` へ昇格済み）
 - **Source**: Google Cloud / DeepMind Official Prompting Guide（2025後半–2026）
 - **Concrete Recipe**: 1本の6〜8秒生成内で `[00:00-00:02]` / `[00:02-00:04]` / `[00:04-00:06]` と2秒刻みにアングル切替＋SFXを記述し、1生成で複数カットを完結させる。
 - **Expected Impact**: クレジット削減とカット跨ぎの顔・衣装ブレ同時削減。
-- **Low-Cost Test**: `Omni 1.2 Flash` `360p`（6クレジット）で3ビート構成を1回検証。
+- **Low-Cost Test**: 検証完了（6クレジット）。
 
 ### 2. イラスト生成（Illustration Generation）
 
 #### 2-1. 物理的微細ノイズ固定（Material Anchoring）による脱「AIプラスチック光沢」
-- **Status**: `CANDIDATE`
+- **Status**: `VERIFIED_EFFECTIVE`（2026-12-08 実機検証済み：`Nano Banana 2.1` 0クレジット・Drive ID `1A1F0y8TnGiHKnVKrLBdqRFPUcbvkK4oj` にて AI プラスチック光沢ゼロの実物クレイ質感・指紋・葉脈・石孔を再現 → `.claude/skills/flow-base/SKILL.md` へ昇格済み）
 - **Source**: nanobanana.org / Google Nano Banana Guide（2025–2026）
 - **Concrete Recipe**: `matte polymer clay texture with subtle tactile fingerprints, fine tool scuffs, risograph paper grain, no glossy plastic finish, no airbrush smoothness` のように微細な物理的不完全さを明示。
 - **Expected Impact**: AI特有のツルツル光沢を除去し、商業エディトリアル／クレイ品質に引き上げ。
-- **Low-Cost Test**: `Nano Banana 2.1`（0クレジット）で通常版と比較。
+- **Low-Cost Test**: 検証完了（0クレジット）。
 
 #### 2-2. Multi-Image Style Anchor（1枚目を「線幅・紙質・配色専用アンカー」に役割固定）
 - **Status**: `CANDIDATE`
@@ -64,11 +111,11 @@
 ### 4. カメラワーク（Camera Work）
 
 #### 4-1. 物理剛性ロック（Rigid Geometry Lock）による Whip Pan / Extreme Macro / Dolly Zoom のワープ防止
-- **Status**: `CANDIDATE`
+- **Status**: `VERIFIED_EFFECTIVE`（2026-12-08 実機検証済み：`Omni 1.2 Flash` `360p` 6クレジット・Drive ID `1fmdT19DL8vRoO9UO885Rs2rC0O6sMiHx` にて極マクロ液滴落下＋高速ホイップパン着地後のガラス瓶形状・石質感が歪みゼロで維持 → `.claude/skills/flow-camerawork/SKILL.md` へ昇格済み）
 - **Source**: veed.io / kenerateai.com（2025–2026）
 - **Concrete Recipe**: 高速・特殊カメラ時に「被写体は静止・カメラのみ移動」の主語分離と `rigid geometry, no morphing, no texture sliding, zero background warping` を付与。
 - **Expected Impact**: ホイップパン繋ぎ・商品マクロ・ドリーズームの破綻率を低減。
-- **Low-Cost Test**: `Omni 1.2 Flash` `360p`（6クレジット）で Whip Pan / Macro を1本検証。
+- **Low-Cost Test**: 検証完了（6クレジット）。
 
 ### 5. カットワーク（Cut Work & Pacing）
 
