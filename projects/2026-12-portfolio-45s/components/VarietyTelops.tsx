@@ -1,6 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { FONT_SANS, FONT_SERIF } from '../assets/assets';
+import { FONT_SANS } from '../assets/assets';
 
 export type VarietyTelopStyle =
   | 'itteq_glow'        // 1. イッテQ型（赤×白ツートン＋白→灰→黒シャドウ）＋グローイン
@@ -61,7 +61,7 @@ const SunburstOverlay: React.FC<{ frame: number }> = ({ frame }) => {
   const rot = frame * 1.1;
   const rays = 18;
   return (
-    <AbsoluteFill style={{ pointerEvents: 'none', mixBlendMode: 'screen', opacity: 0.42 }}>
+    <AbsoluteFill style={{ pointerEvents: 'none', mixBlendMode: 'screen', opacity: 0.3 }}>
       <svg width="1080" height="1920" viewBox="0 0 1080 1920">
         <defs>
           <radialGradient id="sbGrad" cx="50%" cy="50%" r="55%">
@@ -70,7 +70,7 @@ const SunburstOverlay: React.FC<{ frame: number }> = ({ frame }) => {
             <stop offset="100%" stopColor="#FF6A00" stopOpacity="0" />
           </radialGradient>
         </defs>
-        <g transform={`translate(540, 1080) rotate(${rot})`}>
+        <g transform={`translate(540, 1580) rotate(${rot})`}>
           {Array.from({ length: rays }).map((_, i) => {
             const a1 = (i / rays) * Math.PI * 2;
             const a2 = a1 + (Math.PI / rays) * 0.72;
@@ -248,32 +248,15 @@ export const VarietyTelopShowcase: React.FC<{
         );
       }
 
-      // 2. 水曜日のダウンタウン型（字間詰め極太明朝＋黒白枠・斜め座布団）＋横スライドイン
+      // 2. 統一ブラッシュ型（純白文字＋深紅中フチ＋極太黒外縁）＋横スライドイン
       case 'suidau_slide': {
         return (
-          <div
-            style={{
-              transform: `translate3d(${slideX}px, 0, 0) skewX(-7deg)`,
-              background: 'linear-gradient(180deg, #1A1A22 0%, #09090D 100%)',
-              border: '6px solid #FFFFFF',
-              boxShadow: '0 12px 0 rgba(0,0,0,0.75), inset 0 0 0 3px #D82424',
-              padding: '20px 56px',
-            }}
-          >
-            <div
-              style={{
-                transform: 'skewX(7deg)',
-                fontFamily: FONT_SERIF,
-                fontWeight: 900,
-                fontSize: 112,
-                letterSpacing: '-0.06em',
-                color: '#FFFFFF',
-                textShadow: '0 6px 0 #000',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              {active.text}
-            </div>
+          <div style={{ transform: `translate3d(${slideX}px, 0, 0)` }}>
+            <svg width="1040" height="210" viewBox="0 0 1040 210" style={{ overflow: 'visible' }}>
+              <text x="520" y="152" textAnchor="middle" fontFamily={FONT_SANS} fontWeight="900" fontSize="118" fill="#0B0B0D" stroke="#0B0B0D" strokeWidth="38" strokeLinejoin="round" paintOrder="stroke fill">{active.text}</text>
+              <text x="520" y="142" textAnchor="middle" fontFamily={FONT_SANS} fontWeight="900" fontSize="118" fill="#C81E1E" stroke="#C81E1E" strokeWidth="22" strokeLinejoin="round" paintOrder="stroke fill">{active.text}</text>
+              <text x="520" y="142" textAnchor="middle" fontFamily={FONT_SANS} fontWeight="900" fontSize="118" fill="#FFFFFF">{active.text}</text>
+            </svg>
           </div>
         );
       }
@@ -324,9 +307,8 @@ export const VarietyTelopShowcase: React.FC<{
         return (
           <div style={{ transform: `scale(${interpolate(pop, [0, 1], [0.76, 1])}) rotate(1.5deg)` }}>
             <svg width="1040" height="210" viewBox="0 0 1040 210" style={{ overflow: 'visible' }}>
-              <text x="520" y="154" textAnchor="middle" fontFamily={FONT_SANS} fontWeight="900" fontSize="124" fill="rgba(0,0,0,0.75)" stroke="rgba(0,0,0,0.75)" strokeWidth="38" strokeLinejoin="round" paintOrder="stroke fill">{active.text}</text>
-              <text x="520" y="140" textAnchor="middle" fontFamily={FONT_SANS} fontWeight="900" fontSize="124" fill="#FF2E88" stroke="#FF2E88" strokeWidth="32" strokeLinejoin="round" paintOrder="stroke fill">{active.text}</text>
-              <text x="520" y="140" textAnchor="middle" fontFamily={FONT_SANS} fontWeight="900" fontSize="124" fill="#FFFFFF" stroke="#FFFFFF" strokeWidth="10" strokeLinejoin="round" paintOrder="stroke fill">{active.text}</text>
+              <text x="520" y="154" textAnchor="middle" fontFamily={FONT_SANS} fontWeight="900" fontSize="124" fill="rgba(0,0,0,0.75)" stroke="rgba(0,0,0,0.75)" strokeWidth="28" strokeLinejoin="round" paintOrder="stroke fill">{active.text}</text>
+              <text x="520" y="140" textAnchor="middle" fontFamily={FONT_SANS} fontWeight="900" fontSize="124" fill="#FF2E88" stroke="#FF2E88" strokeWidth="22" strokeLinejoin="round" paintOrder="stroke fill">{active.text}</text>
               <text x="520" y="140" textAnchor="middle" fontFamily={FONT_SANS} fontWeight="900" fontSize="124" fill="#FFFFFF">{active.text}</text>
             </svg>
           </div>
@@ -354,21 +336,14 @@ export const VarietyTelopShowcase: React.FC<{
         );
       }
 
-      // 7. 情報バラエティ帯型（温かみオレンジ座布団＋極太白黒袋文字）＋スピード線
+      // 7. 統一ウォームオレンジ型（純白文字＋濃オレンジ中フチ＋極太黒外縁）＋横スライドイン
       case 'info_orange_speed': {
         return (
-          <div
-            style={{
-              transform: `translate3d(${slideX}px, 0, 0)`,
-              background: 'linear-gradient(90deg, #FF7A00 0%, #FFB800 100%)',
-              border: '6px solid #FFFFFF',
-              boxShadow: '0 10px 0 rgba(0,0,0,0.68)',
-              padding: '16px 46px',
-            }}
-          >
-            <svg width="920" height="132" viewBox="0 0 920 132" style={{ overflow: 'visible', display: 'block' }}>
-              <text x="460" y="102" textAnchor="middle" fontFamily={FONT_SANS} fontWeight="900" fontSize="102" fill="#1A0E00" stroke="#1A0E00" strokeWidth="22" strokeLinejoin="round" paintOrder="stroke fill">{active.text}</text>
-              <text x="460" y="102" textAnchor="middle" fontFamily={FONT_SANS} fontWeight="900" fontSize="102" fill="#FFFFFF">{active.text}</text>
+          <div style={{ transform: `translate3d(${slideX}px, 0, 0)` }}>
+            <svg width="1040" height="210" viewBox="0 0 1040 210" style={{ overflow: 'visible' }}>
+              <text x="520" y="152" textAnchor="middle" fontFamily={FONT_SANS} fontWeight="900" fontSize="114" fill="#0B0B0D" stroke="#0B0B0D" strokeWidth="38" strokeLinejoin="round" paintOrder="stroke fill">{active.text}</text>
+              <text x="520" y="142" textAnchor="middle" fontFamily={FONT_SANS} fontWeight="900" fontSize="114" fill="#E86A00" stroke="#E86A00" strokeWidth="22" strokeLinejoin="round" paintOrder="stroke fill">{active.text}</text>
+              <text x="520" y="142" textAnchor="middle" fontFamily={FONT_SANS} fontWeight="900" fontSize="114" fill="#FFFFFF">{active.text}</text>
             </svg>
           </div>
         );
@@ -386,7 +361,7 @@ export const VarietyTelopShowcase: React.FC<{
                 config: { damping: 12, stiffness: 320, mass: 0.6 },
               });
               const isAccent = idx < 3;
-              const sz = isAccent ? 132 : 112;
+              const sz = 124;
               return (
                 <svg
                   key={idx}
@@ -398,7 +373,7 @@ export const VarietyTelopShowcase: React.FC<{
                     transform: `scale(${interpolate(sp, [0, 1], [0.4, 1])}) rotate(${idx % 2 === 0 ? -3 : 3}deg)`,
                   }}
                 >
-                  <text x={sz * 0.52} y="132" textAnchor="middle" fontFamily={FONT_SANS} fontWeight="900" fontSize={sz} fill="#000" stroke="#000" strokeWidth="32" strokeLinejoin="round" paintOrder="stroke fill">{ch}</text>
+                  <text x={sz * 0.52} y="132" textAnchor="middle" fontFamily={FONT_SANS} fontWeight="900" fontSize={sz} fill="#0B0B0D" stroke="#0B0B0D" strokeWidth="44" strokeLinejoin="round" paintOrder="stroke fill">{ch}</text>
                   <text x={sz * 0.52} y="122" textAnchor="middle" fontFamily={FONT_SANS} fontWeight="900" fontSize={sz} fill="#0B6E3A" stroke="#0B6E3A" strokeWidth="26" strokeLinejoin="round" paintOrder="stroke fill">{ch}</text>
                   <text x={sz * 0.52} y="122" textAnchor="middle" fontFamily={FONT_SANS} fontWeight="900" fontSize={sz} fill="#FFF" stroke="#FFF" strokeWidth="14" strokeLinejoin="round" paintOrder="stroke fill">{ch}</text>
                   <text x={sz * 0.52} y="122" textAnchor="middle" fontFamily={FONT_SANS} fontWeight="900" fontSize={sz} fill={isAccent ? '#FFE838' : '#FFFFFF'}>{ch}</text>
@@ -434,18 +409,9 @@ export const VarietyTelopShowcase: React.FC<{
 
   return (
     <AbsoluteFill style={{ pointerEvents: 'none', opacity: exitOp }}>
-      {/* Matching TV Variety Effect Overlay per style */}
-      {active.style === 'golden_focus' && <FocusLinesOverlay frame={localF} color="#111116" opacity={0.62} />}
-      {active.style === 'godtan_sparkle' && <SparkleOverlay frame={localF} color="#FFF57A" />}
-      {active.style === 'pop_pink_music' && <SparkleOverlay frame={localF} color="#FF7AC6" />}
+      {/* Subtle unified accents (no cheap sparkles or heavy black speedlines) */}
       {active.style === 'variety_sunburst' && <SunburstOverlay frame={localF} />}
-      {active.style === 'info_orange_speed' && <SpeedLinesOverlay frame={localF} />}
-      {active.style === 'tsukkomi_confetti' && (
-        <>
-          <FocusLinesOverlay frame={localF} color="#FFFFFF" opacity={0.48} />
-          <ConfettiOverlay frame={localF} />
-        </>
-      )}
+      {active.style === 'tsukkomi_confetti' && <ConfettiOverlay frame={localF} />}
 
       {/* Oversized Broadcast Telop anchored cleanly in bottom safe zone */}
       <div

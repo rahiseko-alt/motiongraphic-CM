@@ -7,153 +7,151 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import { FONT_SANS, FONT_SERIF } from '../assets/assets';
+import { FONT_SANS } from '../assets/assets';
+
+export type CmTreatment = 'horizon' | 'bloom' | 'rise' | 'none';
 
 export interface CmShotProps {
   src: string;
   /** Source-clip offset in output frames (60fps). Clips are 24fps / 5.97s. */
   startFrom?: number;
-  /** Small top-left genre badge, e.g. "DRONE / TRAVEL CM". */
-  badge: string;
-  /** Top-right technique tag, e.g. "FPV TRACKING". */
-  technique: string;
+  /** One Japanese genre word (no English micro-labels). */
+  genre?: string;
   /** Headline lines (1–2 short lines). */
-  lines: string[];
-  /** Supporting genre line under the accent bar. */
-  sub: string;
-  accent: string;
-  /** Where the copy block sits so it never covers the subject. */
-  copyPosition?: 'bottom' | 'top';
-  serif?: boolean;
+  lines?: string[];
+  accent?: string;
+  /**
+   * Camera-coupled type reveal, so each shot has its own treatment instead of one template:
+   * - horizon: lines unmask upward from a horizon line and keep drifting with the forward flight
+   * - bloom:   a headlight/exposure bloom sweeps L->R and leaves the headline behind it
+   * - rise:    lines rise out of a mask at crane speed and keep climbing with the camera
+   */
+  treatment?: CmTreatment;
   /** Scrim tint as "r,g,b". */
   tint?: string;
 }
 
+const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
+
 /**
- * Generic single-clip CM shot: fixed 1.0 framing (no zoom bounce), editorial badge row,
- * headline that rises in on a damped spring, accent bar that draws left->right.
- * Used for the Pro Camerawork pack (C1–C6) so every new clip shares one typographic system.
+ * Single-clip CM shot. Fixed 1.0 framing (client rule: no zoom bounce). No badges, rules, pills
+ * or English labels: hierarchy comes from size and weight only. Copy sits at ~58–72% height,
+ * clear of the top 8% and bottom 20% platform-UI zones, on a local soft gradient (no boxes).
  */
 export const CmShot: React.FC<CmShotProps> = ({
   src,
   startFrom = 0,
-  badge,
-  technique,
-  lines,
-  sub,
-  accent,
-  copyPosition = 'bottom',
-  serif = false,
+  genre,
+  lines = [],
+  accent = '#FFFFFF',
+  treatment = 'none',
   tint = '10,10,14',
 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
 
-  const rise = spring({ frame: Math.max(0, frame - 16), fps, config: { damping: 24, stiffness: 130, mass: 0.9 } });
-  const copyY = interpolate(rise, [0, 1], [30, 0]);
-  const copyOpacity = interpolate(frame, [16, 34], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const barScale = interpolate(frame, [28, 70], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const subOpacity = interpolate(frame, [40, 58], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const badgeOpacity = interpolate(frame, [6, 20], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const hasCopy = treatment !== 'none' && lines.length > 0;
 
-  const scrim =
-    copyPosition === 'bottom'
-      ? `linear-gradient(180deg, rgba(${tint},0.34) 0%, rgba(${tint},0) 22%, rgba(${tint},0) 58%, rgba(${tint},0.86) 100%)`
-      : `linear-gradient(180deg, rgba(${tint},0.82) 0%, rgba(${tint},0.35) 34%, rgba(${tint},0) 52%, rgba(${tint},0) 82%, rgba(${tint},0.4) 100%)`;
+  // Continuous drift so the type travels with the camera instead of sitting dead on top of it.
+  const drift =
+    treatment === 'horizon'
+      ? interpolate(frame, [0, durationInFrames], [24, -28], clamp)
+      : treatment === 'rise'
+        ? interpolate(frame, [0, durationInFrames], [30, -46], clamp)
+        : 0;
 
-  const copyStyle: React.CSSProperties =
-    copyPosition === 'bottom'
-      ? { position: 'absolute', left: 68, right: 68, bottom: 225 }
-      : { position: 'absolute', left: 68, right: 68, top: 200 };
+  const lineReveal = (i: number): React.CSSProperties => {
+    if (treatment === 'horizon') {
+      const p = interpolate(frame, [10 + i * 8, 34 + i * 8], [100, 0], { ...clamp, easing: (t) => 1 - Math.pow(1 - t, 3) });
+      return { clipPath: `inset(0 0 ${p}% 0)`, transform: `translateY(${p * 0.5}px)` };
+    }
+    if (treatment === 'rise') {
+      const sp = spring({ frame: Math.max(0, frame - 8 - i * 10), fps, config: { damping: 30, stiffness: 70, mass: 1.1 } });
+      return { transform: `translateY(${interpolate(sp, [0, 1], [110, 0])}%)` };
+    }
+    if (treatment === 'bloom') {
+      const p = interpolate(frame, [14, 40], [100, 0], clamp);
+      return { clipPath: `inset(0 ${p}% 0 0)` };
+    }
+    return {};
+  };
+
+  // Bloom sweep position (0..1 across the frame) for the 'bloom' treatment
+  const bloomX = interpolate(frame, [8, 44], [-0.3, 1.3], clamp);
+  const bloomOpacity = interpolate(frame, [8, 18, 38, 52], [0, 0.85, 0.85, 0], clamp);
+
+  const genreOpacity = interpolate(frame, [4, 16], [0, 1], clamp);
 
   return (
     <AbsoluteFill style={{ backgroundColor: `rgb(${tint})`, overflow: 'hidden' }}>
       <OffthreadVideo src={src} muted startFrom={startFrom} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
 
-      <AbsoluteFill style={{ background: scrim, pointerEvents: 'none' }} />
-
-      <div
-        style={{
-          position: 'absolute',
-          top: 90,
-          left: 64,
-          right: 64,
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          opacity: badgeOpacity,
-        }}
-      >
-        <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span style={{ width: 6, height: 26, backgroundColor: accent }} />
-          <span
-            style={{
-              fontFamily: FONT_SANS,
-              fontSize: 22,
-              fontWeight: 800,
-              letterSpacing: '0.22em',
-              color: '#FFFFFF',
-              textShadow: '0 2px 10px rgba(0,0,0,0.65)',
-            }}
-          >
-            {badge}
-          </span>
-        </span>
-        <span
+      {hasCopy && (
+        <AbsoluteFill
           style={{
-            fontFamily: FONT_SANS,
-            fontSize: 20,
-            fontWeight: 700,
-            letterSpacing: '0.16em',
-            color: accent,
-            textShadow: '0 2px 10px rgba(0,0,0,0.7)',
-          }}
-        >
-          {technique}
-        </span>
-      </div>
-
-      <div style={{ ...copyStyle, opacity: copyOpacity, transform: `translateY(${copyY}px)` }}>
-        <div
-          style={{
-            fontFamily: serif ? FONT_SERIF : FONT_SANS,
-            fontSize: serif ? 70 : 76,
-            fontWeight: 900,
-            lineHeight: 1.28,
-            letterSpacing: serif ? '0.06em' : '0.02em',
-            color: '#FFFFFF',
-            textShadow: '0 6px 26px rgba(0,0,0,0.78)',
-          }}
-        >
-          {lines.map((l, i) => (
-            <div key={i}>{l}</div>
-          ))}
-        </div>
-        <div
-          style={{
-            marginTop: 22,
-            width: 320,
-            height: 4,
-            backgroundColor: accent,
-            transformOrigin: 'left center',
-            transform: `scaleX(${barScale})`,
+            background: `linear-gradient(180deg, rgba(${tint},0) 42%, rgba(${tint},0.62) 60%, rgba(${tint},0.7) 76%, rgba(${tint},0.25) 100%)`,
+            pointerEvents: 'none',
           }}
         />
+      )}
+
+      {treatment === 'bloom' && (
+        <AbsoluteFill
+          style={{
+            background: `linear-gradient(100deg, transparent ${bloomX * 100 - 28}%, rgba(255,236,200,0.9) ${bloomX * 100}%, transparent ${bloomX * 100 + 22}%)`,
+            mixBlendMode: 'screen',
+            opacity: bloomOpacity,
+            pointerEvents: 'none',
+          }}
+        />
+      )}
+
+      {hasCopy && (
         <div
           style={{
-            marginTop: 20,
-            opacity: subOpacity,
-            fontFamily: FONT_SANS,
-            fontSize: 26,
-            fontWeight: 700,
-            letterSpacing: '0.1em',
-            color: '#ECEDEF',
-            textShadow: '0 2px 12px rgba(0,0,0,0.75)',
+            position: 'absolute',
+            left: 72,
+            right: 72,
+            top: 1110,
+            transform: `translateY(${drift}px)`,
           }}
         >
-          {sub}
+          {genre && (
+            <div
+              style={{
+                fontFamily: FONT_SANS,
+                fontSize: 40,
+                fontWeight: 700,
+                letterSpacing: '0.14em',
+                color: accent,
+                textShadow: '0 2px 14px rgba(0,0,0,0.7)',
+                marginBottom: 18,
+                opacity: genreOpacity,
+              }}
+            >
+              {genre}
+            </div>
+          )}
+          {lines.map((l, i) => (
+            <div key={i} style={{ overflow: treatment === 'rise' ? 'hidden' : 'visible' }}>
+              <div
+                style={{
+                  fontFamily: FONT_SANS,
+                  fontSize: 92,
+                  fontWeight: 900,
+                  lineHeight: 1.22,
+                  letterSpacing: '0.01em',
+                  color: '#FFFFFF',
+                  textShadow: '0 6px 30px rgba(0,0,0,0.8)',
+                  ...lineReveal(i),
+                }}
+              >
+                {l}
+              </div>
+            </div>
+          ))}
         </div>
-      </div>
+      )}
     </AbsoluteFill>
   );
 };

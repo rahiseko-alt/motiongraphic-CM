@@ -1,6 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, useCurrentFrame } from 'remotion';
-import { COLORS, FONT_SANS, FONT_SERIF, MEDIA, PORTFOLIO_AUDIO_ANALYSIS, TIMELINE } from '../assets/assets';
+import { COLORS, FONT_SANS, MEDIA, PORTFOLIO_AUDIO_ANALYSIS, TIMELINE } from '../assets/assets';
 import { EASE_IN_OUT_CUBIC, EASE_OUT_EXPO, WhipZoomCamera } from '../components/EditorialChrome';
 import { useBeatSync } from '../../../src/shared/motion/useBeatSync';
 
@@ -40,11 +40,12 @@ export const Scene01Hook: React.FC = () => {
     extrapolateRight: 'clamp',
   });
 
-  const logLabelOpacity = interpolate(frame, [32, 46], [1, 0], {
-    easing: EASE_OUT_EXPO,
+  // Before/after label: big enough to read on a phone, flips exactly as the wipe line passes
+  const labelOpacity = interpolate(frame, [0, 4, 140, 160], [0, 1, 1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
+  const isAfter = frame >= 58;
 
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.black }}>
@@ -124,29 +125,28 @@ export const Scene01Hook: React.FC = () => {
       <AbsoluteFill
         style={{
           background:
-            'linear-gradient(180deg, rgba(11,11,13,0.42) 0%, transparent 25%, transparent 50%, rgba(11,11,13,0.88) 100%)',
+            'linear-gradient(180deg, rgba(11,11,13,0.5) 0%, transparent 22%, transparent 46%, rgba(11,11,13,0.8) 70%, rgba(11,11,13,0.97) 86%)',
           pointerEvents: 'none',
         }}
       />
 
       {/* Minimal setup label (safe zone top=210px, 42px) */}
-      {frame < 48 && (
-        <div
-          style={{
-            position: 'absolute',
-            top: 210,
-            left: 68,
-            fontFamily: FONT_SANS,
-            fontSize: 42,
-            fontWeight: 700,
-            color: COLORS.white,
-            letterSpacing: '0.12em',
-            opacity: logLabelOpacity,
-          }}
-        >
-          未補正素材
-        </div>
-      )}
+      <div
+        style={{
+          position: 'absolute',
+          top: 200,
+          left: 68,
+          fontFamily: FONT_SANS,
+          fontSize: 64,
+          fontWeight: 900,
+          color: isAfter ? COLORS.amber : COLORS.white,
+          letterSpacing: '0.08em',
+          textShadow: '0 4px 24px rgba(11,11,13,0.8)',
+          opacity: labelOpacity,
+        }}
+      >
+        {isAfter ? '色彩設計後' : '未補正素材'}
+      </div>
 
       {/* High-Contrast Bold Serif Masked Typography (safe zone bottom=430px) */}
       <div
@@ -164,7 +164,7 @@ export const Scene01Hook: React.FC = () => {
         <div style={{ overflow: 'hidden' }}>
           <div
             style={{
-              fontFamily: FONT_SERIF,
+              fontFamily: FONT_SANS,
               fontSize: 68,
               fontWeight: 700,
               color: COLORS.white,
@@ -174,13 +174,13 @@ export const Scene01Hook: React.FC = () => {
               transform: `translateY(${interpolate(line1P, [0, 1], [92, 0])}px)`,
             }}
           >
-            ひと吹きで、
+            色ひとつで、
           </div>
         </div>
         <div style={{ overflow: 'hidden' }}>
           <div
             style={{
-              fontFamily: FONT_SERIF,
+              fontFamily: FONT_SANS,
               fontSize: 78,
               fontWeight: 700,
               color: COLORS.white,
@@ -190,7 +190,7 @@ export const Scene01Hook: React.FC = () => {
               transform: `translateY(${interpolate(line2P, [0, 1], [104, 0])}px)`,
             }}
           >
-            印象が変わる
+            世界が動き出す
           </div>
         </div>
       </div>

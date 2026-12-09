@@ -24,6 +24,13 @@ export const Scene04Clay: React.FC = () => {
         />
       </WhipZoomCamera>
 
+      <AbsoluteFill
+        style={{
+          background: 'linear-gradient(180deg, rgba(11,11,13,0) 58%, rgba(11,11,13,0.48) 85%, rgba(11,11,13,0.62) 100%)',
+          pointerEvents: 'none',
+        }}
+      />
+
       <VarietyTelopShowcase
         phrases={[
           { text: '立体の質感も、', startFrame: 10, endFrame: 86, style: 'info_orange_speed' },

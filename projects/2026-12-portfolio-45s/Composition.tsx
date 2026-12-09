@@ -14,7 +14,7 @@ import { Scene03Anime } from './scenes/Scene03Anime';
 import { Scene05Gadget } from './scenes/Scene05Gadget';
 import { Scene04Clay } from './scenes/Scene04Clay';
 import { Scene07Drone, Scene08Dolly, Scene09Coupe, Scene10Crane } from './scenes/CameraworkScenes';
-import { Scene05QuadClimax } from './scenes/Scene05QuadClimax';
+import { Scene05QuadClimax, CLIMAX_SLAM_FRAME } from './scenes/Scene05QuadClimax';
 import { Scene06CTA } from './scenes/Scene06CTA';
 
 interface SceneDef {
@@ -45,27 +45,27 @@ type AnyPresentation = TransitionPresentation<any>;
 
 /** Transition i joins SCENES[i] -> SCENES[i + 1]. */
 const TRANSITION_DEFS: Array<{ frames: number; presentation: AnyPresentation }> = [
-  { frames: TRANSITIONS.t1, presentation: fade() },
+  { frames: TRANSITIONS.t1, presentation: fade() }, // 0 => hard cut
   { frames: TRANSITIONS.t2, presentation: wipe({ direction: 'from-top-left' }) },
   { frames: TRANSITIONS.t3, presentation: fade() },
   { frames: TRANSITIONS.t4, presentation: slide({ direction: 'from-right' }) },
   { frames: TRANSITIONS.t5, presentation: wipe({ direction: 'from-right' }) },
   { frames: TRANSITIONS.t6, presentation: fade() },
-  { frames: TRANSITIONS.t7, presentation: slide({ direction: 'from-left' }) },
-  { frames: TRANSITIONS.t8, presentation: wipe({ direction: 'from-left' }) },
-  { frames: TRANSITIONS.t9, presentation: slide({ direction: 'from-bottom' }) },
+  { frames: TRANSITIONS.t7, presentation: fade() }, // 0 => hard cut
+  { frames: TRANSITIONS.t8, presentation: fade() }, // 0 => hard cut
+  { frames: TRANSITIONS.t9, presentation: fade() }, // 0 => hard cut
   { frames: TRANSITIONS.t10, presentation: fade() },
   { frames: TRANSITIONS.t11, presentation: fade() },
 ];
 
-const SUM_SCENES = SCENES.reduce((a, s) => a + s.duration, 0); // 2844
-const SUM_TRANSITIONS = TRANSITION_DEFS.reduce((a, t) => a + t.frames, 0); // 144
+const SUM_SCENES = SCENES.reduce((a, s) => a + s.duration, 0); // 2792
+const SUM_TRANSITIONS = TRANSITION_DEFS.reduce((a, t) => a + t.frames, 0); // 92
 
 // Exact 2700 frames = 45.00 seconds @ 60fps
 export const TOTAL_FRAMES = SUM_SCENES - SUM_TRANSITIONS;
 
 /** Global start frame of each scene (scene i starts where scene i-1 ends minus the overlap). */
-const SCENE_STARTS: number[] = SCENES.reduce<number[]>((acc, s, i) => {
+export const SCENE_STARTS: number[] = SCENES.reduce<number[]>((acc, s, i) => {
   if (i === 0) return [0];
   return [...acc, acc[i - 1] + SCENES[i - 1].duration - TRANSITION_DEFS[i - 1].frames];
 }, []);
@@ -96,11 +96,18 @@ const useDuckedBgmVolume = (frame: number): number => {
     }
   }
   const baseVol = interpolate(duck, [0, 1], [0.54, 0.22]);
+  // Pre-payoff stop: BGM drops out for ~0.4s right before the grid statement slams, then returns hot.
+  const slam = SCENE_STARTS[CLIMAX_INDEX] + CLIMAX_SLAM_FRAME;
+  const stop = interpolate(frame, [slam - 30, slam - 24, slam - 2, slam], [1, 0.04, 0.04, 1.15], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const stopGain = frame < slam - 30 ? 1 : frame > slam ? 1.15 - Math.min(0.15, (frame - slam) / 400) : stop;
   const outroFade = interpolate(frame, [TOTAL_FRAMES - 48, TOTAL_FRAMES], [1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  return baseVol * outroFade;
+  return baseVol * outroFade * stopGain;
 };
 
 export const Portfolio45sFull: React.FC = () => {
@@ -125,7 +132,8 @@ export const Portfolio45sFull: React.FC = () => {
             </TransitionSeries.Sequence>,
           ];
           const t = TRANSITION_DEFS[i];
-          if (t) {
+          // frames === 0 => hard cut on the beat (no Transition element)
+          if (t && t.frames > 0) {
             nodes.push(
               <TransitionSeries.Transition
                 key={`${s.id}-t`}
