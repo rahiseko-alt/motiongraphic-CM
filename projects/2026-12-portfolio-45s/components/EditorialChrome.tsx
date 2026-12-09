@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { COLORS, FONT_SANS } from '../assets/assets';
 
 export const EASE_OUT_EXPO = Easing.bezier(0.16, 1, 0.3, 1);
@@ -14,17 +14,20 @@ export interface CaptionPhrase {
 }
 
 /**
- * Editorial Masked Kinetic Caption with BOTH masked entrance AND masked exit
- * (zero 0-frame hard pop-off), strict 9:16 safe zone (bottom >= 360px, right >= 164px),
- * and high luminance contrast (4:2:0-safe).
+ * Authentic Japanese TV Variety Broadcast Telop (テレビのバラエティ番組風・三重袋文字テロップ)
+ * - ZERO beat-pulsing throb! Crisp spring pop-in then rock-solid still.
+ * - Multi-layered SVG strokeLinejoin="round" outlines + drop shadow (zero spiky miter artifacts).
+ * - Normal phrases: Bold glossy white fill + crisp black broadcast outline + shadow.
+ * - Highlight phrases: Vivid TV Variety Gold-Orange gradient fill + white inner rim + thick black outer border + shadow.
  */
 export const EditorialCaption: React.FC<{
   phrases: CaptionPhrase[];
   bottom?: number;
   fontSize?: number;
   beatPulse?: number;
-}> = ({ phrases, bottom = 360, fontSize = 66, beatPulse = 0 }) => {
+}> = ({ phrases, bottom = 330, fontSize = 76 }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
 
   const active = phrases.find((p) => frame >= p.startFrame && frame < p.endFrame);
   if (!active) return null;
@@ -32,62 +35,140 @@ export const EditorialCaption: React.FC<{
   const localF = frame - active.startFrame;
   const remainF = active.endFrame - frame;
 
-  const enterP = interpolate(localF, [0, 11], [0, 1], {
-    easing: EASE_OUT_EXPO,
+  // Crisp variety pop-in (scale 0.74 -> 1.05 -> 1.0), then rock-solid still (NO beat throbbing!)
+  const popSpring = spring({
+    frame: localF,
+    fps,
+    config: { damping: 14, stiffness: 320, mass: 0.65 },
+  });
+  const enterScale = interpolate(popSpring, [0, 1], [0.74, 1.0]);
+  const exitP = interpolate(remainF, [0, 5], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const exitP = interpolate(remainF, [0, 8], [0, 1], {
-    easing: EASE_OUT_EXPO,
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const scale = remainF < 5 ? interpolate(exitP, [0, 1], [0.9, 1.0]) : enterScale;
+  const opacity = remainF < 5 ? exitP : interpolate(localF, [0, 3], [0, 1], { extrapolateRight: 'clamp' });
 
-  const enterY = interpolate(enterP, [0, 1], [90, 0]);
-  const exitY = interpolate(exitP, [0, 1], [-86, 0]);
-  const translateY = remainF < 8 ? exitY : enterY;
-  const scale = active.highlight ? 1 + beatPulse * 0.028 : 1;
-  const tracking = interpolate(enterP, [0, 1], [0.06, -0.01]);
+  const isHi = Boolean(active.highlight);
+  const effectiveSize = isHi ? Math.round(fontSize * 1.12) : fontSize;
+  const gradId = isHi ? `telop-gold-${active.startFrame}` : `telop-white-${active.startFrame}`;
 
   return (
     <div
       style={{
         position: 'absolute',
-        left: 68,
-        right: 164,
+        left: 0,
+        right: 0,
         bottom,
         display: 'flex',
-        justifyContent: 'flex-start',
+        justifyContent: 'center',
+        alignItems: 'center',
         pointerEvents: 'none',
+        opacity,
+        transform: `scale(${scale})`,
+        transformOrigin: 'center center',
       }}
     >
-      <div style={{ overflow: 'hidden', padding: '4px 0' }}>
-        <div
-          style={{
-            display: 'inline-block',
-            fontFamily: FONT_SANS,
-            fontSize,
-            fontWeight: 900,
-            lineHeight: 1.18,
-            letterSpacing: `${tracking}em`,
-            color: COLORS.white,
-            backgroundColor: active.highlight ? COLORS.accent : 'rgba(11, 11, 13, 0.78)',
-            padding: active.highlight ? '10px 26px' : '8px 22px',
-            transform: `translateY(${translateY}px) scale(${scale})`,
-            transformOrigin: 'left center',
-          }}
+      <svg
+        width={1040}
+        height={effectiveSize * 2.1}
+        viewBox={`0 0 1040 ${effectiveSize * 2.1}`}
+        style={{ overflow: 'visible' }}
+      >
+        <defs>
+          <linearGradient id={gradId} x1="0%" y1="0%" x2="0%" y2="100%">
+            {isHi ? (
+              <>
+                <stop offset="0%" stopColor="#FFF86B" />
+                <stop offset="52%" stopColor="#FFC800" />
+                <stop offset="100%" stopColor="#FF7B00" />
+              </>
+            ) : (
+              <>
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="75%" stopColor="#F8FAFF" />
+                <stop offset="100%" stopColor="#E6ECF5" />
+              </>
+            )}
+          </linearGradient>
+        </defs>
+
+        {/* Layer 1: Solid broadcast drop shadow */}
+        <text
+          x="520"
+          y={effectiveSize * 1.25 + 8}
+          textAnchor="middle"
+          fontFamily={FONT_SANS}
+          fontWeight="900"
+          fontSize={effectiveSize}
+          letterSpacing="-0.02em"
+          fill="rgba(0,0,0,0.72)"
+          stroke="rgba(0,0,0,0.72)"
+          strokeWidth={isHi ? 24 : 20}
+          strokeLinejoin="round"
+          paintOrder="stroke fill"
         >
           {active.text}
-        </div>
-      </div>
+        </text>
+
+        {/* Layer 2: Thick outer black broadcast outline */}
+        <text
+          x="520"
+          y={effectiveSize * 1.25}
+          textAnchor="middle"
+          fontFamily={FONT_SANS}
+          fontWeight="900"
+          fontSize={effectiveSize}
+          letterSpacing="-0.02em"
+          fill="#0D0D12"
+          stroke="#0D0D12"
+          strokeWidth={isHi ? 22 : 17}
+          strokeLinejoin="round"
+          paintOrder="stroke fill"
+        >
+          {active.text}
+        </text>
+
+        {/* Layer 3 (Highlight only): Crisp white middle rim (三重袋文字!) */}
+        {isHi && (
+          <text
+            x="520"
+            y={effectiveSize * 1.25}
+            textAnchor="middle"
+            fontFamily={FONT_SANS}
+            fontWeight="900"
+            fontSize={effectiveSize}
+            letterSpacing="-0.02em"
+            fill="#FFFFFF"
+            stroke="#FFFFFF"
+            strokeWidth={11}
+            strokeLinejoin="round"
+            paintOrder="stroke fill"
+          >
+            {active.text}
+          </text>
+        )}
+
+        {/* Layer 4: Vivid gradient foreground fill */}
+        <text
+          x="520"
+          y={effectiveSize * 1.25}
+          textAnchor="middle"
+          fontFamily={FONT_SANS}
+          fontWeight="900"
+          fontSize={effectiveSize}
+          letterSpacing="-0.02em"
+          fill={`url(#${gradId})`}
+        >
+          {active.text}
+        </text>
+      </svg>
     </div>
   );
 };
 
 /**
- * Velocity-Matched Whip-Zoom Camera Rig:
- * Decelerates smoothly on scene entry (first 14f) and accelerates out on exit (last 8f)
- * with restrained optical blur for true 60fps continuity across worlds.
+ * Clean Camera Rig (zero zoom-blur "bowan-bowan" distortion at scene cuts).
  */
 export const WhipZoomCamera: React.FC<{
   durationInFrames: number;
@@ -97,44 +178,14 @@ export const WhipZoomCamera: React.FC<{
   exitWhip?: boolean;
   children: React.ReactNode;
 }> = ({
-  durationInFrames,
   baseScale = 1,
   baseY = 0,
-  enterWhip = true,
-  exitWhip = true,
   children,
 }) => {
-  const frame = useCurrentFrame();
-
-  let scaleBoost = 0;
-  let blurPx = 0;
-
-  if (enterWhip && frame < 14) {
-    const p = interpolate(frame, [0, 14], [0, 1], {
-      easing: EASE_OUT_EXPO,
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
-    });
-    scaleBoost += interpolate(p, [0, 1], [0.16, 0]);
-    blurPx = Math.max(blurPx, interpolate(p, [0, 1], [6, 0]));
-  }
-
-  const exitStart = durationInFrames - 8;
-  if (exitWhip && frame >= exitStart) {
-    const p = interpolate(frame, [exitStart, durationInFrames], [0, 1], {
-      easing: EASE_IN_EXPO,
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
-    });
-    scaleBoost += interpolate(p, [0, 1], [0, 0.16]);
-    blurPx = Math.max(blurPx, interpolate(p, [0, 1], [0, 6]));
-  }
-
   return (
     <AbsoluteFill
       style={{
-        transform: `scale(${baseScale + scaleBoost}) translateY(${baseY}px)`,
-        filter: blurPx > 0.25 ? `blur(${blurPx.toFixed(2)}px)` : undefined,
+        transform: `scale(${baseScale}) translate3d(0, ${baseY}px, 0)`,
       }}
     >
       {children}

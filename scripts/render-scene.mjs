@@ -28,6 +28,8 @@ function parseArgs(argv) {
     compositionId,
     out: getFlag('--out'),
     frames: getFlag('--frames'),
+    entry: getFlag('--entry'),
+    concurrency: getFlag('--concurrency') ? Number(getFlag('--concurrency')) : undefined,
     crf: Number(getFlag('--crf') ?? 17),
     fast: args.includes('--fast'),
   };
@@ -43,13 +45,13 @@ function parseFrameRange(spec) {
 }
 
 async function main() {
-  const { compositionId, out, frames, crf, fast } = parseArgs(process.argv);
+  const { compositionId, out, frames, entry, concurrency, crf, fast } = parseArgs(process.argv);
   if (!compositionId) {
-    console.error('Usage: node scripts/render-scene.mjs <compositionId> [--out <path.mp4>] [--frames <start>-<end>] [--crf 17] [--fast]');
+    console.error('Usage: node scripts/render-scene.mjs <compositionId> [--out <path.mp4>] [--frames <start>-<end>] [--entry <src/index.ts>] [--concurrency N] [--crf 17] [--fast]');
     process.exit(1);
   }
 
-  const entryPoint = path.resolve('src/index.ts');
+  const entryPoint = path.resolve(entry ?? 'src/index.ts');
   const outputLocation = path.resolve(out ?? `out/${compositionId}.mp4`);
   fs.mkdirSync(path.dirname(outputLocation), { recursive: true });
 
@@ -77,6 +79,7 @@ async function main() {
     codec: 'h264',
     outputLocation,
     frameRange,
+    concurrency,
     imageFormat: fast ? 'jpeg' : 'png',
     jpegQuality: fast ? 92 : undefined,
     pixelFormat: 'yuv420p',

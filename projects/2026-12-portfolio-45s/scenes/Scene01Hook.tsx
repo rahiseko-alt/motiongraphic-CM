@@ -50,7 +50,7 @@ export const Scene01Hook: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: COLORS.black }}>
       <WhipZoomCamera
         durationInFrames={TIMELINE.scene01.duration}
-        baseScale={macroScale + beatPulse * 0.012}
+        baseScale={1}
         enterWhip={false}
         exitWhip={true}
       >
@@ -195,12 +195,6 @@ export const Scene01Hook: React.FC = () => {
         </div>
       </div>
 
-      <Sequence from={36} durationInFrames={20}>
-        <Audio src={MEDIA.sfxWhoosh} volume={0.75} />
-      </Sequence>
-      <Sequence from={78} durationInFrames={16}>
-        <Audio src={MEDIA.sfxShutter} volume={0.68} />
-      </Sequence>
     </AbsoluteFill>
   );
 };

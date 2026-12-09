@@ -13,7 +13,9 @@ out/
 projects/*/exports/*.mp4
 projects/*/exports/*.mov
 projects/*/exports/*.webm
+projects/*/exports/*.png
 projects/*/assets/clips/*.mp4
+projects/*/assets/clips_new/*.mp4
 projects/*/assets/*.wav
 
 # OS & editor

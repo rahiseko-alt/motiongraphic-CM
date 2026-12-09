@@ -1,150 +1,163 @@
 import React from 'react';
-import { AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, useCurrentFrame } from 'remotion';
-import { COLORS, MEDIA, PORTFOLIO_AUDIO_ANALYSIS, TIMELINE } from '../assets/assets';
-import { EASE_OUT_EXPO, WhipZoomCamera } from '../components/EditorialChrome';
-import { useBeatSync } from '../../../src/shared/motion/useBeatSync';
+import {
+  AbsoluteFill,
+  OffthreadVideo,
+  Sequence,
+  interpolate,
+  spring,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
+import { COLORS, FONT_SANS, MEDIA } from '../assets/assets';
 
-interface RapidHit {
-  from: number;
-  duration: number;
-  clip: 'live' | 'anime' | 'clay' | 'serum';
-  startFrom: number;
-  scaleFrom: number;
-  scaleTo: number;
-  offsetY: number;
+interface QuadItem {
+  src: string;
+  label: string;
+  delay: number;
 }
 
-/**
- * 126 BPM varied musical cadence (28f = 1 beat, 14f = 0.5 beat):
- * Pure visual kinetic rhythm — varied framing (tight close-up vs medium) with zero sterile text cards!
- */
-const RAPID_HITS: RapidHit[] = [
-  { from: 0, duration: 28, clip: 'serum', startFrom: 120, scaleFrom: 1.24, scaleTo: 1.06, offsetY: 0 },
-  { from: 28, duration: 14, clip: 'live', startFrom: 110, scaleFrom: 1.18, scaleTo: 1.08, offsetY: 36 },
-  { from: 42, duration: 14, clip: 'anime', startFrom: 135, scaleFrom: 1.20, scaleTo: 1.08, offsetY: 44 },
-  { from: 56, duration: 28, clip: 'clay', startFrom: 95, scaleFrom: 1.18, scaleTo: 1.04, offsetY: 20 },
-  { from: 84, duration: 14, clip: 'serum', startFrom: 160, scaleFrom: 1.30, scaleTo: 1.12, offsetY: -20 },
-  { from: 98, duration: 14, clip: 'live', startFrom: 165, scaleFrom: 1.16, scaleTo: 1.04, offsetY: 20 },
-  { from: 112, duration: 28, clip: 'anime', startFrom: 185, scaleFrom: 1.16, scaleTo: 1.04, offsetY: 24 },
-];
+const QuadGridPage: React.FC<{ items: QuadItem[]; bannerText?: string }> = ({ items, bannerText }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
 
-const QUAD_START = 140; // 140f -> 336f (196f = 3.27s): All 4 worlds unified in exact 9:16 540x960 Quad-Grid
+  const bannerSpring = spring({
+    frame: Math.max(0, frame - 66),
+    fps,
+    config: { damping: 18, stiffness: 200, mass: 0.8 },
+  });
+  const bannerOpacity = interpolate(frame, [66, 82], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: COLORS.black }}>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: '1fr 1fr',
+          gridTemplateRows: '1fr 1fr',
+          width: '100%',
+          height: '100%',
+          gap: 8,
+          padding: 8,
+          boxSizing: 'border-box',
+        }}
+      >
+        {items.map((item) => {
+          const opacity = interpolate(frame, [item.delay, item.delay + 12], [0, 1], {
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp',
+          });
+          return (
+            <div
+              key={item.label}
+              style={{
+                position: 'relative',
+                overflow: 'hidden',
+                borderRadius: 10,
+                backgroundColor: '#141519',
+                opacity,
+              }}
+            >
+              <OffthreadVideo
+                src={item.src}
+                muted
+                startFrom={30}
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                }}
+              />
+              <div
+                style={{
+                  position: 'absolute',
+                  left: 16,
+                  top: 16,
+                  padding: '6px 14px',
+                  borderRadius: 6,
+                  backgroundColor: 'rgba(11, 11, 13, 0.78)',
+                  border: '1px solid rgba(255,255,255,0.22)',
+                  fontFamily: FONT_SANS,
+                  fontSize: 22,
+                  fontWeight: 800,
+                  letterSpacing: '0.14em',
+                  color: '#FFFFFF',
+                }}
+              >
+                {item.label}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {bannerText && (
+        <div
+          style={{
+            position: 'absolute',
+            left: 56,
+            right: 56,
+            top: '50%',
+            transform: `translateY(-50%) scale(${interpolate(bannerSpring, [0, 1], [0.92, 1])})`,
+            opacity: bannerOpacity,
+            display: 'flex',
+            justifyContent: 'center',
+            pointerEvents: 'none',
+          }}
+        >
+          <div
+            style={{
+              padding: '22px 44px',
+              borderRadius: 14,
+              backgroundColor: 'rgba(11, 11, 13, 0.92)',
+              border: '3px solid #E6A74A',
+              boxShadow: '0 14px 44px rgba(0,0,0,0.75)',
+              fontFamily: FONT_SANS,
+              fontSize: 56,
+              fontWeight: 900,
+              letterSpacing: '0.04em',
+              color: '#FFFFFF',
+              textAlign: 'center',
+            }}
+          >
+            {bannerText}
+          </div>
+        </div>
+      )}
+    </AbsoluteFill>
+  );
+};
 
 /**
- * Scene 05 (15.4s - 21.0s / 336f): 126 BPM Musical Rapid Climax -> 4-World 2x2 Quad-Grid Finale
+ * Scene 09 — 8-World Double 2x2 Quad-Grid Climax (414f = 6.9s).
+ * Displays all 8 distinct portfolio worlds across two crisp 2x2 grids
+ * with zero clip overlap, steady 1.0 framing, and zero noisy SFX.
  */
 export const Scene05QuadClimax: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { beatPulse } = useBeatSync(PORTFOLIO_AUDIO_ANALYSIS);
+  const page1: QuadItem[] = [
+    { src: MEDIA.clipSerum, label: 'COSMETICS', delay: 0 },
+    { src: MEDIA.clipLive, label: 'VARIETY', delay: 14 },
+    { src: MEDIA.clipLatte, label: 'FOOD CM', delay: 28 },
+    { src: MEDIA.clipAnime, label: 'ANIME / IP', delay: 42 },
+  ];
 
-  const srcMap = {
-    live: MEDIA.clipLive,
-    anime: MEDIA.clipAnime,
-    clay: MEDIA.clipClay,
-    serum: MEDIA.clipSerum,
-  };
-
-  const inQuad = frame >= QUAD_START;
-  const activeHit = !inQuad
-    ? RAPID_HITS.find((h) => frame >= h.from && frame < h.from + h.duration) ?? RAPID_HITS[0]
-    : null;
-
-  const quadPanels = [
-    { src: MEDIA.clipLive, start: 85, delay: 0, dx: -140, dy: 0, pos: '50% 22%' },
-    { src: MEDIA.clipAnime, start: 100, delay: 14, dx: 140, dy: 0, pos: '50% 22%' },
-    { src: MEDIA.clipClay, start: 75, delay: 28, dx: 0, dy: 140, pos: '50% 25%' },
-    { src: MEDIA.clipSerum, start: 90, delay: 42, dx: 0, dy: -140, pos: '50% 50%' },
+  const page2: QuadItem[] = [
+    { src: MEDIA.clipHeadphones, label: 'TECH CM', delay: 0 },
+    { src: MEDIA.clipClay, label: '3D SNS', delay: 14 },
+    { src: MEDIA.clipWalk, label: 'BRAND VP', delay: 28 },
+    { src: MEDIA.clipRunner, label: 'SPORTS CM', delay: 42 },
   ];
 
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.black }}>
-      <WhipZoomCamera
-        durationInFrames={TIMELINE.scene05.duration}
-        baseScale={1 + beatPulse * 0.015}
-        enterWhip={true}
-        exitWhip={true}
-      >
-        {!inQuad && activeHit && (
-          <OffthreadVideo
-            src={srcMap[activeHit.clip]}
-            startFrom={activeHit.startFrom}
-            muted
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              filter: 'contrast(1.12) saturate(1.10)',
-              transform: `scale(${interpolate(
-                frame - activeHit.from,
-                [0, activeHit.duration],
-                [activeHit.scaleFrom, activeHit.scaleTo],
-                { easing: EASE_OUT_EXPO }
-              )}) translateY(${activeHit.offsetY}px)`,
-            }}
-          />
-        )}
-
-        {inQuad && (
-          <AbsoluteFill
-            style={{
-              display: 'grid',
-              gridTemplateColumns: '540px 540px',
-              gridTemplateRows: '960px 960px',
-              backgroundColor: COLORS.black,
-            }}
-          >
-            {quadPanels.map((panel, idx) => {
-              const localQ = frame - QUAD_START - panel.delay;
-              const p = interpolate(localQ, [0, 16], [0, 1], {
-                easing: EASE_OUT_EXPO,
-                extrapolateLeft: 'clamp',
-                extrapolateRight: 'clamp',
-              });
-              const tx = interpolate(p, [0, 1], [panel.dx, 0]);
-              const ty = interpolate(p, [0, 1], [panel.dy, 0]);
-              return (
-                <div
-                  key={idx}
-                  style={{
-                    width: 540,
-                    height: 960,
-                    overflow: 'hidden',
-                    borderRight: idx % 2 === 0 ? `3px solid ${COLORS.black}` : undefined,
-                    borderBottom: idx < 2 ? `3px solid ${COLORS.black}` : undefined,
-                    opacity: localQ >= 0 ? 1 : 0,
-                    transform: `translate(${tx}px, ${ty}px)`,
-                  }}
-                >
-                  <OffthreadVideo
-                    src={panel.src}
-                    startFrom={panel.start}
-                    muted
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      objectPosition: panel.pos,
-                      filter: idx === 3 ? 'contrast(1.18) saturate(1.26)' : 'contrast(1.07) saturate(1.06)',
-                      transform: `scale(${1.02 + beatPulse * 0.025})`,
-                    }}
-                  />
-                </div>
-              );
-            })}
-          </AbsoluteFill>
-        )}
-      </WhipZoomCamera>
-
-      {RAPID_HITS.map((h, i) => (
-        <Sequence key={i} from={h.from} durationInFrames={14}>
-          <Audio src={MEDIA.sfxShutter} volume={0.62} />
-        </Sequence>
-      ))}
-      {[0, 14, 28, 42].map((d, i) => (
-        <Sequence key={`q-${i}`} from={QUAD_START + d} durationInFrames={14}>
-          <Audio src={MEDIA.sfxShutter} volume={0.65} />
-        </Sequence>
-      ))}
+      <Sequence from={0} durationInFrames={207}>
+        <QuadGridPage items={page1} />
+      </Sequence>
+      <Sequence from={207} durationInFrames={207}>
+        <QuadGridPage items={page2} bannerText="全ジャンル、お任せください。" />
+      </Sequence>
     </AbsoluteFill>
   );
 };

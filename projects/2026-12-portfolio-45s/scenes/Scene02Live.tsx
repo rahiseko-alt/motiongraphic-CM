@@ -1,39 +1,16 @@
 import React from 'react';
-import { AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, useCurrentFrame } from 'remotion';
-import { COLORS, MEDIA, PORTFOLIO_AUDIO_ANALYSIS, TIMELINE } from '../assets/assets';
-import { EASE_OUT_EXPO, EditorialCaption, WhipZoomCamera } from '../components/EditorialChrome';
-import { useBeatSync } from '../../../src/shared/motion/useBeatSync';
+import { AbsoluteFill, Audio, OffthreadVideo, Sequence } from 'remotion';
+import { COLORS, MEDIA, TIMELINE } from '../assets/assets';
+import { WhipZoomCamera } from '../components/EditorialChrome';
+import { VarietyTelopShowcase } from '../components/VarietyTelops';
 
 /**
- * Scene 02 (3.0s - 7.1s / 246f): Live-Action Real Lip-Sync + Dynamic Editorial Punch-In Reframe
+ * Scene 02 (Live-Action): 3 distinct TV variety telops + matching effects (イッテQ型+グローイン / 水ダウ座布団+スライド / ゴールデン決め+集中線)
  */
 export const Scene02Live: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { beatPulse } = useBeatSync(PORTFOLIO_AUDIO_ANALYSIS);
-
-  // Dynamic editor punch-in on phrase 2 (f76 -> f146), eased pull-back on phrase 3 (f146 -> f246)
-  const punchScale =
-    frame < 76
-      ? interpolate(frame, [0, 76], [1.0, 1.03])
-      : frame < 146
-        ? interpolate(frame, [76, 86], [1.03, 1.13], {
-            easing: EASE_OUT_EXPO,
-            extrapolateRight: 'clamp',
-          })
-        : interpolate(frame, [146, 158], [1.13, 1.04], {
-            easing: EASE_OUT_EXPO,
-            extrapolateRight: 'clamp',
-          });
-
-  const punchY = frame >= 76 && frame < 146 ? 34 : 0;
-
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.black }}>
-      <WhipZoomCamera
-        durationInFrames={TIMELINE.scene02.duration}
-        baseScale={punchScale + beatPulse * 0.01}
-        baseY={punchY}
-      >
+      <WhipZoomCamera durationInFrames={TIMELINE.scene02.duration} baseScale={1} baseY={0}>
         <OffthreadVideo
           src={MEDIA.clipLive}
           startFrom={50}
@@ -47,30 +24,17 @@ export const Scene02Live: React.FC = () => {
         />
       </WhipZoomCamera>
 
-      <AbsoluteFill
-        style={{
-          background:
-            'linear-gradient(180deg, transparent 58%, rgba(11,11,13,0.74) 100%)',
-          pointerEvents: 'none',
-        }}
-      />
-
-      <EditorialCaption
+      <VarietyTelopShowcase
         phrases={[
-          { text: '編集ひとつで、', startFrame: 10, endFrame: 76 },
-          { text: '最後まで、', startFrame: 76, endFrame: 146 },
-          { text: '見たくなる', startFrame: 146, endFrame: 238, highlight: true },
+          { text: '編集ひとつで、', keyword: '編集', startFrame: 10, endFrame: 76, style: 'itteq_glow' },
+          { text: '最後まで、', startFrame: 76, endFrame: 146, style: 'suidau_slide' },
+          { text: '見たくなる！', startFrame: 146, endFrame: 238, style: 'golden_focus' },
         ]}
-        bottom={360}
-        fontSize={68}
-        beatPulse={beatPulse}
+        bottom={270}
       />
 
-      <Sequence from={0} durationInFrames={16}>
-        <Audio src={MEDIA.sfxWhoosh} volume={0.58} />
-      </Sequence>
       <Sequence from={146} durationInFrames={14}>
-        <Audio src={MEDIA.sfxPop} volume={0.45} />
+        <Audio src={MEDIA.sfxPop} volume={0.42} />
       </Sequence>
     </AbsoluteFill>
   );

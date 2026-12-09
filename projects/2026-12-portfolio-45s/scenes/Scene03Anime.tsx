@@ -1,38 +1,16 @@
 import React from 'react';
-import { AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, useCurrentFrame } from 'remotion';
-import { COLORS, MEDIA, PORTFOLIO_AUDIO_ANALYSIS, TIMELINE } from '../assets/assets';
-import { EASE_OUT_EXPO, EditorialCaption, WhipZoomCamera } from '../components/EditorialChrome';
-import { useBeatSync } from '../../../src/shared/motion/useBeatSync';
+import { AbsoluteFill, Audio, OffthreadVideo, Sequence } from 'remotion';
+import { COLORS, MEDIA, TIMELINE } from '../assets/assets';
+import { WhipZoomCamera } from '../components/EditorialChrome';
+import { VarietyTelopShowcase } from '../components/VarietyTelops';
 
 /**
- * Scene 03 (7.1s - 11.3s / 252f): Original Anime Girl Real Lip-Sync + Dynamic Editorial Punch-In
+ * Scene 03 (Anime): 3 distinct TV variety telops + matching effects (ゴッドタン型+キラキラ / ポップピンク外フチ / 赤金決め+サンバースト)
  */
 export const Scene03Anime: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { beatPulse } = useBeatSync(PORTFOLIO_AUDIO_ANALYSIS);
-
-  const punchScale =
-    frame < 78
-      ? interpolate(frame, [0, 78], [1.02, 1.05])
-      : frame < 158
-        ? interpolate(frame, [78, 88], [1.05, 1.15], {
-            easing: EASE_OUT_EXPO,
-            extrapolateRight: 'clamp',
-          })
-        : interpolate(frame, [158, 170], [1.15, 1.04], {
-            easing: EASE_OUT_EXPO,
-            extrapolateRight: 'clamp',
-          });
-
-  const punchY = frame >= 78 && frame < 158 ? 42 : 0;
-
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.black }}>
-      <WhipZoomCamera
-        durationInFrames={TIMELINE.scene03.duration}
-        baseScale={punchScale + beatPulse * 0.01}
-        baseY={punchY}
-      >
+      <WhipZoomCamera durationInFrames={TIMELINE.scene03.duration} baseScale={1} baseY={0}>
         <OffthreadVideo
           src={MEDIA.clipAnime}
           startFrom={50}
@@ -41,35 +19,22 @@ export const Scene03Anime: React.FC = () => {
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            filter: 'contrast(1.06) saturate(1.07)',
+            filter: 'contrast(1.06) saturate(1.08)',
           }}
         />
       </WhipZoomCamera>
 
-      <AbsoluteFill
-        style={{
-          background:
-            'linear-gradient(180deg, transparent 58%, rgba(11,11,13,0.74) 100%)',
-          pointerEvents: 'none',
-        }}
-      />
-
-      <EditorialCaption
+      <VarietyTelopShowcase
         phrases={[
-          { text: '絵の世界も、', startFrame: 8, endFrame: 78 },
-          { text: '動きと声で、', startFrame: 78, endFrame: 158 },
-          { text: '生きてくる', startFrame: 158, endFrame: 244, highlight: true },
+          { text: '絵の世界も、', startFrame: 10, endFrame: 78, style: 'godtan_sparkle' },
+          { text: '動きと声で、', startFrame: 78, endFrame: 158, style: 'pop_pink_music' },
+          { text: '生きてくる！', startFrame: 158, endFrame: 244, style: 'variety_sunburst' },
         ]}
-        bottom={360}
-        fontSize={68}
-        beatPulse={beatPulse}
+        bottom={270}
       />
 
-      <Sequence from={0} durationInFrames={16}>
-        <Audio src={MEDIA.sfxWhoosh} volume={0.58} />
-      </Sequence>
       <Sequence from={158} durationInFrames={14}>
-        <Audio src={MEDIA.sfxPop} volume={0.45} />
+        <Audio src={MEDIA.sfxPop} volume={0.42} />
       </Sequence>
     </AbsoluteFill>
   );

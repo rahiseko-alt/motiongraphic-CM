@@ -32,10 +32,13 @@ export interface BeatSyncState {
 
 /**
  * Deterministic beat-sync hook driven by offline `audio_analysis.json`.
+ * Pass `globalOffsetFrames` when called inside a `<Sequence from={...}>` so
+ * beat detection stays frame-accurately locked to the master audio track.
  */
-export function useBeatSync(analysis?: AudioAnalysis): BeatSyncState {
-  const frame = useCurrentFrame();
+export function useBeatSync(analysis?: AudioAnalysis, globalOffsetFrames = 0): BeatSyncState {
+  const localFrame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const frame = localFrame + globalOffsetFrames;
 
   if (!analysis) {
     return {
