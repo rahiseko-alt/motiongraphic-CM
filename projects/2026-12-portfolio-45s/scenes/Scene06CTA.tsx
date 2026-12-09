@@ -7,12 +7,13 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import { COLORS, FONT_SANS, FONT_SERIF, MEDIA } from '../assets/assets';
+import { COLORS, FONT_SANS, FONT_SERIF, MEDIA, TIMELINE } from '../assets/assets';
 
 /**
- * Scene 10 — Original Camera Lens Flare Signature End-Card (282f = 4.7s).
- * Uses dedicated camera lens flare clip (zero reuse of the opening serum bottle).
- * Steady 1.0 framing, ultra-legible CTA over the dark upper-right negative space.
+ * Scene 12 — Editor's-Desk Signature End-Card (288f = 4.8s).
+ * Dedicated S10 background: the editor's hands working in the bottom 40%, dark bokeh above.
+ * The warm lamp hotspot (top-left) is pulled down with a radial vignette so the CTA stays crisp.
+ * Steady 1.0 framing.
  */
 export const Scene06CTA: React.FC = () => {
   const frame = useCurrentFrame();
@@ -39,7 +40,7 @@ export const Scene06CTA: React.FC = () => {
     extrapolateRight: 'clamp',
   });
 
-  const outroFade = interpolate(frame, [252, 282], [1, 0], {
+  const outroFade = interpolate(frame, [258, 288], [1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -50,7 +51,8 @@ export const Scene06CTA: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: COLORS.black, overflow: 'hidden' }}>
       <AbsoluteFill style={{ opacity: outroFade }}>
         <OffthreadVideo
-          src={MEDIA.clipLensFlare}
+          src={MEDIA.clipEndcard}
+          startFrom={TIMELINE.scene12CTA.startFrom}
           muted
           style={{
             width: '100%',
@@ -59,11 +61,20 @@ export const Scene06CTA: React.FC = () => {
           }}
         />
 
+        {/* Pull down the lamp hotspot behind the CTA (top-left), keep the hands readable */}
+        <AbsoluteFill
+          style={{
+            background:
+              'radial-gradient(ellipse 620px 520px at 12% 22%, rgba(11,11,13,0.78) 0%, rgba(11,11,13,0.35) 55%, rgba(11,11,13,0) 100%)',
+            pointerEvents: 'none',
+          }}
+        />
+
         {/* Soft radial scrim to guarantee crisp text contrast */}
         <AbsoluteFill
           style={{
             background:
-              'linear-gradient(180deg, rgba(11,11,13,0.52) 0%, rgba(11,11,13,0.42) 50%, rgba(11,11,13,0.68) 100%)',
+              'linear-gradient(180deg, rgba(11,11,13,0.55) 0%, rgba(11,11,13,0.40) 55%, rgba(11,11,13,0.18) 78%, rgba(11,11,13,0.45) 100%)',
             pointerEvents: 'none',
           }}
         />
@@ -74,7 +85,7 @@ export const Scene06CTA: React.FC = () => {
             position: 'absolute',
             left: 64,
             right: 64,
-            top: 520,
+            top: 430,
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',

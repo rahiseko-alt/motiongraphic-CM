@@ -14,6 +14,7 @@ interface QuadItem {
   src: string;
   label: string;
   delay: number;
+  startFrom: number;
 }
 
 const QuadGridPage: React.FC<{ items: QuadItem[]; bannerText?: string }> = ({ items, bannerText }) => {
@@ -21,11 +22,11 @@ const QuadGridPage: React.FC<{ items: QuadItem[]; bannerText?: string }> = ({ it
   const { fps } = useVideoConfig();
 
   const bannerSpring = spring({
-    frame: Math.max(0, frame - 66),
+    frame: Math.max(0, frame - 44),
     fps,
     config: { damping: 18, stiffness: 200, mass: 0.8 },
   });
-  const bannerOpacity = interpolate(frame, [66, 82], [0, 1], {
+  const bannerOpacity = interpolate(frame, [44, 58], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -63,7 +64,7 @@ const QuadGridPage: React.FC<{ items: QuadItem[]; bannerText?: string }> = ({ it
               <OffthreadVideo
                 src={item.src}
                 muted
-                startFrom={30}
+                startFrom={item.startFrom}
                 style={{
                   width: '100%',
                   height: '100%',
@@ -131,31 +132,31 @@ const QuadGridPage: React.FC<{ items: QuadItem[]; bannerText?: string }> = ({ it
 };
 
 /**
- * Scene 09 — 8-World Double 2x2 Quad-Grid Climax (414f = 6.9s).
+ * Scene 11 — 8-World Double 2x2 Quad-Grid Climax (270f = 4.5s).
  * Displays all 8 distinct portfolio worlds across two crisp 2x2 grids
  * with zero clip overlap, steady 1.0 framing, and zero noisy SFX.
  */
 export const Scene05QuadClimax: React.FC = () => {
   const page1: QuadItem[] = [
-    { src: MEDIA.clipSerum, label: 'COSMETICS', delay: 0 },
-    { src: MEDIA.clipLive, label: 'VARIETY', delay: 14 },
-    { src: MEDIA.clipLatte, label: 'FOOD CM', delay: 28 },
-    { src: MEDIA.clipAnime, label: 'ANIME / IP', delay: 42 },
+    { src: MEDIA.clipPerfume, label: 'COSMETICS', delay: 0, startFrom: 90 },
+    { src: MEDIA.clipLive, label: 'VARIETY', delay: 10, startFrom: 50 },
+    { src: MEDIA.clipDrone, label: 'TRAVEL PR', delay: 20, startFrom: 150 },
+    { src: MEDIA.clipAnime, label: 'ANIME / IP', delay: 30, startFrom: 50 },
   ];
 
   const page2: QuadItem[] = [
-    { src: MEDIA.clipHeadphones, label: 'TECH CM', delay: 0 },
-    { src: MEDIA.clipClay, label: '3D SNS', delay: 14 },
-    { src: MEDIA.clipWalk, label: 'BRAND VP', delay: 28 },
-    { src: MEDIA.clipRunner, label: 'SPORTS CM', delay: 42 },
+    { src: MEDIA.clipWatch, label: 'LUXURY CM', delay: 0, startFrom: 30 },
+    { src: MEDIA.clipClay, label: '3D SNS', delay: 10, startFrom: 50 },
+    { src: MEDIA.clipCoupe, label: 'AUTO CM', delay: 20, startFrom: 48 },
+    { src: MEDIA.clipMatcha, label: 'FOOD CM', delay: 30, startFrom: 120 },
   ];
 
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.black }}>
-      <Sequence from={0} durationInFrames={207}>
+      <Sequence from={0} durationInFrames={135}>
         <QuadGridPage items={page1} />
       </Sequence>
-      <Sequence from={207} durationInFrames={207}>
+      <Sequence from={135} durationInFrames={135}>
         <QuadGridPage items={page2} bannerText="全ジャンル、お任せください。" />
       </Sequence>
     </AbsoluteFill>

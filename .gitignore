@@ -36,3 +36,5 @@ jobs/*/output/preview.mp4
 jobs/*/assets/captures/rive-seq/
 jobs/*/output/preview_small.mp4
 jobs/*/assets/captures/hd/
+
+projects/*/assets/clips_pro/*.mp4

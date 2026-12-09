@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Audio, Composition, interpolate, useCurrentFrame } from 'remotion';
 import { TransitionSeries, linearTiming } from '@remotion/transitions';
+import type { TransitionPresentation } from '@remotion/transitions';
 import { fade } from '@remotion/transitions/fade';
 import { wipe } from '@remotion/transitions/wipe';
 import { slide } from '@remotion/transitions/slide';
@@ -12,58 +13,73 @@ import { Scene03Sizzle } from './scenes/Scene03Sizzle';
 import { Scene03Anime } from './scenes/Scene03Anime';
 import { Scene05Gadget } from './scenes/Scene05Gadget';
 import { Scene04Clay } from './scenes/Scene04Clay';
-import { Scene07Lifestyle } from './scenes/Scene07Lifestyle';
-import { Scene08Sports } from './scenes/Scene08Sports';
+import { Scene07Drone, Scene08Dolly, Scene09Coupe, Scene10Crane } from './scenes/CameraworkScenes';
 import { Scene05QuadClimax } from './scenes/Scene05QuadClimax';
 import { Scene06CTA } from './scenes/Scene06CTA';
 
-const SUM_SCENES =
-  TIMELINE.scene01Hook.duration +
-  TIMELINE.scene02Live.duration +
-  TIMELINE.scene03Sizzle.duration +
-  TIMELINE.scene04Anime.duration +
-  TIMELINE.scene05Gadget.duration +
-  TIMELINE.scene06Clay.duration +
-  TIMELINE.scene07Lifestyle.duration +
-  TIMELINE.scene08Sports.duration +
-  TIMELINE.scene09Climax.duration +
-  TIMELINE.scene10CTA.duration; // 2820
+interface SceneDef {
+  id: string;
+  component: React.FC;
+  duration: number;
+  speech?: boolean;
+}
 
-const SUM_TRANSITIONS =
-  TRANSITIONS.t1 +
-  TRANSITIONS.t2 +
-  TRANSITIONS.t3 +
-  TRANSITIONS.t4 +
-  TRANSITIONS.t5 +
-  TRANSITIONS.t6 +
-  TRANSITIONS.t7 +
-  TRANSITIONS.t8 +
-  TRANSITIONS.t9; // 120
+/** Single master timeline: scene order lives only here. */
+const SCENES: SceneDef[] = [
+  { id: 'Scene01Hook', component: Scene01Hook, duration: TIMELINE.scene01Hook.duration },
+  { id: 'Scene02Live', component: Scene02Live, duration: TIMELINE.scene02Live.duration, speech: true },
+  { id: 'Scene03Sizzle', component: Scene03Sizzle, duration: TIMELINE.scene03Sizzle.duration },
+  { id: 'Scene04Anime', component: Scene03Anime, duration: TIMELINE.scene04Anime.duration, speech: true },
+  { id: 'Scene05Product', component: Scene05Gadget, duration: TIMELINE.scene05Product.duration },
+  { id: 'Scene06Clay', component: Scene04Clay, duration: TIMELINE.scene06Clay.duration, speech: true },
+  { id: 'Scene07Drone', component: Scene07Drone, duration: TIMELINE.scene07Drone.duration },
+  { id: 'Scene08Dolly', component: Scene08Dolly, duration: TIMELINE.scene08Dolly.duration },
+  { id: 'Scene09Coupe', component: Scene09Coupe, duration: TIMELINE.scene09Coupe.duration },
+  { id: 'Scene10Crane', component: Scene10Crane, duration: TIMELINE.scene10Crane.duration },
+  { id: 'Scene11Climax', component: Scene05QuadClimax, duration: TIMELINE.scene11Climax.duration },
+  { id: 'Scene12CTA', component: Scene06CTA, duration: TIMELINE.scene12CTA.duration },
+];
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyPresentation = TransitionPresentation<any>;
+
+/** Transition i joins SCENES[i] -> SCENES[i + 1]. */
+const TRANSITION_DEFS: Array<{ frames: number; presentation: AnyPresentation }> = [
+  { frames: TRANSITIONS.t1, presentation: fade() },
+  { frames: TRANSITIONS.t2, presentation: wipe({ direction: 'from-top-left' }) },
+  { frames: TRANSITIONS.t3, presentation: fade() },
+  { frames: TRANSITIONS.t4, presentation: slide({ direction: 'from-right' }) },
+  { frames: TRANSITIONS.t5, presentation: wipe({ direction: 'from-right' }) },
+  { frames: TRANSITIONS.t6, presentation: fade() },
+  { frames: TRANSITIONS.t7, presentation: slide({ direction: 'from-left' }) },
+  { frames: TRANSITIONS.t8, presentation: wipe({ direction: 'from-left' }) },
+  { frames: TRANSITIONS.t9, presentation: slide({ direction: 'from-bottom' }) },
+  { frames: TRANSITIONS.t10, presentation: fade() },
+  { frames: TRANSITIONS.t11, presentation: fade() },
+];
+
+const SUM_SCENES = SCENES.reduce((a, s) => a + s.duration, 0); // 2844
+const SUM_TRANSITIONS = TRANSITION_DEFS.reduce((a, t) => a + t.frames, 0); // 144
 
 // Exact 2700 frames = 45.00 seconds @ 60fps
 export const TOTAL_FRAMES = SUM_SCENES - SUM_TRANSITIONS;
 
-// Precompute exact global start frames for BGM ducking & white-flash peak
-const S01_START = 0;
-const S02_START = S01_START + TIMELINE.scene01Hook.duration - TRANSITIONS.t1;       // 164
-const S03_START = S02_START + TIMELINE.scene02Live.duration - TRANSITIONS.t2;       // 398
-const S04_START = S03_START + TIMELINE.scene03Sizzle.duration - TRANSITIONS.t3;     // 684
-const S05_START = S04_START + TIMELINE.scene04Anime.duration - TRANSITIONS.t4;      // 924
-const S06_START = S05_START + TIMELINE.scene05Gadget.duration - TRANSITIONS.t5;     // 1212
-const S07_START = S06_START + TIMELINE.scene06Clay.duration - TRANSITIONS.t6;       // 1444
-const S08_START = S07_START + TIMELINE.scene07Lifestyle.duration - TRANSITIONS.t7;  // 1732
-const S09_START = S08_START + TIMELINE.scene08Sports.duration - TRANSITIONS.t8;     // 2022
+/** Global start frame of each scene (scene i starts where scene i-1 ends minus the overlap). */
+const SCENE_STARTS: number[] = SCENES.reduce<number[]>((acc, s, i) => {
+  if (i === 0) return [0];
+  return [...acc, acc[i - 1] + SCENES[i - 1].duration - TRANSITION_DEFS[i - 1].frames];
+}, []);
+
+const CLIMAX_INDEX = SCENES.findIndex((s) => s.id === 'Scene11Climax');
 
 /**
  * Commercial-loudness BGM ducking envelope for the 3 Japanese lip-sync speech scenes
- * (Scene 02 Live, Scene 04 Anime, Scene 06 Clay) + smooth outro fade.
+ * (Live, Anime, Clay) + smooth outro fade.
  */
 const useDuckedBgmVolume = (frame: number): number => {
-  const speechRanges: Array<[number, number]> = [
-    [S02_START, S02_START + TIMELINE.scene02Live.duration],
-    [S04_START, S04_START + TIMELINE.scene04Anime.duration],
-    [S06_START, S06_START + TIMELINE.scene06Clay.duration],
-  ];
+  const speechRanges: Array<[number, number]> = SCENES.flatMap((s, i) =>
+    s.speech ? [[SCENE_STARTS[i], SCENE_STARTS[i] + s.duration] as [number, number]] : [],
+  );
   const RAMP = 10;
   let duck = 0;
   for (const [s, e] of speechRanges) {
@@ -91,8 +107,8 @@ export const Portfolio45sFull: React.FC = () => {
   const frame = useCurrentFrame();
   const bgmVol = useDuckedBgmVolume(frame);
 
-  // White flash peak right on Scene 08 (Sports) -> Scene 09 (8-World Climax) boundary
-  const flashCenter = S09_START + TRANSITIONS.t8 / 2;
+  // White flash peak right on the Crane -> 8-World Climax boundary
+  const flashCenter = SCENE_STARTS[CLIMAX_INDEX] + TRANSITION_DEFS[CLIMAX_INDEX - 1].frames / 2;
   const flashDist = Math.abs(frame - flashCenter);
   const flashOpacity = flashDist < 7 ? (1 - flashDist / 7) * 0.85 : 0;
 
@@ -101,100 +117,25 @@ export const Portfolio45sFull: React.FC = () => {
       <Audio src={MEDIA.bgm} volume={bgmVol} />
 
       <TransitionSeries>
-        {/* 01. Hook: LOG -> Color Luxury Serum */}
-        <TransitionSeries.Sequence durationInFrames={TIMELINE.scene01Hook.duration}>
-          <Scene01Hook />
-        </TransitionSeries.Sequence>
-
-        <TransitionSeries.Transition
-          presentation={fade()}
-          timing={linearTiming({ durationInFrames: TRANSITIONS.t1 })}
-        />
-
-        {/* 02. Live-Action Talk + 3 TV Variety Telops */}
-        <TransitionSeries.Sequence durationInFrames={TIMELINE.scene02Live.duration}>
-          <Scene02Live />
-        </TransitionSeries.Sequence>
-
-        <TransitionSeries.Transition
-          presentation={wipe({ direction: 'from-top-left' })}
-          timing={linearTiming({ durationInFrames: TRANSITIONS.t2 })}
-        />
-
-        {/* 03. NEW: Food & Beverage Sizzle CM (Latte Art) */}
-        <TransitionSeries.Sequence durationInFrames={TIMELINE.scene03Sizzle.duration}>
-          <Scene03Sizzle />
-        </TransitionSeries.Sequence>
-
-        <TransitionSeries.Transition
-          presentation={fade()}
-          timing={linearTiming({ durationInFrames: TRANSITIONS.t3 })}
-        />
-
-        {/* 04. 2D Anime Talk + 3 TV Variety Telops */}
-        <TransitionSeries.Sequence durationInFrames={TIMELINE.scene04Anime.duration}>
-          <Scene03Anime />
-        </TransitionSeries.Sequence>
-
-        <TransitionSeries.Transition
-          presentation={slide({ direction: 'from-right' })}
-          timing={linearTiming({ durationInFrames: TRANSITIONS.t4 })}
-        />
-
-        {/* 05. NEW: Tech / Gadget Product CM + SVG Callouts (Headphones) */}
-        <TransitionSeries.Sequence durationInFrames={TIMELINE.scene05Gadget.duration}>
-          <Scene05Gadget />
-        </TransitionSeries.Sequence>
-
-        <TransitionSeries.Transition
-          presentation={wipe({ direction: 'from-right' })}
-          timing={linearTiming({ durationInFrames: TRANSITIONS.t5 })}
-        />
-
-        {/* 06. 3D Clay SNS Short + 3 TV Variety Telops */}
-        <TransitionSeries.Sequence durationInFrames={TIMELINE.scene06Clay.duration}>
-          <Scene04Clay />
-        </TransitionSeries.Sequence>
-
-        <TransitionSeries.Transition
-          presentation={fade()}
-          timing={linearTiming({ durationInFrames: TRANSITIONS.t6 })}
-        />
-
-        {/* 07. NEW: Outdoor Lifestyle / Corporate VP (Morning Walk) */}
-        <TransitionSeries.Sequence durationInFrames={TIMELINE.scene07Lifestyle.duration}>
-          <Scene07Lifestyle />
-        </TransitionSeries.Sequence>
-
-        <TransitionSeries.Transition
-          presentation={slide({ direction: 'from-left' })}
-          timing={linearTiming({ durationInFrames: TRANSITIONS.t7 })}
-        />
-
-        {/* 08. NEW: Dynamic Sports / Brand CM (Urban Runner) */}
-        <TransitionSeries.Sequence durationInFrames={TIMELINE.scene08Sports.duration}>
-          <Scene08Sports />
-        </TransitionSeries.Sequence>
-
-        <TransitionSeries.Transition
-          presentation={fade()}
-          timing={linearTiming({ durationInFrames: TRANSITIONS.t8 })}
-        />
-
-        {/* 09. 8-World Double 2x2 Quad-Grid Climax */}
-        <TransitionSeries.Sequence durationInFrames={TIMELINE.scene09Climax.duration}>
-          <Scene05QuadClimax />
-        </TransitionSeries.Sequence>
-
-        <TransitionSeries.Transition
-          presentation={fade()}
-          timing={linearTiming({ durationInFrames: TRANSITIONS.t9 })}
-        />
-
-        {/* 10. NEW: Original Camera Lens Flare Signature End-Card */}
-        <TransitionSeries.Sequence durationInFrames={TIMELINE.scene10CTA.duration}>
-          <Scene06CTA />
-        </TransitionSeries.Sequence>
+        {SCENES.flatMap((s, i) => {
+          const Comp = s.component;
+          const nodes = [
+            <TransitionSeries.Sequence key={s.id} durationInFrames={s.duration}>
+              <Comp />
+            </TransitionSeries.Sequence>,
+          ];
+          const t = TRANSITION_DEFS[i];
+          if (t) {
+            nodes.push(
+              <TransitionSeries.Transition
+                key={`${s.id}-t`}
+                presentation={t.presentation}
+                timing={linearTiming({ durationInFrames: t.frames })}
+              />,
+            );
+          }
+          return nodes;
+        })}
       </TransitionSeries>
 
       {flashOpacity > 0.01 && (
@@ -218,16 +159,17 @@ export const Portfolio45sCompositions: React.FC = () => {
         width={1080}
         height={1920}
       />
-      <Composition id="Portfolio45s-Scene01" component={Scene01Hook} durationInFrames={TIMELINE.scene01Hook.duration} fps={60} width={1080} height={1920} />
-      <Composition id="Portfolio45s-Scene02" component={Scene02Live} durationInFrames={TIMELINE.scene02Live.duration} fps={60} width={1080} height={1920} />
-      <Composition id="Portfolio45s-Scene03Sizzle" component={Scene03Sizzle} durationInFrames={TIMELINE.scene03Sizzle.duration} fps={60} width={1080} height={1920} />
-      <Composition id="Portfolio45s-Scene04Anime" component={Scene03Anime} durationInFrames={TIMELINE.scene04Anime.duration} fps={60} width={1080} height={1920} />
-      <Composition id="Portfolio45s-Scene05Gadget" component={Scene05Gadget} durationInFrames={TIMELINE.scene05Gadget.duration} fps={60} width={1080} height={1920} />
-      <Composition id="Portfolio45s-Scene06Clay" component={Scene04Clay} durationInFrames={TIMELINE.scene06Clay.duration} fps={60} width={1080} height={1920} />
-      <Composition id="Portfolio45s-Scene07Lifestyle" component={Scene07Lifestyle} durationInFrames={TIMELINE.scene07Lifestyle.duration} fps={60} width={1080} height={1920} />
-      <Composition id="Portfolio45s-Scene08Sports" component={Scene08Sports} durationInFrames={TIMELINE.scene08Sports.duration} fps={60} width={1080} height={1920} />
-      <Composition id="Portfolio45s-Scene09Climax" component={Scene05QuadClimax} durationInFrames={TIMELINE.scene09Climax.duration} fps={60} width={1080} height={1920} />
-      <Composition id="Portfolio45s-Scene10CTA" component={Scene06CTA} durationInFrames={TIMELINE.scene10CTA.duration} fps={60} width={1080} height={1920} />
+      {SCENES.map((s) => (
+        <Composition
+          key={s.id}
+          id={`Portfolio45s-${s.id}`}
+          component={s.component}
+          durationInFrames={s.duration}
+          fps={60}
+          width={1080}
+          height={1920}
+        />
+      ))}
     </>
   );
 };

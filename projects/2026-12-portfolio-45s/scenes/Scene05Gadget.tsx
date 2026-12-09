@@ -7,12 +7,12 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import { FONT_SANS, MEDIA } from '../assets/assets';
+import { FONT_SANS, MEDIA, TIMELINE } from '../assets/assets';
 
 /**
- * Scene 05 — Tech / Gadget Product CM (Matte Black Headphones, 300f = 5.0s).
- * Showcases precision motion-graphics SVG callout lines & spec readouts
- * over real footage. Fixed 1.0 camera, zero zoom bounce, zero whoosh SFX.
+ * Scene 05 — Luxury Product CM (C3 180° orbit skeleton watch, 252f = 4.2s).
+ * Precision SVG callout lines & spec readouts held in the clean black band above the
+ * watch (per clip audit), pointing down to the movement and crown. Fixed 1.0 camera, zero zoom bounce, zero whoosh SFX.
  */
 export const Scene05Gadget: React.FC = () => {
   const frame = useCurrentFrame();
@@ -55,7 +55,8 @@ export const Scene05Gadget: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: '#0A0B0E', overflow: 'hidden' }}>
       <OffthreadVideo
-        src={MEDIA.clipHeadphones}
+        src={MEDIA.clipWatch}
+        startFrom={TIMELINE.scene05Product.startFrom}
         muted
         style={{
           width: '100%',
@@ -93,8 +94,8 @@ export const Scene05Gadget: React.FC = () => {
             width: 10,
             height: 10,
             borderRadius: '50%',
-            backgroundColor: '#38BDF8',
-            boxShadow: '0 0 12px #38BDF8',
+            backgroundColor: '#E6A74A',
+            boxShadow: '0 0 12px #E6A74A',
           }}
         />
         <span
@@ -106,39 +107,39 @@ export const Scene05Gadget: React.FC = () => {
             color: '#E2E8F0',
           }}
         >
-          PRODUCT / TECH CM
+          PRODUCT / LUXURY CM
         </span>
       </div>
 
-      {/* Precision SVG Callout Lines pointing to the floating headphones */}
+      {/* Precision SVG Callout Lines pointing down into the watch */}
       <svg
         width={1080}
         height={1920}
         viewBox="0 0 1080 1920"
         style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
       >
-        {/* Callout 1: Top-left to left earcup (clears headband completely) */}
-        <circle cx={340} cy={760} r={8} fill="#38BDF8" opacity={1 - draw1} />
-        <circle cx={340} cy={760} r={18} fill="none" stroke="#38BDF8" strokeWidth={2} opacity={(1 - draw1) * 0.45} />
+        {/* Callout 1: Top-left label down to the skeleton movement */}
+        <circle cx={360} cy={800} r={8} fill="#E6A74A" opacity={1 - draw1} />
+        <circle cx={360} cy={800} r={18} fill="none" stroke="#E6A74A" strokeWidth={2} opacity={(1 - draw1) * 0.45} />
         <polyline
-          points="340,760 220,515 72,515"
+          points="360,800 260,330 72,330"
           fill="none"
-          stroke="#38BDF8"
+          stroke="#E6A74A"
           strokeWidth={3}
-          strokeDasharray={440}
-          strokeDashoffset={440 * draw1}
+          strokeDasharray={720}
+          strokeDashoffset={720 * draw1}
         />
 
-        {/* Callout 2: Right side to right earcup */}
-        <circle cx={755} cy={835} r={8} fill="#38BDF8" opacity={1 - draw2} />
-        <circle cx={755} cy={835} r={18} fill="none" stroke="#38BDF8" strokeWidth={2} opacity={(1 - draw2) * 0.45} />
+        {/* Callout 2: Top-right label down to the bezel / sapphire crystal */}
+        <circle cx={815} cy={600} r={8} fill="#E6A74A" opacity={1 - draw2} />
+        <circle cx={815} cy={600} r={18} fill="none" stroke="#E6A74A" strokeWidth={2} opacity={(1 - draw2) * 0.45} />
         <polyline
-          points="755,835 865,710 992,710"
+          points="815,600 880,330 1008,330"
           fill="none"
-          stroke="#38BDF8"
+          stroke="#E6A74A"
           strokeWidth={3}
-          strokeDasharray={360}
-          strokeDashoffset={360 * draw2}
+          strokeDasharray={420}
+          strokeDashoffset={420 * draw2}
         />
       </svg>
 
@@ -146,7 +147,7 @@ export const Scene05Gadget: React.FC = () => {
       <div
         style={{
           position: 'absolute',
-          top: 418,
+          top: 196,
           left: 72,
           opacity: label1Opacity,
         }}
@@ -157,10 +158,10 @@ export const Scene05Gadget: React.FC = () => {
             fontSize: 20,
             fontWeight: 700,
             letterSpacing: '0.18em',
-            color: '#38BDF8',
+            color: '#E6A74A',
           }}
         >
-          ACTIVE NOISE CANCEL
+          SKELETON MOVEMENT
         </div>
         <div
           style={{
@@ -172,7 +173,7 @@ export const Scene05Gadget: React.FC = () => {
             fontVariantNumeric: 'tabular-nums',
           }}
         >
-          -45dB
+          28,800vph
         </div>
       </div>
 
@@ -180,8 +181,8 @@ export const Scene05Gadget: React.FC = () => {
       <div
         style={{
           position: 'absolute',
-          top: 615,
-          right: 84,
+          top: 196,
+          right: 72,
           textAlign: 'right',
           opacity: label2Opacity,
         }}
@@ -192,10 +193,10 @@ export const Scene05Gadget: React.FC = () => {
             fontSize: 20,
             fontWeight: 700,
             letterSpacing: '0.18em',
-            color: '#38BDF8',
+            color: '#E6A74A',
           }}
         >
-          BATTERY LIFE
+          SAPPHIRE CRYSTAL
         </div>
         <div
           style={{
@@ -207,7 +208,7 @@ export const Scene05Gadget: React.FC = () => {
             fontVariantNumeric: 'tabular-nums',
           }}
         >
-          40H
+          42mm
         </div>
       </div>
 
@@ -215,20 +216,20 @@ export const Scene05Gadget: React.FC = () => {
       <div
         style={{
           position: 'absolute',
-          top: 1120,
+          top: 1270,
           right: 76,
           opacity: label3Opacity,
           padding: '12px 22px',
           borderRadius: 10,
-          backgroundColor: 'rgba(15, 23, 42, 0.72)',
-          border: '1px solid rgba(56, 189, 248, 0.5)',
+          backgroundColor: 'rgba(11, 11, 13, 0.72)',
+          border: '1px solid rgba(230, 167, 74, 0.55)',
           display: 'flex',
           alignItems: 'baseline',
           gap: 12,
         }}
       >
         <span style={{ fontFamily: FONT_SANS, fontSize: 38, fontWeight: 900, color: '#FFFFFF' }}>
-          240g
+          100m
         </span>
         <span
           style={{
@@ -239,7 +240,7 @@ export const Scene05Gadget: React.FC = () => {
             color: '#94A3B8',
           }}
         >
-          ULTRA-LIGHT
+          WATER RESIST
         </span>
       </div>
 
@@ -258,7 +259,7 @@ export const Scene05Gadget: React.FC = () => {
           style={{
             width: 84,
             height: 6,
-            backgroundColor: '#38BDF8',
+            backgroundColor: '#E6A74A',
             marginBottom: 22,
           }}
         />
@@ -287,7 +288,7 @@ export const Scene05Gadget: React.FC = () => {
             color: '#94A3B8',
           }}
         >
-          モーショングラフィックス × ガジェット / IT製品CM
+          モーショングラフィックス × 時計 / ラグジュアリー製品CM
         </div>
       </div>
     </AbsoluteFill>

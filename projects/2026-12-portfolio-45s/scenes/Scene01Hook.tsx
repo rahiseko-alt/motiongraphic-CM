@@ -6,7 +6,7 @@ import { useBeatSync } from '../../../src/shared/motion/useBeatSync';
 
 /**
  * Scene 01 (0.0s - 3.0s / 180f): Show-Don't-Tell Optical Hook
- * 0.0s-0.65s: Flat desaturated LOG serum bottle ->
+ * 0.0s-0.65s: Flat desaturated LOG perfume splash ->
  * 0.65s-1.30s: Luminous optical specular halation wipe transforms into luxury amber CM ->
  * 1.30s-3.0s: Bold Serif masked baseline reveal (bottom=430px safe zone) + slow macro push-in + whip-zoom exit.
  */
@@ -56,8 +56,8 @@ export const Scene01Hook: React.FC = () => {
       >
         {/* Base Layer: Flat Uncorrected LOG Footage */}
         <OffthreadVideo
-          src={MEDIA.clipSerum}
-          startFrom={50}
+          src={MEDIA.clipPerfume}
+          startFrom={TIMELINE.scene01Hook.startFrom}
           muted
           style={{
             width: '100%',
@@ -75,8 +75,8 @@ export const Scene01Hook: React.FC = () => {
             }}
           >
             <OffthreadVideo
-              src={MEDIA.clipSerum}
-              startFrom={50}
+              src={MEDIA.clipPerfume}
+              startFrom={TIMELINE.scene01Hook.startFrom}
               muted
               style={{
                 width: '100%',
@@ -174,7 +174,7 @@ export const Scene01Hook: React.FC = () => {
               transform: `translateY(${interpolate(line1P, [0, 1], [92, 0])}px)`,
             }}
           >
-            一滴のツヤ、
+            ひと吹きで、
           </div>
         </div>
         <div style={{ overflow: 'hidden' }}>
@@ -190,7 +190,7 @@ export const Scene01Hook: React.FC = () => {
               transform: `translateY(${interpolate(line2P, [0, 1], [104, 0])}px)`,
             }}
           >
-            素肌が応える
+            印象が変わる
           </div>
         </div>
       </div>

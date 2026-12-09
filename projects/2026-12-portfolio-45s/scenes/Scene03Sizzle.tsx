@@ -7,7 +7,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import { FONT_SANS, FONT_SERIF, MEDIA } from '../assets/assets';
+import { FONT_SANS, FONT_SERIF, MEDIA, TIMELINE } from '../assets/assets';
 
 /**
  * Scene 03 — Food & Beverage Sizzle CM (Latte Art & Steam, 300f = 5.0s).
@@ -47,7 +47,8 @@ export const Scene03Sizzle: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: '#120D0A', overflow: 'hidden' }}>
       <OffthreadVideo
-        src={MEDIA.clipLatte}
+        src={MEDIA.clipMatcha}
+        startFrom={TIMELINE.scene03Sizzle.startFrom}
         muted
         style={{
           width: '100%',
