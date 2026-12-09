@@ -86,15 +86,12 @@ export const Scene06CTA: React.FC = () => {
 
           <div
             style={{
-              marginTop: 76,
+              marginTop: 72,
               opacity: interpolate(frame, [42, 58], [0, 1], clamp),
               transform: `translateY(${interpolate(l3, [0, 1], [20, 0])}px)`,
             }}
           >
-            <div style={{ fontSize: 42, fontWeight: 700, letterSpacing: '0.06em', color: '#E6E2D8' }}>
-              この45秒、すべてひとりで制作
-            </div>
-            <div style={{ marginTop: 24, fontSize: 52, fontWeight: 900, letterSpacing: '0.04em', color: COLORS.amber }}>
+            <div style={{ fontSize: 52, fontWeight: 900, letterSpacing: '0.04em', color: COLORS.amber }}>
               ご連絡お待ちしております
             </div>
           </div>
