@@ -1,0 +1,192 @@
+{
+  "root_folder_id": "1UqlVRqLOohO7VjOP6619JxegotpQ1QPK",
+  "root_folder_url": "https://drive.google.com/drive/folders/1UqlVRqLOohO7VjOP6619JxegotpQ1QPK",
+  "project_folder_id": "16J5O-zKwj8Znl-Bz3d6rryzxTruN80y_",
+  "project_folder_url": "https://drive.google.com/drive/folders/16J5O-zKwj8Znl-Bz3d6rryzxTruN80y_",
+  "flow_project_url": "https://flow.google.com/project/13e9c073-d090-467c-abe2-1689fbcd7cd7",
+  "updated_at": "2026-12-09T10:02:00+09:00",
+  "total_credits": 270,
+  "specs": {
+    "model": "Omni 1.2 Flash",
+    "generation_resolution": "720p (18 credits / 6s)",
+    "download_resolution": "1080x1920 (1080p upscaled, 9:16 full frame)",
+    "fps": 24,
+    "duration_sec": 5.97,
+    "ng_rules_verified": [
+      "no text/logos/brands",
+      "locked static or constant-speed smooth camera (no zoom wobble/shake)",
+      "subject framed in center to upper 60% (open lower third)",
+      "native 9:16 vertical full frame",
+      "1 clip = 1 continuous unbroken shot",
+      "diverse palettes/distances (no white-bg bust-ups)",
+      "ambient foley only (no BGM/music)"
+    ]
+  },
+  "assets": [
+    {
+      "id": "S1_A",
+      "scene": "1_飲食シズルCM",
+      "pattern": "A: アイスコーヒー注ぎ・氷スローモーション",
+      "filename": "S1_A_iced_coffee_1080p.mp4",
+      "local_path": "projects/2026-12-portfolio-5scenes-3patterns/assets/S1_A_iced_coffee_1080p.mp4",
+      "drive_file_id": "1mft9cqL1azLilHl5emZVzn8T8Oieu-x2",
+      "drive_view_url": "https://drive.google.com/file/d/1mft9cqL1azLilHl5emZVzn8T8Oieu-x2/view",
+      "direct_download_url": "https://drive.google.com/uc?export=download&id=1mft9cqL1azLilHl5emZVzn8T8Oieu-x2",
+      "credits": 18
+    },
+    {
+      "id": "S1_B",
+      "scene": "1_飲食シズルCM",
+      "pattern": "B: 湯気立つカフェラテアート注ぎ",
+      "filename": "S1_B_latte_art_steam_1080p.mp4",
+      "local_path": "projects/2026-12-portfolio-5scenes-3patterns/assets/S1_B_latte_art_steam_1080p.mp4",
+      "drive_file_id": "1Q6TEAGgXdvsRYDGjtpQgGZ8e9RDPBbZI",
+      "drive_view_url": "https://drive.google.com/file/d/1Q6TEAGgXdvsRYDGjtpQgGZ8e9RDPBbZI/view",
+      "direct_download_url": "https://drive.google.com/uc?export=download&id=1Q6TEAGgXdvsRYDGjtpQgGZ8e9RDPBbZI",
+      "credits": 18
+    },
+    {
+      "id": "S1_C",
+      "scene": "1_飲食シズルCM",
+      "pattern": "C: 黄金クラフトスパークリング＆ミント気泡",
+      "filename": "S1_C_sparkling_citrus_1080p.mp4",
+      "local_path": "projects/2026-12-portfolio-5scenes-3patterns/assets/S1_C_sparkling_citrus_1080p.mp4",
+      "drive_file_id": "1QnkG4G9T0axfBbGxmBuuZC91bVe7TAo8",
+      "drive_view_url": "https://drive.google.com/file/d/1QnkG4G9T0axfBbGxmBuuZC91bVe7TAo8/view",
+      "direct_download_url": "https://drive.google.com/uc?export=download&id=1QnkG4G9T0axfBbGxmBuuZC91bVe7TAo8",
+      "credits": 18
+    },
+    {
+      "id": "S2_A",
+      "scene": "2_ガジェット・テックCM",
+      "pattern": "A: マットブラック無地ヘッドホン（暗黒エッジライト浮遊）",
+      "filename": "S2_A_matte_headphones_1080p.mp4",
+      "local_path": "projects/2026-12-portfolio-5scenes-3patterns/assets/S2_A_matte_headphones_1080p.mp4",
+      "drive_file_id": "1lbgekfxzpVuh9LClbi5is-rt4ZoIFfEZ",
+      "drive_view_url": "https://drive.google.com/file/d/1lbgekfxzpVuh9LClbi5is-rt4ZoIFfEZ/view",
+      "direct_download_url": "https://drive.google.com/uc?export=download&id=1lbgekfxzpVuh9LClbi5is-rt4ZoIFfEZ",
+      "credits": 18
+    },
+    {
+      "id": "S2_B",
+      "scene": "2_ガジェット・テックCM",
+      "pattern": "B: チタン無地スマートウォッチ（ダークスレート＆エッジ光）",
+      "filename": "S2_B_titanium_watch_1080p.mp4",
+      "local_path": "projects/2026-12-portfolio-5scenes-3patterns/assets/S2_B_titanium_watch_1080p.mp4",
+      "drive_file_id": "1uLFzb9p2AyaGFyfPnpgJAQVxttImniuD",
+      "drive_view_url": "https://drive.google.com/file/d/1uLFzb9p2AyaGFyfPnpgJAQVxttImniuD/view",
+      "direct_download_url": "https://drive.google.com/uc?export=download&id=1uLFzb9p2AyaGFyfPnpgJAQVxttImniuD",
+      "credits": 18
+    },
+    {
+      "id": "S2_C",
+      "scene": "2_ガジェット・テックCM",
+      "pattern": "C: マットブラック無地シネマカメラ（硬質メタリックリムライト）",
+      "filename": "S2_C_cinema_camera_1080p.mp4",
+      "local_path": "projects/2026-12-portfolio-5scenes-3patterns/assets/S2_C_cinema_camera_1080p.mp4",
+      "drive_file_id": "1YVhpiL2HkFSR9KAXiWLyNRVlPQGcp2if",
+      "drive_view_url": "https://drive.google.com/file/d/1YVhpiL2HkFSR9KAXiWLyNRVlPQGcp2if/view",
+      "direct_download_url": "https://drive.google.com/uc?export=download&id=1YVhpiL2HkFSR9KAXiWLyNRVlPQGcp2if",
+      "credits": 18
+    },
+    {
+      "id": "S3_A",
+      "scene": "3_屋外ライフスタイル・採用PR",
+      "pattern": "A: 夕暮れの街並み歩行＆柔らかい振り向き笑顔",
+      "filename": "S3_A_sunset_street_walk_1080p.mp4",
+      "local_path": "projects/2026-12-portfolio-5scenes-3patterns/assets/S3_A_sunset_street_walk_1080p.mp4",
+      "drive_file_id": "1C7k1_5GWofew4WvALvWRyIL2Vo40aPoX",
+      "drive_view_url": "https://drive.google.com/file/d/1C7k1_5GWofew4WvALvWRyIL2Vo40aPoX/view",
+      "direct_download_url": "https://drive.google.com/uc?export=download&id=1C7k1_5GWofew4WvALvWRyIL2Vo40aPoX",
+      "credits": 18
+    },
+    {
+      "id": "S3_B",
+      "scene": "3_屋外ライフスタイル・採用PR",
+      "pattern": "B: 陽光カフェのバリスタ・ハンドドリップ＆笑顔",
+      "filename": "S3_B_cafe_barista_smile_1080p.mp4",
+      "local_path": "projects/2026-12-portfolio-5scenes-3patterns/assets/S3_B_cafe_barista_smile_1080p.mp4",
+      "drive_file_id": "1htZrpEbjcxPPaTgETa8B0aidr9kVXmse",
+      "drive_view_url": "https://drive.google.com/file/d/1htZrpEbjcxPPaTgETa8B0aidr9kVXmse/view",
+      "direct_download_url": "https://drive.google.com/uc?export=download&id=1htZrpEbjcxPPaTgETa8B0aidr9kVXmse",
+      "credits": 18
+    },
+    {
+      "id": "S3_C",
+      "scene": "3_屋外ライフスタイル・採用PR",
+      "pattern": "C: 朝の緑並木道・無地カップ片手の軽快ウォーク",
+      "filename": "S3_C_morning_park_walk_1080p.mp4",
+      "local_path": "projects/2026-12-portfolio-5scenes-3patterns/assets/S3_C_morning_park_walk_1080p.mp4",
+      "drive_file_id": "18iF_rxnA55S8OAc3GEzJREhN4PuLOCdA",
+      "drive_view_url": "https://drive.google.com/file/d/18iF_rxnA55S8OAc3GEzJREhN4PuLOCdA/view",
+      "direct_download_url": "https://drive.google.com/uc?export=download&id=18iF_rxnA55S8OAc3GEzJREhN4PuLOCdA",
+      "credits": 18
+    },
+    {
+      "id": "S4_A",
+      "scene": "4_躍動感・ファッション・スポーツ",
+      "pattern": "A: 夕暮れ広場のアーバンランナー（スローモーション横トラッキング）",
+      "filename": "S4_A_urban_runner_slowmo_1080p.mp4",
+      "local_path": "projects/2026-12-portfolio-5scenes-3patterns/assets/S4_A_urban_runner_slowmo_1080p.mp4",
+      "drive_file_id": "1gM4JfePUhJayITb4BWNb6AOxCzKlgvFc",
+      "drive_view_url": "https://drive.google.com/file/d/1gM4JfePUhJayITb4BWNb6AOxCzKlgvFc/view",
+      "direct_download_url": "https://drive.google.com/uc?export=download&id=1gM4JfePUhJayITb4BWNb6AOxCzKlgvFc",
+      "credits": 18
+    },
+    {
+      "id": "S4_B",
+      "scene": "4_躍動感・ファッション・スポーツ",
+      "pattern": "B: トレンチコート＆黒髪がなびくモデルの振り向きスローモーション",
+      "filename": "S4_B_fashion_trench_turn_1080p.mp4",
+      "local_path": "projects/2026-12-portfolio-5scenes-3patterns/assets/S4_B_fashion_trench_turn_1080p.mp4",
+      "drive_file_id": "1by1yj2bgPVcVyzMDXgbcrEeLzwNKJF_G",
+      "drive_view_url": "https://drive.google.com/file/d/1by1yj2bgPVcVyzMDXgbcrEeLzwNKJF_G/view",
+      "direct_download_url": "https://drive.google.com/uc?export=download&id=1by1yj2bgPVcVyzMDXgbcrEeLzwNKJF_G",
+      "credits": 18
+    },
+    {
+      "id": "S4_C",
+      "scene": "4_躍動感・ファッション・スポーツ",
+      "pattern": "C: 無地クリスタル香水ボトル＆黄金水しぶきスローモーション",
+      "filename": "S4_C_perfume_water_splash_1080p.mp4",
+      "local_path": "projects/2026-12-portfolio-5scenes-3patterns/assets/S4_C_perfume_water_splash_1080p.mp4",
+      "drive_file_id": "1b6H573h7pli8POBfoTIo4MSO6x5u6fMK",
+      "drive_view_url": "https://drive.google.com/file/d/1b6H573h7pli8POBfoTIo4MSO6x5u6fMK/view",
+      "direct_download_url": "https://drive.google.com/uc?export=download&id=1b6H573h7pli8POBfoTIo4MSO6x5u6fMK",
+      "credits": 18
+    },
+    {
+      "id": "S5_A",
+      "scene": "5_エンドカード専用背景",
+      "pattern": "A: 暗い編集デスク＆無地モニターボケ（顔なし・中央暗部余白）",
+      "filename": "S5_A_dark_editing_desk_1080p.mp4",
+      "local_path": "projects/2026-12-portfolio-5scenes-3patterns/assets/S5_A_dark_editing_desk_1080p.mp4",
+      "drive_file_id": "1Ns0BMAMmngpxNsZsU522rtV1OOzahug3",
+      "drive_view_url": "https://drive.google.com/file/d/1Ns0BMAMmngpxNsZsU522rtV1OOzahug3/view",
+      "direct_download_url": "https://drive.google.com/uc?export=download&id=1Ns0BMAMmngpxNsZsU522rtV1OOzahug3",
+      "credits": 18
+    },
+    {
+      "id": "S5_B",
+      "scene": "5_エンドカード専用背景",
+      "pattern": "B: シネマカメラレンズ＆温かい光フレア（左下配置・中央〜上部広余白）",
+      "filename": "S5_B_camera_lens_flare_1080p.mp4",
+      "local_path": "projects/2026-12-portfolio-5scenes-3patterns/assets/S5_B_camera_lens_flare_1080p.mp4",
+      "drive_file_id": "10RasP6WdE3TJ0lwl-6krMP7VSkONzrEI",
+      "drive_view_url": "https://drive.google.com/file/d/10RasP6WdE3TJ0lwl-6krMP7VSkONzrEI/view",
+      "direct_download_url": "https://drive.google.com/uc?export=download&id=10RasP6WdE3TJ0lwl-6krMP7VSkONzrEI",
+      "credits": 18
+    },
+    {
+      "id": "S5_C",
+      "scene": "5_エンドカード専用背景",
+      "pattern": "C: ディープエスプレッソ＆微細ゴールドボケ光条（中央完全余白）",
+      "filename": "S5_C_espresso_golden_bokeh_1080p.mp4",
+      "local_path": "projects/2026-12-portfolio-5scenes-3patterns/assets/S5_C_espresso_golden_bokeh_1080p.mp4",
+      "drive_file_id": "13C9uiLFu6UvGQmn0jkPF3zPsnh55w2Df",
+      "drive_view_url": "https://drive.google.com/file/d/13C9uiLFu6UvGQmn0jkPF3zPsnh55w2Df/view",
+      "direct_download_url": "https://drive.google.com/uc?export=download&id=13C9uiLFu6UvGQmn0jkPF3zPsnh55w2Df",
+      "credits": 18
+    }
+  ]
+}

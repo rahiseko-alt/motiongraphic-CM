@@ -8,6 +8,22 @@
 
 ---
 
+## 2026-12-09 45秒ポートフォリオ向け新規5シーン×3パターン＝全15本（1080×1920）を生成・NG7条件検品＆共有Drive保存完了
+
+**決めたこと**
+
+- 編集側ブリーフ（45秒・使い回しゼロ構成・NG7条件：文字/ロゴ禁止・勝手なズーム/ブレ禁止・上60%配置・9:16フルフレーム・1クリップ1カット連続6秒・白背景バストアップ回避・BGMなし）に従い、Google Flow 新規プロジェクト（`https://flow.google.com/project/13e9c073-d090-467c-abe2-1689fbcd7cd7`）で `Omni 1.2 Flash`（`720p`・`6秒`・18クレジット×15＝計270クレジット）の全15本を生成し、すべて `1080p アップスケール済み`（`1080×1920` / `24fps` / `5.97s`）でダウンロードした
+- 全15本を5フレームQAコンタクトシートで目視検品し、NG7条件クリアを確認した上で共有 Google Drive フォルダ `MotionGraphic-CM-Flow-Assets/2026-12-portfolio-5scenes-3patterns`（ID: `16J5O-zKwj8Znl-Bz3d6rryzxTruN80y_`、リンク閲覧共有有効）へ全件アップロードし、`projects/2026-12-portfolio-5scenes-3patterns/assets/drive-manifest.json` を Git コミット＆プッシュした
+- 併せて 09:00 定期リサーチ（`task-598`）で検証済みとなった「脱AIプラスチック肌（Micro-Relief）」「セーフティ誤爆回避の商用安全Deliveryタグ＋`(no subtitles)`ガード」を `flow-base` / `flow-lipsync` へ昇格済み（`4c95d8f`）
+
+**次にやること**
+
+- 共有 Drive フォルダ（`16J5O-zKwj8Znl-Bz3d6rryzxTruN80y_`）または `projects/2026-12-portfolio-5scenes-3patterns/assets/drive-manifest.json` から各シーンの採用パターン（A/B/C）を選び、既存4本＋新規5本＝全9本の45秒ポートフォリオ本編集（Remotion 60fps）へ組み込む
+
+**未解決の問題**
+
+- なし（全15本生成・目視QA・共有Drive保存・マニフェスト記録すべて完了）
+
 ## 2026-12-08 Google Flow 実動画5本生成・共有Drive保存スキル＆7カテゴリ定期リサーチ自動化・45秒ポートフォリオRound 3審査完了
 
 **決めたこと**
@@ -95,26 +111,6 @@
 **未解決の問題**
 
 - Chrome リモートデバッグ未接続のため、Google Flow 上での新規動画生成（実写差し替え等）を行う場合は Chrome の許可ダイアログ承認が必要
-- `motiongraphic-CM-update` の別枝 `feat/lipsync-clip`（7.92秒リップシンク差し替え）は未マージ（必要なら取り込み可）
-- クライアント側の契約同意・仮払い待ち、Flow Music 音源の手動ダウンロード待ち
-- `.template/` の初回クリーンアップは未実施（別件として保留）
-
-## 2026-12-07 15秒ショート（07_dimension_cut_15s）3ラウンド改修（91/83点）＆辛口審査員を3体制（世界水準MG審査員追加）へ強化
-
-**決めたこと**
-
-- `projects/2026-12-flow-practice/scenes/Scene07DimensionCut.tsx` と 28フレーム厳密同期（128.57 BPM）の自作音源 `assets/dimension/dimension_128bpm.wav` を作り直し、`flow-judge`（独立した辛口審査官）を3ラウンド実戦運用した（第1R: 39/44 → 第2R: 46/56 → 第3R: 91/83。試しとしてはOK・素材数不足の限界を確認）
-- 次回以降の基準をさらに引き上げるため、`flow-judge` に **3体目の「モーショングラフィックス辛口審査員」**（世界規模の超ハイクオリティ・スマホでの60fps滑らかさ・全体演出への高い貢献度で随所にMGが効いているかを監査）を追加し、`AGENTS.md`・`craft-ethos.md`・`flow-to-remotion` を **3体すべて90点以上必須** へ更新した
-
-**次にやること**
-
-- 次回の本格動画制作では、十分な素材を揃えた上で `flow-plan`（企画・世界観・テンポ関門）→ 制作 → `flow-judge`（**辛口3体すべて90点以上**）を通して仕上げる
-- 自己紹介動画の BGM 有無・採用 BGM が決まれば `/flow-audio` → `/flow-to-remotion` → `/flow-judge` で反映・審査・再書き出しする
-- クラウドワークス案件（`kame_71`）の契約成立・仮払い確認後、恒平さんの直接指示が出てから納品する
-
-**未解決の問題**
-
-- 新設した3体目（モーショングラフィックス辛口審査員）を含む3体90点以上ゲートは次回制作で初回実戦テスト予定
 - `motiongraphic-CM-update` の別枝 `feat/lipsync-clip`（7.92秒リップシンク差し替え）は未マージ（必要なら取り込み可）
 - クライアント側の契約同意・仮払い待ち、Flow Music 音源の手動ダウンロード待ち
 - `.template/` の初回クリーンアップは未実施（別件として保留）
