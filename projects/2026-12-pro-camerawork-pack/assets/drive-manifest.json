@@ -1,0 +1,76 @@
+{
+  "root_folder_id": "1UqlVRqLOohO7VjOP6619JxegotpQ1QPK",
+  "root_folder_url": "https://drive.google.com/drive/folders/1UqlVRqLOohO7VjOP6619JxegotpQ1QPK",
+  "project_folder_id": "1SA3czlEFnFgnqGJfvs2SXcRRUzbCmIP6",
+  "project_folder_url": "https://drive.google.com/drive/folders/1SA3czlEFnFgnqGJfvs2SXcRRUzbCmIP6",
+  "flow_project_url": "https://flow.google.com/project/13e9c073-d090-467c-abe2-1689fbcd7cd7",
+  "updated_at": "2026-12-09T11:39:00+09:00",
+  "total_credits": 108,
+  "specs": {
+    "model": "Omni 1.2 Flash",
+    "generation_resolution": "720p (18 credits / 6s)",
+    "download_resolution": "1080x1920 (1080p upscaled, 9:16 full frame)",
+    "fps": 24,
+    "duration_sec": 5.97
+  },
+  "assets": [
+    {
+      "id": "C1",
+      "camera_rig": "FPVドローン滑空（海岸波面→崖越え夕景）",
+      "filename": "C1_FPV_drone_coastal_1080p.mp4",
+      "local_path": "projects/2026-12-pro-camerawork-pack/assets/C1_FPV_drone_coastal_1080p.mp4",
+      "drive_file_id": "1QpA_r2HAcJ5Ujh0Hohzy-Rv43CgDAHDJ",
+      "drive_view_url": "https://drive.google.com/file/d/1QpA_r2HAcJ5Ujh0Hohzy-Rv43CgDAHDJ/view",
+      "direct_download_url": "https://drive.google.com/uc?export=download&id=1QpA_r2HAcJ5Ujh0Hohzy-Rv43CgDAHDJ",
+      "credits": 18
+    },
+    {
+      "id": "C2",
+      "camera_rig": "大型クレーン／ジブ上昇（高層ビル→マジックアワー夜景）",
+      "filename": "C2_crane_jib_city_twilight_1080p.mp4",
+      "local_path": "projects/2026-12-pro-camerawork-pack/assets/C2_crane_jib_city_twilight_1080p.mp4",
+      "drive_file_id": "1VjYfSbgOUEayDon7a1fG_onjJxDJHdXz",
+      "drive_view_url": "https://drive.google.com/file/d/1VjYfSbgOUEayDon7a1fG_onjJxDJHdXz/view",
+      "direct_download_url": "https://drive.google.com/uc?export=download&id=1VjYfSbgOUEayDon7a1fG_onjJxDJHdXz",
+      "credits": 18
+    },
+    {
+      "id": "C3",
+      "camera_rig": "180度精密オービット（黒曜石上の無地スケルトン機械式時計）",
+      "filename": "C3_orbit_180_luxury_watch_1080p.mp4",
+      "local_path": "projects/2026-12-pro-camerawork-pack/assets/C3_orbit_180_luxury_watch_1080p.mp4",
+      "drive_file_id": "1NWzegftedBJXlUMecgHQjMEFm3khbbB2",
+      "drive_view_url": "https://drive.google.com/file/d/1NWzegftedBJXlUMecgHQjMEFm3khbbB2/view",
+      "direct_download_url": "https://drive.google.com/uc?export=download&id=1NWzegftedBJXlUMecgHQjMEFm3khbbB2",
+      "credits": 18
+    },
+    {
+      "id": "C4",
+      "camera_rig": "ローアングル高速追走（濡れ路面・無地スポーツクーペのトンネル抜け）",
+      "filename": "C4_low_angle_tracking_coupe_1080p.mp4",
+      "local_path": "projects/2026-12-pro-camerawork-pack/assets/C4_low_angle_tracking_coupe_1080p.mp4",
+      "drive_file_id": "1mVt504U_3f0uymeC2vSxai9OB3l0eG4n",
+      "drive_view_url": "https://drive.google.com/file/d/1mVt504U_3f0uymeC2vSxai9OB3l0eG4n/view",
+      "direct_download_url": "https://drive.google.com/uc?export=download&id=1mVt504U_3f0uymeC2vSxai9OB3l0eG4n",
+      "credits": 18
+    },
+    {
+      "id": "C5",
+      "camera_rig": "真上90度トップダウン回転引き（黒陶器茶碗の抹茶点て＆湯気）",
+      "filename": "C5_overhead_topdown_matcha_1080p.mp4",
+      "local_path": "projects/2026-12-pro-camerawork-pack/assets/C5_overhead_topdown_matcha_1080p.mp4",
+      "drive_file_id": "PENDING_RATE_LIMIT_RETRY",
+      "credits": 18
+    },
+    {
+      "id": "C6",
+      "camera_rig": "ドリーズーム／めまい効果（対称コンクリート建築回廊）",
+      "filename": "C6_dolly_zoom_architecture_1080p.mp4",
+      "local_path": "projects/2026-12-pro-camerawork-pack/assets/C6_dolly_zoom_architecture_1080p.mp4",
+      "drive_file_id": "1e8HgSTgxaPF2_6jN26BV8-3CbamdKaMw",
+      "drive_view_url": "https://drive.google.com/file/d/1e8HgSTgxaPF2_6jN26BV8-3CbamdKaMw/view",
+      "direct_download_url": "https://drive.google.com/uc?export=download&id=1e8HgSTgxaPF2_6jN26BV8-3CbamdKaMw",
+      "credits": 18
+    }
+  ]
+}

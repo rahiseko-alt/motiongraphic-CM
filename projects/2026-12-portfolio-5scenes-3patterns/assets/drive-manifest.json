@@ -187,6 +187,17 @@
       "drive_view_url": "https://drive.google.com/file/d/13C9uiLFu6UvGQmn0jkPF3zPsnh55w2Df/view",
       "direct_download_url": "https://drive.google.com/uc?export=download&id=13C9uiLFu6UvGQmn0jkPF3zPsnh55w2Df",
       "credits": 18
+    },
+    {
+      "id": "S10",
+      "scene": "S10_エンドカード専用背景（手元下40%＋上60%暗部ボケ）",
+      "pattern": "編集者手元・無地マットブラックキーボード＆ダイヤル操作（下40%配置・上60%暗部アンバー/ブルーボケ余白）",
+      "filename": "S10_editor_hands_endcard_1080p.mp4",
+      "local_path": "projects/2026-12-portfolio-5scenes-3patterns/assets/S10_editor_hands_endcard_1080p.mp4",
+      "drive_file_id": "1_T59_N7xG3N69NqwV2-Ns4xQXahz7d7J",
+      "drive_view_url": "https://drive.google.com/file/d/1_T59_N7xG3N69NqwV2-Ns4xQXahz7d7J/view",
+      "direct_download_url": "https://drive.google.com/uc?export=download&id=1_T59_N7xG3N69NqwV2-Ns4xQXahz7d7J",
+      "credits": 18
     }
   ]
 }
