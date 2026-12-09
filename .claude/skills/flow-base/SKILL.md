@@ -71,6 +71,7 @@ description: Google Flow 制作の共通土台スキル。現行モデル選定�
   - **1カット1アクション**: 複数動作を1プロンプトに詰め込まない。元画像は動く方向に余白を残し、手足・輪郭・背景を整理する
   - **光・色・向きの統一**: 同一シーン内は照明・時間帯・カメラ向きを固定し、画面内文字の生成を禁止する
   - **脱AIプラスチック光沢（Material Anchoring・検証済み）**: `Nano Banana 2.1` でクレイ・紙・エディトリアル素材を作る際は、`matte polymer clay texture with subtle tactile fingerprints, fine tool scuffs, soft micro-dust particles, no glossy plastic finish, no airbrush smoothness, no CGI gloss` のように微細な物理的不完全さを明示すると、ツルツルしたAI塗りを完全に排除できる。
+  - **脱AIプラスチック肌（Micro-Relief・検証済み）**: 美容・人物クローズアップでは `flawless` を禁止し、`natural human skin texture, visible microscopic pores, subtle vellus hair, realistic epidermal micro-relief, soft subsurface scattering, soft side-diffused natural window lighting, zero plastic skin smoothing, no airbrushed look, no waxy texture` を明示すると、0クレジットで商業美容誌級の素肌質感が得られる。
 
 ---
 

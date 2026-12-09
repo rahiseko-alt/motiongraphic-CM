@@ -39,7 +39,8 @@ description: Google Flow（Omni 1.2 Flash）で人物が日本語で喋るリッ
 - [ ] **画角**: クローズアップ〜ミディアムクローズアップ（バストアップ）、目線の高さ（`eye level`）、正面〜やや斜め正面
 - [ ] **カメラと動き**: `locked or subtle camera`。激しい首振り・横顔強調・高速アクションは避け、「軽く頷く」「穏やかな笑顔」程度に抑える
 - [ ] **参照画像**: 人物固定が必要な場合は `flow-base` の 3パネル・キャラシートを「素材（Ingredient）」で添付
-- [ ] **画面内文字なし・BGMなし**: テロップや BGM は入れず声と口元だけに集中させる（外部音声の直接入力は非対応寄り）
+- [ ] **画面内文字なし・BGMなし＋`(no subtitles)` 強制ガード**: テロップや BGM は入れず声と口元だけに集中させ、プロンプト末尾に **`(no subtitles, no on-screen text)`** を必ず付与して焼き込み字幕ハルシネーションを防ぐ
+- [ ] **セーフティ誤爆語彙の回避（2026-12-09 実機検証済み）**: 人物クローズアップの発話指示で `intimate` / `breathy whisper` / `chest resonance` を使うと Google Flow のポリシー誤爆で生成失敗する。静謐ラグジュアリー調は **`soft, composed, slow deliberate luxury commercial tone, brief natural pause before speaking`** のように商用安全語彙で記述する
 
 ---
 

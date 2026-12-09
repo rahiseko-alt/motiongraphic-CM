@@ -18,16 +18,74 @@
 
 ---
 
+## 2026-12-09 リサーチバッチ（6件・新規領域補完）
+
+### 1. 再現性（Reproducibility）
+
+#### 1-3. ケルビン色温度（Kelvin Anchor）＋光源固定によるマルチカット照明・色味ドリフト防止
+- **Status**: `CANDIDATE`
+- **Source**: skywork.ai / fal.ai / veed.io（2025–2026）
+- **Concrete Recipe**: `moody` / `cinematic` 等の抽象語を排し、全カット共通ブロックに `Warm 3200K tungsten key light, soft amber rim light` 等の光源＋ケルビン数値を一言一句固定し、ネガティブに `inconsistent lighting, shifting color temperature, auto-exposure flicker, color grade drift` を併記。
+- **Expected Impact**: 複数カット連続生成時のホワイトバランス揺れ・自動露出フリッカーを抑制。
+- **Low-Cost Test**: **0クレジット**（`Nano Banana 2.1` 2カット比較）または **6クレジット**（`Omni 1.2 Flash` `360p`）。
+
+### 2. イラスト生成 / 3. キャラ維持
+
+#### 2-5. Nano Banana 3×3 コンタクトシート（9カット一括生成→単一パネル再抽出）による商材・画風ロック
+- **Status**: `CANDIDATE`
+- **Source**: picxstudio.com / nanobananaprompts.ai / nanoprompts.org（2025–2026）
+- **Concrete Recipe**: 基準画像を添付して `clean 3x3 storyboard contact sheet, no text, no watermarks, no thick borders, 100% strict subject/label consistency` で9アングルを一括生成し、採用カットのみ二次プロンプトで `extract [Row, Col] panel at full resolution` として単一高解像度化して I2V Start Frame へ渡す。
+- **Expected Impact**: 全カットの顔・商品ラベル・配色を一発統一し、単純クロップ拡大による劣化を回避。
+- **Low-Cost Test**: **0クレジット**（`Nano Banana 2.1` / `Pro`）。
+
+### 4. カメラワーク（Camera Work）
+
+#### 4-2. Google Flow「Extend（差分プロンプト）」vs「Jump To」使い分け＆境界2–4fトリム研磨
+- **Status**: `CANDIDATE`
+- **Source**: veo3ai.io / digiwebinsight.com / dreamdrive.ai（2025–2026）
+- **Concrete Recipe**: Extend（8秒超ワンカット延長）では元プロンプト全文を再貼付せず「次の動作・カメラ変化の差分（Delta）＋音響トーン」のみ記述。別アングル切替は SceneBuilder の Jump To に限定し、延長境界の微小スタッターは Remotion 側で前後 **2〜4フレーム** トリムする。
+- **Expected Impact**: 8秒超ワンカットの動作巻き戻し・接続カクつきを解消。
+- **Low-Cost Test**: **6クレジット**（既存クリップへ Extend 1回検証）。
+
+### 5. カットワーク（Cut Work & Pacing）
+
+#### 5-4. 日本語CM 15秒/30秒「緩急コントラスト＆0.3–0.5秒の無音の溜め（間）」設計
+- **Status**: `CANDIDATE`
+- **Source**: itto-create.co.jp / mealrecords.jp / no-lang.com / pencre.com（2025–2026）
+- **Concrete Recipe**: 勢い区間（0.5〜1.0s短カット）と情緒区間（2.0s以上）の緩急差を設計し、決定的なセリフ直後・表情ピークに **0.3〜0.5秒（18〜30f）の無音の溜め（間）** を挿入。納品尺は前後 0.5s のノンモン（無音境界）を確保。
+- **Expected Impact**: 情報過多な「うるさいAI動画」を脱し、ブランド記憶に残る商用CMの呼吸感を再現。
+- **Low-Cost Test**: **0クレジット**（Remotion タイムライン検証）。
+
+### 6. イントネーション（Japanese Intonation & Lip-Sync）
+
+#### 6-4. Veo 3.1 / Omni 音響3層分離プロンプト（`Dialogue` / `SFX` / `Ambient noise`）によるデッドエア回避
+- **Status**: `CANDIDATE`
+- **Source**: prompt-architects.com / ltx.io / eastondev.com（2025–2026）
+- **Concrete Recipe**: `[Visual Core]` 直後に `Dialogue:`（動作・表情トリガー＋直引用）、`SFX:`（画面内物質に紐づくフォーリー）、`Ambient noise:`（空調・ルームトーン）を必ず3層分離記述し、発話前後の不自然な無音真空（dead air）を防ぐ。
+- **Expected Impact**: 発話前後の不自然な無音真空を解消し、口パク・効果音・空間音響の同時生成精度を向上。
+- **Low-Cost Test**: **6クレジット**（`Omni 1.2 Flash` `360p`）。
+
+### 7. それ以外（Other High-Impact）
+
+#### 7-3. Remotion `@remotion/motion-blur`（`<Trail>` / `<CameraMotionBlur>`）キネティックタイポ高速化＆コンテキスト罠回避
+- **Status**: `CANDIDATE`
+- **Source**: remotion.dev（Motion Blur / CameraMotionBlur / Context）（2025–2026）
+- **Concrete Recipe**: タイポ残像は軽量 `<Trail>`、実写風ブラーは `<CameraMotionBlur samples={5〜10} shutterAngle={180}>`（Studio中は `disabledInPreview`）。対象は `<AbsoluteFill>` 固定、`useCurrentFrame()` は必ずラッパー内部の子コンポーネントで呼び出し、書き出しは `--concurrency=1〜2` でメモリ枯渇を防止。
+- **Expected Impact**: キネティックタイポや高速遷移に商業級の光学ブラーを付与しつつ 60fps レンダ負荷を抑制。
+- **Low-Cost Test**: **0クレジット**（Remotion 検証）。
+
+---
+
 ## 2026-12-08 リサーチバッチ（09:00 追加・ギャップ補完 5件）
 
 ### 2. イラスト生成 / 美容・商材マクロ表現
 
 #### 2-3. 脱「AIプラスチック肌」物理トークン設計（Micro-Relief & Subsurface Scattering）
-- **Status**: `CANDIDATE`
+- **Status**: `VERIFIED_EFFECTIVE`（2026-12-09 実機検証済み：`Nano Banana 2.1` 0クレジット・Drive ID `1ehV-hfAQvO68wq6aQgFrXtDDmwHNxX_A` にて商業美容誌レベルの毛穴・微細凹凸・自然窓光ツヤ・脱プラスチック肌を実証 → `.claude/skills/flow-base/SKILL.md` へ昇格済み）
 - **Source**: note.com / rocketoolz.com（2025–2026）
 - **Concrete Recipe**: `flawless` 等を廃し `natural human skin texture, visible microscopic pores, subtle vellus hair (peach fuzz), realistic epidermal micro-relief, subsurface scattering, soft side-diffused studio lighting, zero plastic skin smoothing, no airbrushed, no waxy texture` を明示。
 - **Expected Impact**: 美容CMの蝋人形・プラスチック肌を排除し、100mmマクロ級の素肌ツヤを再現。
-- **Low-Cost Test**: **0クレジット**（`Nano Banana 2.1` 比較）。
+- **Low-Cost Test**: 検証完了（0クレジット）。
 
 #### 2-4. 落下液滴＆ガラス屈折・コースティクス（First-Frame I2V＋光学物理語彙）
 - **Status**: `CANDIDATE`
@@ -56,12 +114,12 @@
 
 ### 6. イントネーション / 感情制御
 
-#### 6-3. 英語ディレクション分離＋Delivery対極タグ（Whisper vs Energetic）＋`(no subtitles)` 強制ガード
-- **Status**: `CANDIDATE`
-- **Source**: veo3ai.io / mj-lab.com / genai-ai.co.jp（2025–2026）
-- **Concrete Recipe**: 映像・発話ディレクションは英語、セリフのみ短い日本語1文に分離し、`Delivery: subdued breathy whisper, slow deliberate pace, intimate close-mic texture...`（ラグジュアリー）または `Delivery: high-energy upbeat tone, rapid-fire punchy cadence...`（フック）を指定。末尾に `(no subtitles)` を必須付与。
-- **Expected Impact**: 日本語イントネーション平坦化回避＋焼き込み字幕ハルシネーション防止。
-- **Low-Cost Test**: **6クレジット**（`Omni 1.2 Flash` `360p`）。
+#### 6-3. 英語ディレクション分離＋商用安全Deliveryタグ＋`(no subtitles)` 強制ガード（セーフティ誤爆回避つき）
+- **Status**: `VERIFIED_EFFECTIVE`（2026-12-09 実機検証済み：`Omni 1.2 Flash` `360p` 6クレジット・Drive ID `1VaiqwIyCpWnR0dgnv-TWt1sYd20kWyXv` にて実証 → `.claude/skills/flow-lipsync/SKILL.md` へ昇格済み。**重要発見**: 外部ブログ推奨の `intimate` / `breathy whisper` / `chest resonance` は人物クローズアップで Google Flow のセーフティ誤爆を起こすため禁止し、`soft, composed, slow deliberate luxury skincare commercial tone` へ置換することで1発成功・焼き込み字幕ゼロ・自然リップシンクを確認）
+- **Source**: veo3ai.io / mj-lab.com / genai-ai.co.jp（2025–2026）＋実機検証補正
+- **Concrete Recipe**: 映像・発話ディレクションは英語、セリフのみ短い日本語1文に分離。ラグジュアリー系はセーフティ誤爆語を避け `Delivery: soft, composed, slow deliberate luxury commercial tone, brief natural pause before speaking` を指定し、末尾に `(no subtitles, no on-screen text)` を必須付与。
+- **Expected Impact**: 日本語イントネーション平坦化回避＋セーフティ誤爆回避＋焼き込み字幕ハルシネーション防止。
+- **Low-Cost Test**: 検証完了（6クレジット）。
 
 ---
 
