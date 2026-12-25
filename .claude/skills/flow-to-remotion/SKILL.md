@@ -47,6 +47,7 @@ description: Google Flow 素材・モーショングラフィックス・BGM/音
 - 画面外ナレーション・BGM・リップシンク差し替え音声は Remotion 側で合成する（音声不要ならスキップ）。全音声・動画音声は **48kHz CBR** に統一し、透過不要クリップは `<OffthreadVideo transparent={false} toneMapped={false} />` を明示する
 - **J-Cut（音声先行）と発話末尾フェード**: ナレーション切替は映像より `8〜12f` 先行させ、オーバーラップする実リップシンク動画の末尾は `10f` フェードアウトさせて次カットへの音被りを防ぐ
 - 人物の喋り区間（`flow-lipsync`）では **`interpolate()` による宣言的 BGM ダッキング**（遷移 `0.20〜0.24` → 発話中 `0.075〜0.095`）を映像カットフレームと厳密同期して入れる
+- **最終マスター音量ロック（2パス `loudnorm`・検証済み）**: 書き出し後の MP4 は `-c:v copy`（映像無劣化）のまま FFmpeg 2パス `loudnorm=I=-14:TP=-1.0:LRA=11:linear=true`（48kHz / AAC 320k）を通し、YouTube/Reels/Shorts 標準の **`-14.0 LUFS` / `-1.0 dBTP`** へ正確に揃える
 - BGM を差し替えた場合は `flow-audio` の `pnpm analyze:audio` で `audio_analysis.json` を更新済みか確認する
 
 ---

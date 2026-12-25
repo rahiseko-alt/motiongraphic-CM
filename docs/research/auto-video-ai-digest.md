@@ -18,6 +18,53 @@
 
 ---
 
+## 2026-12-25 リサーチバッチ（5件・新規領域補完）
+
+### 1. 再現性（Reproducibility）
+
+#### 1-4. Veo 3.1 / Omni「肯定制約フレーミング（Positive Framing）」による否定語トークン誤発火の回避
+- **Status**: `CANDIDATE`
+- **Source**: Google Cloud / Vertex AI Veo 3.1 Prompting Guide / screenweaver.ai / prompt-architects.com（2025–2026）
+- **Concrete Recipe**: メインプロンプト内の `no blur` / `don't show buildings` 等の否定命令は対象名詞へ逆に注意を割くため廃止し、`crisp edges, stable lighting, sharp focus` のようにあるべき状態を肯定語で埋め尽くす。除外指定は専用 `negativePrompt` フィールドがある経路のみに分離。
+- **Expected Impact**: 否定語トリガーによる意図しない背景物・ブラー・文字の誤出現を抑制。
+- **Low-Cost Test**: **6クレジット**（`Omni 1.2 Flash` `360p` A/B比較）。
+
+### 2. イラスト生成 / 4. カメラワーク
+
+#### 2-6. 2Dアニメ「2コマ打ち（Animated on Twos）」＋スミアフレーム／局所インパクトフレーム指定
+- **Status**: `CANDIDATE`
+- **Source**: apimodels.app / vidguy.ai / invideo.io（2025–2026）
+- **Concrete Recipe**: クリーンな2Dセル画を First-Frame I2V 投入し、`2D hand-drawn cel animation, animated on twos at 12fps, stylized hand-drawn smear frames instead of digital motion blur` を明記。インパクトフレームは `[00:03-00:04] 2-frame high-contrast monochrome impact frame burst` のように単一ビートへ局所限定。
+- **Expected Impact**: AI特有のヌルヌル3D補間を消し、商業アニメ作画のキレを再現。
+- **Low-Cost Test**: **0クレジット**（`Nano Banana 2.1`）＋ **6クレジット**（`Omni 1.2 Flash` `360p`）。
+
+### 3. キャラ維持 / 6. イントネーション
+
+#### 3-3. マルチキャラ対話の空間ブロッキング＋コロン・括弧話者タグ（Speaker Attribution）
+- **Status**: `CANDIDATE`
+- **Source**: prompt-architects.com / magichour.ai / lzyprompt.com（2025–2026）
+- **Concrete Recipe**: 冒頭で画面位置を明示（`On the left, ... On the right, ...`）し、`[Character + Physical Gesture] + [Speaker Tag]: (Delivery Note) "Exact Dialogue"` 形式で厳密紐づけ。4〜8秒クリップ内の総発話量は日本語25〜35文字目安に制限。
+- **Expected Impact**: 2人掛け合いCMでの声入れ替わり・リップシンク混線を低減。
+- **Low-Cost Test**: **6クレジット**（`Omni 1.2 Flash` `360p`）。
+
+### 7. それ以外（Other High-Impact）
+
+#### 7-4. FFmpeg `midequalizer` / `lut3d` / `haldclut` によるマルチAIクリップ自動カラーマッチング
+- **Status**: `CANDIDATE`
+- **Source**: medium.com / jeffgeerling.com / heja.hu（2025–2026）
+- **Concrete Recipe**: 別生成AIクリップ間の色被り・コントラスト差を Remotion 投入前に FFmpeg で決定論的に統一（自動基準合わせ: `[0:v][1:v]midequalizer`、共通ルック固定: `-vf "lut3d=master.cube"`）。
+- **Expected Impact**: 0クレジットでカット繋ぎ目の色味・露出ジャンプを商業グレーディング水準へ統一。
+- **Low-Cost Test**: **0クレジット**（ローカル FFmpeg 比較）。
+
+#### 7-5. FFmpeg 2パス線形 `loudnorm`（EBU R128 `-14 LUFS` / `TP=-1.0`）＋ `-50〜-60 dBFS` ルームトーン糊付け
+- **Status**: `VERIFIED_EFFECTIVE`（2026-12-25 実機検証済み・0クレジット：`BeautyPortfolio_45s.mp4` `-14.87 LUFS / -1.44 dBTP` → `-c:v copy` 映像無劣化のまま約3秒で厳密 **`-14.00 LUFS / -1.00 dBTP`** へ到達 → `.claude/skills/flow-to-remotion/SKILL.md` へ昇格済み）
+- **Source**: dev.to / qiita.com / ffmpeg-micro.com（2025–2026）
+- **Concrete Recipe**: 単パス `loudnorm`（無音区間のポンピング）を避け、Pass 1 で `loudnorm=I=-14:TP=-1.0:LRA=11:print_format=json` 実測値を取得し、Pass 2 で `-c:v copy -ar 48000 -af "loudnorm=...:linear=true" -c:a aac -b:a 320k` を適用して映像無劣化のままSNS標準 `-14 LUFS` / `-1.0 dBTP` にロックする。
+- **Expected Impact**: SNS変換時のクリップ歪み・無音ポンピング・音量不足を一括解消。
+- **Low-Cost Test**: 検証完了（0クレジット）。
+
+---
+
 ## 2026-12-09 リサーチバッチ（6件・新規領域補完）
 
 ### 1. 再現性（Reproducibility）
