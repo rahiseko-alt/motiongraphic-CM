@@ -18,6 +18,53 @@
 
 ---
 
+## 2026-12-26 リサーチバッチ（5件・新規領域補完）
+
+### 4. カメラワーク / 1. 再現性
+
+#### 4-3. Veo 3.1 / Google Flow「First & Last Frame 補間（Frames to Video）」の役割分担プロンプト設計
+- **Status**: `CANDIDATE`
+- **Source**: flowveo3.com / replicate.com / google.com（2025–2026）
+- **Concrete Recipe**: Nano Banana で同一スケール・配色の起点／終点ペアを作成し Frames to Video へ投入。プロンプトには両端の被写体描写を書かず、**間の物理経路・カメラ軌跡（例: `smooth 180-degree camera arc movement`）・照明推移・SFX** のみに専念させる。
+- **Expected Impact**: ビフォーアフター変身や180°オービットでの中間モーフィング破綻を抑制。
+- **Low-Cost Test**: **0クレジット**（`Nano Banana 2.1` ペア）＋ **5〜6クレジット**（`Veo 3.1 - Lite` / `Omni 1.2 Flash` `360p`）。
+
+#### 4-4. Veo 3.1 / Omni「3層深度レイヤー（Foreground/Midground/Background）＋単一軸 Rack Focus 構文」
+- **Status**: `CANDIDATE`
+- **Source**: veed.io / invideo.io / kenerateai.com（2025–2026）
+- **Concrete Recipe**: 冒頭にカメラ・レンズ指定を置き、Foreground（前景ボケ枠）／Midground（主被写体）／Background（遠景ボケ）の3層を明示。フォーカス送りは `Rack focus from [A] to [B], 85mm lens, shallow depth of field` と起点・終点を明記し、1クリップ内は単一軸1種・フォーカス移動1回に制限。
+- **Expected Impact**: AI動画特有の平面感を脱却し、商業シネマ級の奥行きと視線誘導を再現。
+- **Low-Cost Test**: **6クレジット**（`Omni 1.2 Flash` `360p`）。
+
+### 5. カットワーク / 7. それ以外
+
+#### 5-5. 縦型ショート（1080×1920）テロップ黄金律（4文字/秒・UIセーフゾーン厳密px）＋ Google `BudouX` 意味単位改行
+- **Status**: `CANDIDATE`
+- **Source**: zva.co.jp / note.com (BudouX) / raccoon.ne.jp（2025–2026）
+- **Concrete Recipe**: TikTok/Reels/Shorts 共通セーフゾーン（上 `288px`・下 `672px`・左 `65px`・右 `192px`）・表示速度 **4文字/秒**・1画面最大 **15〜20文字（7〜10文字×2行）** を基準とし、Remotion テロップへ JS 版 Google `budoux` を組み込んで文節改行を決定論化。
+- **Expected Impact**: UI被り・不自然な単語分断・読み切れ離脱を 0クレジットで構造的に防止。
+- **Low-Cost Test**: **0クレジット**（Remotion セーフゾーン検証）。
+
+### 6. イントネーション（Japanese Intonation & Lip-Sync）
+
+#### 6-5. 商用CM向け日本語TTS韻律設計（VOICEVOX `pauseLengthScale` vs AivisSpeech 音質劣化罠＆`tempoDynamicsScale`）
+- **Status**: `CANDIDATE`
+- **Source**: qiita.com / GitHub (AivisSpeech Engine) / note.com（2025–2026）
+- **Concrete Recipe**: VOICEVOX は `speedScale=1.10–1.25`・`pauseLengthScale=0.6–0.8`・`intonationScale=1.1–1.3` が商用CM基準。一方 **AivisSpeech Engine は `pauseLength` / `pauseLengthScale` 変更で音質劣化する公式注意あり**のため変更禁止とし、独自パラメータ **`tempoDynamicsScale`** と原稿側の読点・三点リーダー・改行で間を制御。
+- **Expected Impact**: 商用CMナレーションのテンポ最適化と AivisSpeech API 音質劣化事故を防止。
+- **Low-Cost Test**: **0クレジット**（ローカル API 比較）。
+
+### 7. それ以外（Other High-Impact）
+
+#### 7-6. FFmpeg `-filter_complex` ネイティブ「フィルムグレイン＋赤橙ハレーション」による複数AIクリップ質感統一
+- **Status**: `CANDIDATE`
+- **Source**: strayspark.studio / github.com / medium.com（2025–2026）
+- **Concrete Recipe**: カラーマッチング（`7-4`）後に単一 FFmpeg パイプラインでハイライト抽出＋`gblur=sigma=25:steps=3`＋赤橙ティントを `blend=all_mode=screen:all_opacity=0.4〜0.7` で合成し、時間変動グレイン（`noise=alls=10〜15:allf=t+u`）を重ねて全カットのデジタル質感を統一。
+- **Expected Impact**: 異なるAI生成カット間のツルツル質感差を 0クレジットでフィルム実写級へ統一。
+- **Low-Cost Test**: **0クレジット**（ローカル FFmpeg 比較）。
+
+---
+
 ## 2026-12-25 リサーチバッチ（5件・新規領域補完）
 
 ### 1. 再現性（Reproducibility）
@@ -50,11 +97,11 @@
 ### 7. それ以外（Other High-Impact）
 
 #### 7-4. FFmpeg `midequalizer` / `lut3d` / `haldclut` によるマルチAIクリップ自動カラーマッチング
-- **Status**: `CANDIDATE`
+- **Status**: `VERIFIED_EFFECTIVE`（2026-12-26 実機検証済み・0クレジット：`S3_C` 5600K朝公園クリップを `S3_A` 3800K夕暮れアンカーへ `[0:v][1:v]midequalizer=planes=15` で自動合わせ込み → LAB色差 `48.20 → 23.91`（**50.4%低減**）・肌色破綻なしの自然暖色統一を目視確認 → `.claude/skills/flow-to-remotion/SKILL.md` へ昇格済み）
 - **Source**: medium.com / jeffgeerling.com / heja.hu（2025–2026）
-- **Concrete Recipe**: 別生成AIクリップ間の色被り・コントラスト差を Remotion 投入前に FFmpeg で決定論的に統一（自動基準合わせ: `[0:v][1:v]midequalizer`、共通ルック固定: `-vf "lut3d=master.cube"`）。
+- **Concrete Recipe**: 別生成AIクリップ間の色被り・コントラスト差を Remotion 投入前に FFmpeg で決定論的に統一（自動基準合わせ: `ffmpeg -i drift.mp4 -i anchor.mp4 -filter_complex "[0:v][1:v]midequalizer=planes=15" -c:v libx264 -crf 18 matched.mp4`、共通ルック固定: `-vf "lut3d=master.cube"`）。
 - **Expected Impact**: 0クレジットでカット繋ぎ目の色味・露出ジャンプを商業グレーディング水準へ統一。
-- **Low-Cost Test**: **0クレジット**（ローカル FFmpeg 比較）。
+- **Low-Cost Test**: 検証完了（0クレジット）。
 
 #### 7-5. FFmpeg 2パス線形 `loudnorm`（EBU R128 `-14 LUFS` / `TP=-1.0`）＋ `-50〜-60 dBFS` ルームトーン糊付け
 - **Status**: `VERIFIED_EFFECTIVE`（2026-12-25 実機検証済み・0クレジット：`BeautyPortfolio_45s.mp4` `-14.87 LUFS / -1.44 dBTP` → `-c:v copy` 映像無劣化のまま約3秒で厳密 **`-14.00 LUFS / -1.00 dBTP`** へ到達 → `.claude/skills/flow-to-remotion/SKILL.md` へ昇格済み）
