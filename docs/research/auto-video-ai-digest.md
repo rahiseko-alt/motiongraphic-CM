@@ -18,6 +18,53 @@
 
 ---
 
+## 2026-12-28 リサーチバッチ（5件・新規領域補完）
+
+### 1. 再現性 / 7. それ以外
+
+#### 1-5. FFmpeg `deflicker`＋`nlmeans` 連結によるAI動画の輝度フリッカー＆テクスチャ沸騰除去
+- **Status**: `CANDIDATE`
+- **Source**: renderio.dev / nico-lab.net / unifab.ai（2025–2026）
+- **Concrete Recipe**: アップスケール前処理として `ffmpeg -i in.mp4 -vf "deflicker=size=8:mode=am,nlmeans=s=5:p=3:r=7" -c:v libx264 -crf 18 -preset slow -c:a copy out.mp4` を単一パス適用（`s>10` はプラスチック化するため `s=3〜6` 厳守）。
+- **Expected Impact**: 0クレジットでAIクリップのチラつき・質感ザワつきを抑制。
+- **Low-Cost Test**: **0クレジット**（ローカル FFmpeg Before/After 比較）。
+
+### 4. カメラワーク / 2. イラスト生成
+
+#### 4-5. Veo 3.1 / Omni「時間軸アンカー照明推移（昼→夜ネオン反射）」＆「布・髪の質量＋外力トリガー物理」
+- **Status**: `CANDIDATE`
+- **Source**: wireflow.ai / veed.io / pixazo.ai / google.com（2025–2026）
+- **Concrete Recipe**: 照明推移は `[00:00-00:03]` 曇天 → `[00:03-00:06]` 薄暮ネオン → `[00:06-00:08]` 夜間と段階分割＋反射アンカー（`wet asphalt puddles` 等）明示。布・髪物理は素材質量（`lightweight silk` / `heavy wool`）＋外力ドライバ＋構造制約（`tailored structure, natural gravity pull`）の3点セットで指定。
+- **Expected Impact**: 照明変化フリッカーと衣装・髪のゼリー状モーフィングを抑制。
+- **Low-Cost Test**: **6クレジット**（`Omni 1.2 Flash` `360p`）。
+
+### 5. カットワーク（Cut Work & Pacing）
+
+#### 5-6. 日本語ショート「PAS法 × シームレスループ（ウロボロス接続）」台本＆1–2f境界一致設計
+- **Status**: `CANDIDATE`
+- **Source**: note.com / mazenture.com / lemon-works.com（2025–2026）
+- **Concrete Recipe**: 30〜45秒尺を P(0–3s問題)→A(3–10s共感煽り)→S(10–25s解決)→Loop接続 で組み、末尾の未完結句が冒頭0秒へ文法的・意味的に直結するウロボロス台本＋末尾1–2fと冒頭1–2fの構図・音声トーン一致で無音停止なしの2周目遷移を作る。
+- **Expected Impact**: 違和感ゼロのループ視聴による維持率100%超え構造を再現。
+- **Low-Cost Test**: **0クレジット**（Remotion タイムライン検証）。
+
+### 7. それ以外（Other High-Impact）
+
+#### 7-7. Remotion `@remotion/paths` (`evolvePath`) × Variable Fonts × SVG `<mask>` キネティックタイポ
+- **Status**: `CANDIDATE`
+- **Source**: remotion.dev / github.com / remocn.dev（2025–2026）
+- **Concrete Recipe**: `@remotion/paths` の `evolvePath(springProgress, d)` を SVG `<mask>` 内の極太ストロークへ適用し、被マスク側 `<text>` の CSS `fontVariationSettings` を `interpolate()` 連動させて線画軌跡リビール＋可変ウェイト伸縮を同時駆動。
+- **Expected Impact**: 0クレジット・60fps決定論で商業級の光学マスク＆可変フォント演出を実装。
+- **Low-Cost Test**: **0クレジット**（Remotion 試作検証）。
+
+#### 7-8. FFmpeg `minterpolate` 24fps→60fps 光学フロー補間（`aobmc`＋`vsbmc=1`＋`scd=fdiff`）＆2Dアニメ適用禁止ガード
+- **Status**: `CANDIDATE`
+- **Source**: ffmpeg.org / ffmpeglab.com / reddit.com（2025–2026）
+- **Concrete Recipe**: 実写24fps AIクリップを60fps化する際はゴーストが出る `blend` を禁止し `minterpolate='fps=60:mi_mode=mci:mc_mode=aobmc:vsbmc=1:scd=fdiff:search_param=16'` を使用。2Dセルアニメ線画はゴム歪みが出るため適用禁止。
+- **Expected Impact**: 24fps実写AI素材を60fps案件へ馴染ませる際のゴースト・線画破壊事故を回避。
+- **Low-Cost Test**: **0クレジット**（ローカル FFmpeg 検証）。
+
+---
+
 ## 2026-12-26 リサーチバッチ（5件・新規領域補完）
 
 ### 4. カメラワーク / 1. 再現性
@@ -57,11 +104,11 @@
 ### 7. それ以外（Other High-Impact）
 
 #### 7-6. FFmpeg `-filter_complex` ネイティブ「フィルムグレイン＋赤橙ハレーション」による複数AIクリップ質感統一
-- **Status**: `CANDIDATE`
+- **Status**: `REJECTED`（2026-12-28 実機検証・0クレジット：`C2_crane_jib_city_twilight_1080p.mp4` へそのまま適用したところ、`yuv420p` 空間での `eq`＋`colorchannelmixer`＋`blend=all_mode=screen` がU/V色差面ごと合成してしまい画面全体が紫・マゼンタ被り（`DIFF=36.53`）に破綻。スキル化不可。採用する場合は `format=gbrp` RGB空間での厳密な輝度マスク抽出、または単体の微細グレイン `noise=alls=5:allf=t+u` のみに限定すること）
 - **Source**: strayspark.studio / github.com / medium.com（2025–2026）
-- **Concrete Recipe**: カラーマッチング（`7-4`）後に単一 FFmpeg パイプラインでハイライト抽出＋`gblur=sigma=25:steps=3`＋赤橙ティントを `blend=all_mode=screen:all_opacity=0.4〜0.7` で合成し、時間変動グレイン（`noise=alls=10〜15:allf=t+u`）を重ねて全カットのデジタル質感を統一。
-- **Expected Impact**: 異なるAI生成カット間のツルツル質感差を 0クレジットでフィルム実写級へ統一。
-- **Low-Cost Test**: **0クレジット**（ローカル FFmpeg 比較）。
+- **Concrete Recipe**: （上記 YUV 破綻のためそのままの使用は非推奨）
+- **Expected Impact**: 不採用（検証済みガード知見のみ記録）。
+- **Low-Cost Test**: 検証完了・不採用（0クレジット）。
 
 ---
 
